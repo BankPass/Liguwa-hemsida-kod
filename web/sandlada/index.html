@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinansPass sandlåda</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: arbetsyta i två spår – flödet till vänster, passet som fylls till höger (staplas på mobil). Liguwas varumärke: plommon + ink. */
+:root{
+  --bg:#FBF9FA; --surface:#FFFFFF; --sunk:#F4EFF2; --ink:#14201A; --muted:#675E64; --line:#E7DEE3;
+  --accent:#A0466C; --accent-ink:#FFFFFF; --accent-soft:#F6E8EE;
+  --ok:#2C7451; --ok-soft:#E3F2EA; --info:#2D5C87; --info-soft:#E4EEF7; --warn:#8F6210; --warn-soft:#F8EDD5; --bad:#A23B2C; --bad-soft:#F8E3DF;
+  --f-display:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1A1618; --surface:#231E21; --sunk:#2B2529; --ink:#F2ECEF; --muted:#B4A9AF; --line:#3A3237;
+  --accent:#E8A9C2; --accent-ink:#2A1520; --accent-soft:#3A2531;
+  --ok:#86D0A9; --ok-soft:#1F3329; --info:#A3C6E8; --info-soft:#1E2B38; --warn:#E5C27B; --warn-soft:#352B17; --bad:#F0A193; --bad-soft:#3A221E;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#1A1618; --surface:#231E21; --sunk:#2B2529; --ink:#F2ECEF; --muted:#B4A9AF; --line:#3A3237;
+  --accent:#E8A9C2; --accent-ink:#2A1520; --accent-soft:#3A2531;
+  --ok:#86D0A9; --ok-soft:#1F3329; --info:#A3C6E8; --info-soft:#1E2B38; --warn:#E5C27B; --warn-soft:#352B17; --bad:#F0A193; --bad-soft:#3A221E;
+  color-scheme:dark; }
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:20px 56px}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+button{font:inherit; cursor:pointer}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+/* Topp */
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid var(--line)}
+.mark{font-size:20px; letter-spacing:-.01em}
+.mark b{font-weight:800; color:var(--accent)} .mark span{font-weight:500}
+.sandbox{font-family:var(--f-mono); font-size:12px; color:var(--warn); background:var(--warn-soft); padding:4px 10px; border-radius:99px}
+.intro{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-end; padding-block:26px 22px}
+.intro h1{font-size:clamp(26px, 4vw, 36px); font-weight:800; letter-spacing:-.02em; line-height:1.1}
+.intro p{margin:8px 0 0; color:var(--muted); max-width:62ch}
+.ghost{background:none; border:1px solid var(--line); color:var(--ink); padding:8px 14px; border-radius:10px; font-size:14px}
+.ghost:hover{border-color:var(--accent); color:var(--accent)}
+
+/* Två spår */
+.grid{display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:24px; align-items:start}
+@media (max-width:980px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+/* Steg */
+.steps{display:flex; flex-direction:column; gap:14px}
+.step{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+.step.locked{opacity:.55}
+.step.locked .body{display:none}
+.step.done .body{display:none}
+.step.done{background:transparent}
+.shead{display:flex; align-items:center; gap:12px}
+.num{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-mono); font-size:13px; border:1.5px solid var(--line); color:var(--muted)}
+.step.active .num{border-color:var(--accent); background:var(--accent); color:var(--accent-ink)}
+.step.done .num{border-color:var(--ok); color:var(--ok)}
+.shead h2{font-size:17px; font-weight:700; flex:1; min-width:0}
+.ssum{font-size:13px; color:var(--muted); text-align:right}
+.body{margin-top:14px; display:flex; flex-direction:column; gap:14px}
+.body p{margin:0}
+.lead{color:var(--muted)}
+.cta{align-self:flex-start; background:var(--accent); color:var(--accent-ink); border:0; padding:11px 18px; border-radius:10px; font-weight:700}
+.cta:hover{filter:brightness(1.06)} .cta:disabled{opacity:.45; cursor:not-allowed}
+.row-btns{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* Hushåll */
+.hh{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:10px}
+.hh div{background:var(--sunk); border-radius:10px; padding:10px 12px}
+.hh dt{font-size:12px; color:var(--muted)} .hh dd{margin:2px 0 0; font-weight:600}
+.fake{font-size:13px; color:var(--muted)}
+
+/* Samtycke */
+.consent{background:var(--sunk); border-radius:10px; padding:14px 16px; font-size:14px}
+.consent ul{margin:8px 0 0; padding-left:18px} .consent li{margin:2px 0}
+.check{display:flex; gap:10px; align-items:flex-start}
+.check input{margin-top:4px; accent-color:var(--accent); width:17px; height:17px; flex:none}
+.ver{font-family:var(--f-mono); font-size:12px; color:var(--muted)}
+
+/* Källor */
+.group h3{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; margin-bottom:8px}
+.srcs{display:flex; flex-direction:column; gap:8px}
+.src{display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--surface)}
+.src .info{flex:1; min-width:0}
+.src .name{font-weight:600}
+.src .what{font-size:13px; color:var(--muted)}
+.via{font-family:var(--f-mono); font-size:11px; padding:2px 7px; border-radius:6px; background:var(--sunk); color:var(--muted); white-space:nowrap}
+
+/* Hämtning */
+.runrow{border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+.runtop{display:flex; align-items:center; gap:12px; padding:10px 12px; flex-wrap:wrap}
+.runtop .info{flex:1; min-width:160px}
+.state{font-size:13px; display:flex; align-items:center; gap:7px; white-space:nowrap}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--line)}
+.s-wait .dot{background:var(--line)} .s-busy .dot{background:var(--accent); animation:pulse 1s infinite}
+.s-ok .dot{background:var(--ok)} .s-err .dot{background:var(--bad)}
+.s-ok{color:var(--ok)} .s-err{color:var(--bad)}
+@keyframes pulse{50%{opacity:.25}}
+.small{background:var(--sunk); border:1px solid var(--line); color:var(--ink); padding:6px 11px; border-radius:8px; font-size:13px; font-weight:600}
+.small:hover{border-color:var(--accent)}
+.small.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.linkish{background:none; border:0; color:var(--accent); font-size:13px; padding:4px 0; font-weight:600}
+.raw{border-top:1px solid var(--line); padding:10px 12px}
+.raw pre{margin:6px 0 0; max-height:260px; overflow:auto; background:var(--sunk); border-radius:8px; padding:10px; font-family:var(--f-mono); font-size:12px; line-height:1.45}
+.raw p{font-size:12px; color:var(--muted); margin:0}
+.bankid{display:flex; align-items:center; gap:12px; padding:10px 12px; border-top:1px dashed var(--line); font-size:13px; color:var(--muted)}
+.qr{width:44px; height:44px; flex:none; border-radius:6px; background:
+  conic-gradient(from 90deg at 30% 30%, var(--ink) 0 25%, transparent 0 50%, var(--ink) 0 75%, transparent 0) 0 0/11px 11px,
+  var(--surface); border:3px solid var(--surface); outline:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){ .s-busy .dot{animation:none} }
+
+/* Formulär */
+.fields{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px}
+.field label{display:block; font-size:13px; font-weight:600; margin-bottom:4px}
+.field .hint{font-size:12px; color:var(--muted); margin-top:3px}
+.field input,.field select{width:100%; font:inherit; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.field input{font-family:var(--f-mono)}
+
+/* Resultat */
+.big{display:flex; flex-wrap:wrap; gap:18px 32px; align-items:flex-end}
+.big .v{font-size:clamp(28px, 4.4vw, 40px); font-weight:800; letter-spacing:-.02em; line-height:1}
+.big .l{font-size:13px; color:var(--muted); margin-top:6px}
+.cmp{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px}
+.cmp div{border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.cmp .t{font-size:12px; color:var(--muted)}
+.cmp .n{display:flex; gap:10px; align-items:baseline; margin-top:4px; flex-wrap:wrap}
+.cmp .n b{font-family:var(--f-mono); font-size:18px}
+.cmp .k{font-size:12px; color:var(--muted); margin-top:4px}
+.parts{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.parts li{padding:11px 0; border-top:1px solid var(--line)}
+.parts .pt{display:flex; justify-content:space-between; gap:12px}
+.parts .pt b{font-weight:600}
+.parts p{margin:3px 0 0; font-size:13px; color:var(--muted)}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+.note{font-size:13px; color:var(--muted)}
+.notes{margin:0; padding-left:18px; font-size:13px; color:var(--muted)}
+
+/* Dela */
+.banks{display:flex; gap:8px; flex-wrap:wrap}
+.bankopt{border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; background:var(--surface); color:var(--ink); font-weight:600}
+.bankopt[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.delivery{border:1.5px solid var(--ok); background:var(--ok-soft); border-radius:12px; padding:14px 16px}
+.delivery h3{font-size:15px; color:var(--ok)}
+.delivery dl{display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:10px 0 0; font-size:13px}
+.delivery dt{color:var(--muted)}
+
+/* Passet */
+aside{position:sticky; top:calc(env(safe-area-inset-top, 0px) + 12px); display:flex; flex-direction:column; gap:14px}
+@media (max-width:980px){ aside{position:static} }
+.pass{background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.phead{padding:16px 18px 14px; border-bottom:1px solid var(--line); background:var(--accent-soft)}
+.phead .eyebrow{font-family:var(--f-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.phead h2{font-size:18px; font-weight:800; margin-top:2px}
+.meter{margin-top:10px; height:6px; border-radius:6px; background:var(--surface); overflow:hidden}
+.meter i{display:block; height:100%; width:0; background:var(--accent); transition:width .5s}
+.pcount{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px}
+.ptabs{display:flex; gap:4px; padding:8px 12px 0; border-bottom:1px solid var(--line)}
+.ptab{background:none; border:0; border-bottom:2px solid transparent; padding:6px 8px 8px; color:var(--muted); font-size:13px; font-weight:600}
+.ptab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+.pbody{max-height:min(70vh, 640px); overflow:auto}
+.psec{padding:10px 16px 6px}
+.psec h3{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; margin:4px 0 4px}
+.dp{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; padding:7px 0; border-top:1px solid var(--line)}
+.psec .dp:first-of-type{border-top:0}
+.dp .f{font-size:13px; min-width:0}
+.dp .val{font-family:var(--f-mono); font-size:13px; text-align:right; white-space:nowrap}
+.dp .meta{grid-column:1 / -1; display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:11px; color:var(--muted)}
+.dp.new{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:var(--accent-soft)} to{background:transparent}}
+@media (prefers-reduced-motion: reduce){ .dp.new{animation:none} .meter i{transition:none} }
+.chip{font-size:11px; padding:1px 7px; border-radius:99px; font-weight:600; white-space:nowrap}
+.c-ver{background:var(--ok-soft); color:var(--ok)}
+.c-har{background:var(--info-soft); color:var(--info)}
+.c-egen{background:var(--warn-soft); color:var(--warn)}
+.c-upp{background:var(--sunk); color:var(--muted)}
+.c-two{background:var(--accent-soft); color:var(--accent)}
+.empty{padding:28px 18px; color:var(--muted); font-size:14px; text-align:center}
+.json{margin:0; padding:12px 16px; font-family:var(--f-mono); font-size:11.5px; line-height:1.45; white-space:pre; overflow:auto}
+.legend{display:flex; gap:6px; flex-wrap:wrap; padding:10px 16px; border-top:1px solid var(--line)}
+
+.log{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+.log h2{font-size:14px; font-weight:700; display:flex; justify-content:space-between; gap:8px}
+.log h2 span{font-family:var(--f-mono); font-size:11px; color:var(--muted); font-weight:400}
+.log ol{list-style:none; margin:10px 0 0; padding:0; max-height:240px; overflow:auto; display:flex; flex-direction:column; gap:6px}
+.log li{display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; font-size:12.5px}
+.log time{font-family:var(--f-mono); color:var(--muted); font-size:11.5px; padding-top:1px}
+.log .k-err{color:var(--bad)} .log .k-con{color:var(--accent); font-weight:600}
+.live{display:flex; flex-direction:column; gap:10px}
+.live select{font:inherit; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink); max-width:100%}
+.live .err{color:var(--bad); font-size:13px}
+.tag-live{font-family:var(--f-mono); font-size:11px; padding:2px 7px; border-radius:6px; background:var(--ok-soft); color:var(--ok); white-space:nowrap}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark"><b>Liguwa</b> <span>FinansPass</span></div>
+    <span class="sandbox">Sandlåda · testdata · inget skickas till banker</span>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Hämta allt</h1>
+      <p>Så här ser det ut när en kund samlar hela sin bankrelation i ett pass. Bankkontona kan hämtas från Enable Bankings riktiga testmiljö. Övriga källor är simulerade efter Insurelys format. Värderingen körs med vår riktiga modell.</p>
+    </div>
+    <button class="ghost" id="reset" type="button">Börja om</button>
+  </section>
+
+  <div class="grid">
+    <div class="steps" id="steps">
+
+      <section class="step" data-step="1">
+        <div class="shead"><span class="num">1</span><h2>Kunden</h2><span class="ssum" id="sum1"></span></div>
+        <div class="body">
+          <p class="lead">Ett påhittat hushåll i vårt målsegment: bolån över 3 miljoner, sparande och pension utspritt på flera bolag.</p>
+          <dl class="hh">
+            <div><dt>Hushåll</dt><dd>Sara och Johan Lindqvist</dd></div>
+            <div><dt>Bor</dt><dd>Villa i Nacka, två barn</dd></div>
+            <div><dt>Arbete</dt><dd>Produktchef och controller</dd></div>
+            <div><dt>Bank i dag</dt><dd>Nordsund Bank sedan 2011</dd></div>
+          </dl>
+          <p class="fake">Alla namn, banker och siffror är påhittade.</p>
+          <button class="cta" type="button" data-go="2">Logga in som Sara</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <div class="shead"><span class="num">2</span><h2>Samtycke till Liguwa</h2><span class="ssum" id="sum2"></span></div>
+        <div class="body">
+          <div class="consent">
+            <strong>Liguwa får hämta och värdera er ekonomiska data</strong>
+            <ul>
+              <li>Vi hämtar från de banker och bolag ni väljer i nästa steg.</li>
+              <li>Ingenting delas med någon bank förrän ni ger ett separat samtycke för just den banken.</li>
+              <li>Ni kan när som helst ta tillbaka samtycket och radera allt.</li>
+            </ul>
+            <p class="ver" style="margin-top:8px">Samtyckestext v0.1 · utkast, ej juristgranskat</p>
+          </div>
+          <label class="check"><input type="checkbox" id="c-collect"><span>Jag godkänner att Liguwa hämtar och värderar min data enligt ovan.</span></label>
+          <button class="cta" type="button" id="give-consent" disabled>Ge samtycke</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="3">
+        <div class="shead"><span class="num">3</span><h2>Välj källor</h2><span class="ssum" id="sum3"></span></div>
+        <div class="body">
+          <p class="lead">Bankkonton hämtas via Enable Banking. Bolån, lån, placeringar och pension via Insurely.</p>
+          <div class="consent live" id="live"></div>
+          <div class="group"><h3>Banker</h3><div class="srcs" id="pick-bank"></div></div>
+          <div class="group"><h3>Lån, placeringar och pension</h3><div class="srcs" id="pick-other"></div></div>
+          <button class="cta" type="button" id="start-fetch">Hämta valda källor</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="4">
+        <div class="shead"><span class="num">4</span><h2>Hämtning</h2><span class="ssum" id="sum4"></span></div>
+        <div class="body">
+          <p class="lead">Kunden loggar in en gång per bank eller bolag. Här med test-BankID.</p>
+          <div class="row-btns"><button class="small primary" type="button" id="run-all">Logga in på alla i tur och ordning</button></div>
+          <div class="srcs" id="runs"></div>
+          <button class="cta" type="button" id="to-fill" disabled>Fortsätt</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="5">
+        <div class="shead"><span class="num">5</span><h2>Fyll i det som saknas</h2><span class="ssum" id="sum5"></span></div>
+        <div class="body">
+          <p class="lead">Det här går inte att hämta från någon källa. Förifyllt med rimliga värden som kunden kan ändra.</p>
+          <div class="fields" id="fill"></div>
+          <button class="cta" type="button" id="run-model">Värdera relationen</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="6">
+        <div class="shead"><span class="num">6</span><h2>Vad relationen kan ge</h2><span class="ssum" id="sum6"></span></div>
+        <div class="body" id="result"></div>
+      </section>
+
+      <section class="step" data-step="7">
+        <div class="shead"><span class="num">7</span><h2>Dela med en bank</h2><span class="ssum" id="sum7"></span></div>
+        <div class="body">
+          <p class="lead">Ett eget samtycke per bank. Banken får passet och tar själv kontakt.</p>
+          <div class="banks" id="banks"></div>
+          <div class="consent" id="share-what"></div>
+          <label class="check"><input type="checkbox" id="c-contact"><span>Banken får våra kontaktuppgifter och får höra av sig.</span></label>
+          <label class="check"><input type="checkbox" id="c-share"><span id="c-share-text">Jag godkänner att passet delas med banken.</span></label>
+          <button class="cta" type="button" id="share" disabled>Dela passet</button>
+          <div id="delivery"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="pass">
+        <div class="phead">
+          <div class="eyebrow">FinansPass</div>
+          <h2>Familjen Lindqvist</h2>
+          <div class="meter"><i id="meter"></i></div>
+          <div class="pcount"><span id="pc-n">0 datapunkter</span><span id="pc-src">0 källor</span></div>
+        </div>
+        <div class="ptabs" role="tablist">
+          <button class="ptab" role="tab" aria-selected="true" data-view="list" type="button">Passet</button>
+          <button class="ptab" role="tab" aria-selected="false" data-view="json" type="button">Som data</button>
+        </div>
+        <div class="pbody" id="pbody"></div>
+        <div class="legend">
+          <span class="chip c-ver">Verifierad</span><span class="chip c-har">Härledd</span><span class="chip c-egen">Egen uppgift</span><span class="chip c-two">Två källor</span>
+        </div>
+      </div>
+      <div class="log">
+        <h2>Händelselogg <span>bara tillägg</span></h2>
+        <ol id="log"></ol>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="/modell/bankpassModell.js"></script>
+<script>
+(function(){
+"use strict";
+var M = window.BankPassModell;
+var $ = function(s){ return document.querySelector(s); };
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wait(ms){ return new Promise(function(r){ setTimeout(r, reduce ? Math.min(ms, 150) : ms); }); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function kr(n){ return Math.round(n).toLocaleString('sv-SE') + ' kr'; }
+function pct(n){ return (Math.round(n * 100) / 100).toLocaleString('sv-SE', {minimumFractionDigits:2}) + ' %'; }
+function sv(s){ return String(s).replace(/(\d)\.(\d)/g, '$1,$2'); }
+function ner(v){ return v < 2000 ? Math.floor(v/100)*100 : Math.floor(v/500)*500; }
+function upp(v){ return v < 2000 ? Math.ceil(v/100)*100 : Math.ceil(v/500)*500; }
+function tkr(n){ return Math.round(n).toLocaleString('sv-SE'); }
+function spann(a, b){ a = ner(Math.max(0, a)); b = upp(Math.max(0, b)); return a === b ? kr(a) : tkr(a) + '–' + kr(b); }
+function nu(){ return new Date(); }
+function hhmm(d){ return d.toLocaleTimeString('sv-SE', {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
+
+/* ---------------- Påhittade svar, förenklade efter Enables och Insurelys format ---------------- */
+var KALLOR = [
+  { id:'nordsund', namn:'Nordsund Bank', vad:'Lönekonton, sparkonto, kreditkort', via:'Enable Banking', grupp:'bank', adapter:'enable',
+    svar:{ aspsp:{ name:'Nordsund Bank', country:'SE' }, accounts:[
+      { uid:'acc-ns-1', name:'Lönekonto Sara', cash_account_type:'CACC', account_id:{ iban:'SE00 0000 0000 0000 0000 0001' },
+        balances:[{ balance_type:'CLBD', balance_amount:{ amount:'38200.00', currency:'SEK' } }] },
+      { uid:'acc-ns-2', name:'Lönekonto Johan', cash_account_type:'CACC', account_id:{ iban:'SE00 0000 0000 0000 0000 0002' },
+        balances:[{ balance_type:'CLBD', balance_amount:{ amount:'24900.00', currency:'SEK' } }] },
+      { uid:'acc-ns-3', name:'Buffert', cash_account_type:'SVGS', account_id:{ iban:'SE00 0000 0000 0000 0000 0003' },
+        balances:[{ balance_type:'CLBD', balance_amount:{ amount:'420000.00', currency:'SEK' } }] },
+      { uid:'acc-ns-4', name:'Kreditkort', cash_account_type:'CARD', credit_limit:{ amount:'50000.00', currency:'SEK' },
+        balances:[{ balance_type:'CLBD', balance_amount:{ amount:'-8400.00', currency:'SEK' } }] } ],
+      transactions_12m:{ salary_credits_per_month:{ amount:'82400.00', currency:'SEK' }, card_purchases_foreign_currency_share:0.09,
+        recurring_debits:[ { to:'Nordsund Bank bolån', amount:'23800.00', note:'ränta och amortering, per månad' },
+                           { to:'Motorkredit Norden', amount:'5100.00', note:'per månad' } ] } } },
+  { id:'alvsund', namn:'Älvsund Sparbank', vad:'Sparkonto', via:'Enable Banking', grupp:'bank', adapter:'enable', felForsta:true,
+    svar:{ aspsp:{ name:'Älvsund Sparbank', country:'SE' }, accounts:[
+      { uid:'acc-as-1', name:'Sparkonto', cash_account_type:'SVGS', account_id:{ iban:'SE00 0000 0000 0000 0000 0004' },
+        balances:[{ balance_type:'CLBD', balance_amount:{ amount:'180000.00', currency:'SEK' } }] } ] } },
+  { id:'nordsund-lan', namn:'Nordsund Bank', vad:'Bolån och sparräntor', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'nordsund-bank', products:[
+      { type:'MORTGAGE', name:'Bolån villa', balance:5400000, interestRate:3.29, interestType:'VARIABLE', monthlyAmortization:9000, collateralType:'HOUSE' },
+      { type:'SAVINGS_ACCOUNT', name:'Buffert', balance:419800, interestRate:0.60, updatedAt:'2026-10-27' } ] } },
+  { id:'motorkredit', namn:'Motorkredit Norden', vad:'Billån', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'motorkredit-norden', products:[
+      { type:'UNSECURED_LOAN', subType:'CAR_LOAN', name:'Billån', balance:240000, interestRate:6.95, invoiceFee:35 } ] } },
+  { id:'fyrkant', namn:'Fyrkant Nordic', vad:'ISK med fonder', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'fyrkant-nordic', products:[
+      { type:'ISK', name:'ISK familj', balance:1150000, tradingVolume12m:60000, holdings:[
+        { name:'Sverige Aktiv', value:420000, ongoingFee:1.40 }, { name:'Global Hållbar', value:380000, ongoingFee:1.10 },
+        { name:'Räntefond Kort', value:150000, ongoingFee:0.35 }, { name:'Globalindex', value:200000, ongoingFee:0.40 } ] } ] } },
+  { id:'lyra', namn:'Lyra Liv', vad:'Tjänstepension Sara', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'lyra-liv', products:[
+      { type:'OCCUPATIONAL_PENSION', name:'Fribrev, tidigare arbetsgivare', holder:'Sara', balance:1300000, annualFee:0.45, movable:true } ] } },
+  { id:'vega', namn:'Vega Pension', vad:'Tjänstepension Johan', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'vega-pension', products:[
+      { type:'OCCUPATIONAL_PENSION', name:'ITP 1', holder:'Johan', balance:950000, annualFee:0.62, movable:false } ] } },
+  { id:'pm', namn:'Pensionsmyndigheten', vad:'Allmän pension (premiepension)', via:'Insurely', grupp:'annat', adapter:'insurely',
+    svar:{ status:'COMPLETED', company:'pensionsmyndigheten', products:[
+      { type:'PUBLIC_PENSION', name:'Premiepension', holder:'Sara', balance:410000 },
+      { type:'PUBLIC_PENSION', name:'Premiepension', holder:'Johan', balance:365000 } ] } }
+];
+
+/* ---------------- Adaptrar: översätter svaren till passformatet ---------------- */
+function dp(falt, etikett, sektion, varde, enhet, kalla, status, extra){
+  return Object.assign({ falt:falt, etikett:etikett, sektion:sektion, varde:varde, enhet:enhet, kalla:kalla, status:status, tid:nu().toISOString() }, extra || {});
+}
+var ADAPTER = {
+  live: function(k){
+    var kalla = k.namn + ' via Enable (testmiljö)', ut = [];
+    (k.konton || []).forEach(function(a){
+      var b = a.saldo ? a.saldo.belopp : null, id = 'live.' + a.uid;
+      var namn = a.namn + (a.valuta && a.valuta !== 'SEK' ? ' (' + a.valuta + ')' : '');
+      if (b == null) return;
+      if (a.typ === 'CARD'){
+        ut.push(dp('kort.' + id + '.skuld', namn + ', skuld', 'Lån och krediter', Math.abs(b), 'kr', kalla, 'verifierad'));
+        if (a.kreditgrans != null) ut.push(dp('kort.' + id + '.limit', namn + ', limit', 'Lån och krediter', a.kreditgrans, 'kr', kalla, 'verifierad'));
+      } else {
+        ut.push(dp((a.typ === 'SVGS' ? 'spar.' : 'konto.') + id + '.saldo', namn, 'Konton och sparande', b, 'kr', kalla, 'verifierad', a.typ === 'SVGS' ? { spar:true } : null));
+      }
+      if (a.transaktioner_90d != null) ut.push(dp('vardag.' + id + '.transaktioner', namn + ', transaktioner 90 dagar', 'Inkomst och vardag', a.transaktioner_90d, 'st', kalla, 'verifierad'));
+    });
+    return ut;
+  },
+  enable: function(k){
+    var s = k.svar, ut = [], kalla = s.aspsp.name + ' via Enable';
+    s.accounts.forEach(function(a){
+      var b = parseFloat(a.balances[0].balance_amount.amount);
+      var nyckel = (k.id === 'nordsund' ? 'nordsund' : k.id) + '.' + a.name.toLowerCase().replace(/\s+/g, '-');
+      if (a.cash_account_type === 'CARD'){
+        ut.push(dp('kort.' + k.id + '.skuld', 'Kreditkort, skuld', 'Lån och krediter', -b, 'kr', kalla, 'verifierad'));
+        ut.push(dp('kort.' + k.id + '.limit', 'Kreditkort, limit', 'Lån och krediter', parseFloat(a.credit_limit.amount), 'kr', kalla, 'verifierad'));
+      } else if (a.cash_account_type === 'SVGS'){
+        ut.push(dp('spar.' + nyckel + '.saldo', a.name + ', ' + s.aspsp.name, 'Konton och sparande', b, 'kr', kalla, 'verifierad', { spar:true }));
+      } else {
+        ut.push(dp('konto.' + nyckel + '.saldo', a.name, 'Konton och sparande', b, 'kr', kalla, 'verifierad'));
+      }
+    });
+    if (s.transactions_12m){
+      var t = s.transactions_12m;
+      ut.push(dp('inkomst.netto_manad', 'Löneinsättningar, netto per månad', 'Inkomst och vardag', parseFloat(t.salary_credits_per_month.amount), 'kr', kalla, 'harledd', { hur:'snitt av löneinsättningar senaste 12 mån' }));
+      ut.push(dp('vardag.utlandsk_valuta', 'Kortköp i utländsk valuta', 'Inkomst och vardag', t.card_purchases_foreign_currency_share * 100, '%', kalla, 'harledd', { hur:'andel av kortköpen' }));
+    }
+    return ut;
+  },
+  insurely: function(k){
+    var s = k.svar, ut = [], kalla = k.namn + ' via Insurely';
+    s.products.forEach(function(p){
+      if (p.type === 'MORTGAGE'){
+        ut.push(dp('bolan.skuld', 'Bolån, skuld', 'Bolån', p.balance, 'kr', kalla, 'verifierad'));
+        ut.push(dp('bolan.ranta', 'Bolån, ränta (rörlig)', 'Bolån', p.interestRate, '%', kalla, 'verifierad'));
+        ut.push(dp('bolan.amortering', 'Bolån, amortering per månad', 'Bolån', p.monthlyAmortization, 'kr', kalla, 'verifierad'));
+      } else if (p.type === 'SAVINGS_ACCOUNT'){
+        ut.push(dp('spar.nordsund.buffert.saldo', 'Buffert, Nordsund Bank', 'Konton och sparande', p.balance, 'kr', kalla, 'verifierad', { spar:true, tid:new Date(p.updatedAt + 'T18:00:00').toISOString() }));
+        ut.push(dp('spar.nordsund.buffert.ranta', 'Buffert, sparränta', 'Konton och sparande', p.interestRate, '%', kalla, 'verifierad'));
+      } else if (p.subType === 'CAR_LOAN'){
+        ut.push(dp('billan.skuld', 'Billån, skuld', 'Lån och krediter', p.balance, 'kr', kalla, 'verifierad'));
+        ut.push(dp('billan.ranta', 'Billån, ränta', 'Lån och krediter', p.interestRate, '%', kalla, 'verifierad'));
+        ut.push(dp('billan.aviavgift', 'Billån, aviavgift per månad', 'Lån och krediter', p.invoiceFee, 'kr', kalla, 'verifierad'));
+      } else if (p.type === 'ISK'){
+        var v = 0, a = 0; p.holdings.forEach(function(h){ v += h.value; a += h.value * h.ongoingFee; });
+        ut.push(dp('isk.varde', 'ISK, värde', 'Placeringar', p.balance, 'kr', kalla, 'verifierad'));
+        ut.push(dp('isk.fondavgift', 'ISK, snittavgift fonder', 'Placeringar', Math.round(a / v * 100) / 100, '%', kalla, 'harledd', { hur:'viktad efter innehav' }));
+        ut.push(dp('isk.handel', 'ISK, handel senaste 12 mån', 'Placeringar', p.tradingVolume12m, 'kr', kalla, 'verifierad'));
+      } else if (p.type === 'OCCUPATIONAL_PENSION'){
+        ut.push(dp('pension.tjanst.' + p.holder.toLowerCase(), 'Tjänstepension ' + p.holder + ', ' + k.namn, 'Pension', p.balance, 'kr', kalla, 'verifierad'));
+        ut.push(dp('pension.tjanst.' + p.holder.toLowerCase() + '.avgift', 'Tjänstepension ' + p.holder + ', avgift', 'Pension', p.annualFee, '%', kalla, 'verifierad'));
+        if (p.movable) ut.push(dp('pension.flyttbar.' + p.holder.toLowerCase(), 'Pension ' + p.holder + ' går att flytta', 'Pension', 'ja', '', kalla, 'verifierad'));
+      } else if (p.type === 'PUBLIC_PENSION'){
+        ut.push(dp('pension.allman.' + p.holder.toLowerCase(), 'Premiepension ' + p.holder, 'Pension', p.balance, 'kr', kalla, 'verifierad'));
+      }
+    });
+    return ut;
+  }
+};
+
+/* ---------------- Tillstånd ---------------- */
+var SEKTIONER = ['Konton och sparande', 'Bolån', 'Lån och krediter', 'Placeringar', 'Pension', 'Inkomst och vardag', 'Hushåll och bostad'];
+var S, logg, pass, vy = 'list', korningar, resultat, valdBank;
+var API = '/.netlify/functions/enable', NYCKEL = 'liguwa-sandlada';
+var LIVE = { pa:false, bank:null, banker:[], fel:null, laddar:true };
+function nollstall(){
+  KALLOR = KALLOR.filter(function(k){ return k.adapter !== 'live'; });
+  S = { steg:1, klara:{}, valda:{} };
+  KALLOR.forEach(function(k){ S.valda[k.id] = true; });
+  logg = []; pass = {}; korningar = {}; resultat = null; valdBank = null;
+}
+
+function logga(text, typ){ logg.push({ t:nu(), text:text, typ:typ || '' }); ritaLogg(); }
+function ritaLogg(){
+  $('#log').innerHTML = logg.length ? logg.slice().reverse().map(function(e){
+    return '<li><time>' + hhmm(e.t) + '</time><span class="' + (e.typ ? 'k-' + e.typ : '') + '">' + esc(e.text) + '</span></li>';
+  }).join('') : '<li><time>–</time><span>Inget har hänt än.</span></li>';
+}
+
+/* Skriv datapunkter till passet. Samma fält från två källor slås ihop: nyaste värdet vinner. */
+function skriv(punkter){
+  var nya = 0, ihop = [];
+  punkter.forEach(function(p){
+    var fore = pass[p.falt];
+    if (fore && fore.kalla !== p.kalla){
+      var vinnare = new Date(p.tid) > new Date(fore.tid) ? p : fore, forlorare = vinnare === p ? fore : p;
+      vinnare = Object.assign({}, vinnare, { kallor:[fore.kalla, p.kalla], ny:true, annat:forlorare.varde });
+      pass[p.falt] = vinnare; ihop.push(p.etikett);
+    } else { pass[p.falt] = Object.assign({}, p, { ny:true }); nya++; }
+  });
+  ritaPass();
+  return { nya:nya, ihop:ihop };
+}
+
+function chip(p){
+  if (p.kallor) return '<span class="chip c-two">Två källor</span>';
+  return { verifierad:'<span class="chip c-ver">Verifierad</span>', harledd:'<span class="chip c-har">Härledd</span>', egen:'<span class="chip c-egen">Egen uppgift</span>' }[p.status] || '';
+}
+function visa(p){
+  if (p.enhet === 'kr') return kr(p.varde);
+  if (p.enhet === '%') return pct(p.varde);
+  return esc(p.varde);
+}
+function ritaPass(){
+  var alla = Object.keys(pass).map(function(k){ return pass[k]; });
+  var kallor = {}; alla.forEach(function(p){ (p.kallor || [p.kalla]).forEach(function(k){ if (k !== 'Kunden') kallor[k] = 1; }); });
+  $('#pc-n').textContent = alla.length + ' datapunkter';
+  $('#pc-src').textContent = Object.keys(kallor).length + ' källor';
+  $('#meter').style.width = Math.min(100, alla.length / 30 * 100) + '%';
+  var body = $('#pbody');
+  if (!alla.length){ body.innerHTML = '<div class="empty">Passet är tomt. Det fylls på medan källorna hämtas.</div>'; return; }
+  if (vy === 'json'){
+    var ut = { format:'liguwa.pass/0.1', hushall:'lindqvist (påhittad)', datapunkter:alla.map(function(p){
+      var o = { falt:p.falt, varde:p.varde, enhet:p.enhet || null, kalla:p.kallor ? p.kallor : p.kalla, tidpunkt:p.tid, status:p.status };
+      if (p.hur) o.harledning = p.hur; return o; }) };
+    body.innerHTML = '<pre class="json">' + esc(JSON.stringify(ut, null, 2)) + '</pre>';
+    return;
+  }
+  body.innerHTML = SEKTIONER.map(function(sek){
+    var rader = alla.filter(function(p){ return p.sektion === sek; });
+    if (!rader.length) return '';
+    return '<div class="psec"><h3>' + esc(sek) + '</h3>' + rader.map(function(p){
+      var meta = chip(p) + '<span>' + esc(p.kallor ? p.kallor.join(' + ') : p.kalla) + '</span>';
+      if (p.kallor) meta += '<span>· nyaste värdet används (andra: ' + esc(p.enhet === 'kr' ? kr(p.annat) : p.annat) + ')</span>';
+      if (p.hur) meta += '<span>· ' + esc(p.hur) + '</span>';
+      return '<div class="dp' + (p.ny ? ' new' : '') + '"><span class="f">' + esc(p.etikett) + '</span><span class="val">' + visa(p) + '</span><div class="meta">' + meta + '</div></div>';
+    }).join('') + '</div>';
+  }).join('');
+  alla.forEach(function(p){ p.ny = false; });
+}
+
+/* ---------------- Steg ---------------- */
+function ritaSteg(){
+  document.querySelectorAll('.step').forEach(function(el){
+    var n = +el.getAttribute('data-step');
+    el.classList.toggle('active', n === S.steg);
+    el.classList.toggle('done', !!S.klara[n] && n !== S.steg);
+    el.classList.toggle('locked', n > S.steg);
+  });
+}
+function ga(n){ S.klara[S.steg] = true; S.steg = n; ritaSteg(); var el = document.querySelector('.step[data-step="' + n + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' }); }
+
+function ritaVal(){
+  function rad(k){
+    return '<label class="src"><input type="checkbox" class="pick" data-id="' + k.id + '"' + (S.valda[k.id] ? ' checked' : '') + ' style="accent-color:var(--accent);width:17px;height:17px">' +
+      '<span class="info"><span class="name">' + esc(k.namn) + '</span><br><span class="what">' + esc(k.vad) + '</span></span><span class="via">' + esc(k.via) + '</span></label>';
+  }
+  $('#pick-bank').innerHTML = KALLOR.filter(function(k){ return k.grupp === 'bank'; }).map(rad).join('');
+  $('#pick-other').innerHTML = KALLOR.filter(function(k){ return k.grupp !== 'bank'; }).map(rad).join('');
+}
+
+function valda(){ return KALLOR.filter(function(k){ return S.valda[k.id]; }); }
+
+function ritaKorningar(){
+  $('#runs').innerHTML = valda().map(function(k){
+    var r = korningar[k.id] || { s:'wait' };
+    var txt = { wait:'Väntar på inloggning', bankid:'Väntar på BankID', busy:'Hämtar …', ok:'Klar', err:'Banken svarade inte' }[r.s];
+    var knapp = r.s === 'wait' ? '<button class="small" type="button" data-login="' + k.id + '">Logga in med test-BankID</button>'
+              : r.s === 'err' ? '<button class="small" type="button" data-login="' + k.id + '">Försök igen</button>' : '';
+    var cls = r.s === 'ok' ? 's-ok' : r.s === 'err' ? 's-err' : (r.s === 'busy' || r.s === 'bankid') ? 's-busy' : 's-wait';
+    var extra = r.s === 'ok' ? ' · ' + r.nya + ' nya' + (r.ihop.length ? ', ' + r.ihop.length + ' ihopslagen' : '') : '';
+    var bankid = r.s === 'bankid' ? '<div class="bankid"><span class="qr" aria-hidden="true"></span><span>Öppna BankID-appen och skanna koden. I sandlådan signeras det automatiskt.</span></div>' : '';
+    var raw = r.s === 'ok' ? '<div class="raw"><button class="linkish" type="button" data-raw="' + k.id + '">' + (r.visa ? 'Dölj svaret' : 'Visa svaret från ' + esc(k.via)) + '</button>' +
+      (r.visa ? '<p>' + (k.adapter === 'live' ? 'Svaret från er Netlify-funktion, hämtat från Enables testmiljö. Adaptern live översätter det till passformatet.' : 'Påhittat svar, förenklat efter ' + esc(k.via) + 's format. Adaptern ' + esc(k.adapter) + ' översätter det till passformatet.') + '</p><pre>' + esc(JSON.stringify(k.svar, null, 2)) + '</pre>' : '') + '</div>' : '';
+    return '<div class="runrow"><div class="runtop"><span class="info"><span class="name">' + esc(k.namn) + '</span><br><span class="what">' + esc(k.vad) + '</span></span>' +
+      '<span class="via">' + esc(k.via) + '</span><span class="state ' + cls + '"><span class="dot"></span>' + txt + esc(extra) + '</span>' + knapp + '</div>' + bankid + raw + '</div>';
+  }).join('');
+  var alla = valda(), klara = alla.filter(function(k){ return korningar[k.id] && korningar[k.id].s === 'ok'; });
+  $('#to-fill').disabled = klara.length === 0 || alla.some(function(k){ var s = korningar[k.id] && korningar[k.id].s; return s === 'busy' || s === 'bankid'; });
+  $('#sum4').textContent = klara.length + ' av ' + alla.length + ' klara';
+}
+
+function hamta(k){
+  if (k.adapter === 'live') return hamtaLive(k);
+  var r = korningar[k.id] = korningar[k.id] || { s:'wait', forsok:0 };
+  if (r.s === 'busy' || r.s === 'bankid' || r.s === 'ok') return Promise.resolve();
+  r.forsok++;
+  r.s = 'bankid'; ritaKorningar(); logga('Inloggning startad: ' + k.namn + ' via ' + k.via);
+  return wait(1100).then(function(){
+    r.s = 'busy'; ritaKorningar(); logga('Signerat med test-BankID hos ' + k.namn);
+    return wait(900 + Math.random() * 700);
+  }).then(function(){
+    if (k.felForsta && r.forsok === 1){ r.s = 'err'; ritaKorningar(); logga('Fel: ' + k.namn + ' svarade inte inom 30 s. Inget skrevs.', 'err'); return; }
+    var res = skriv(ADAPTER[k.adapter](k));
+    r.s = 'ok'; r.nya = res.nya; r.ihop = res.ihop; ritaKorningar();
+    logga(res.nya + (res.nya === 1 ? ' datapunkt skriven från ' : ' datapunkter skrivna från ') + k.namn + ' (' + k.via + ')');
+    res.ihop.forEach(function(e){ logga('Dubblett sammanslagen: ' + e + '. Nyaste värdet behålls.'); });
+  });
+}
+
+/* Komplettering */
+var FYLL = [
+  { id:'bostad_varde', etikett:'Bostadens värde', enhet:'kr', varde:9200000, hint:'Ingen källa ännu. Senare: värdering från mäklarstatistik.' },
+  { id:'inkomst_brutto_ar', etikett:'Hushållets bruttoinkomst per år', enhet:'kr', varde:1416000, hint:'Föreslaget utifrån löneinsättningarna.' },
+  { id:'alvsund_ranta', etikett:'Sparränta, Älvsund Sparbank', enhet:'%', varde:1.25, hint:'Banken lämnar inte räntan via kontoinformation.' },
+  { id:'anstallningsform', etikett:'Anställning', val:['tillsvidare','visstid','egen företagare','pensionär','annat'], varde:'tillsvidare', hint:'Gäller båda.' },
+  { id:'hushall_barn', etikett:'Barn i hushållet', enhet:'st', varde:2 }
+];
+function ritaFyll(){
+  $('#fill').innerHTML = FYLL.map(function(f){
+    var input = f.val ? '<select id="f-' + f.id + '">' + f.val.map(function(v){ return '<option' + (v === f.varde ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select>'
+      : '<input id="f-' + f.id + '" inputmode="decimal" value="' + esc(f.enhet === '%' ? String(f.varde).replace('.', ',') : f.varde.toLocaleString('sv-SE')) + '">';
+    if (f.id === 'alvsund_ranta' && !(korningar.alvsund && korningar.alvsund.s === 'ok')) return '';
+    return '<div class="field"><label for="f-' + f.id + '">' + esc(f.etikett) + (f.enhet ? ' (' + f.enhet + ')' : '') + '</label>' + input + (f.hint ? '<div class="hint">' + esc(f.hint) + '</div>' : '') + '</div>';
+  }).join('');
+}
+function las(id){ var el = $('#f-' + id); if (!el) return null; if (el.tagName === 'SELECT') return el.value; var v = parseFloat(String(el.value).replace(/[\s ]/g, '').replace(',', '.')); return isNaN(v) ? null : v; }
+
+/* Från passet till modellens profil */
+function v(falt){ return pass[falt] ? pass[falt].varde : null; }
+function profil(){
+  var spar = [], sparRantor = [];
+  Object.keys(pass).forEach(function(k){ if (pass[k].spar) spar.push(pass[k]); });
+  var sparTot = spar.reduce(function(s, p){ return s + p.varde; }, 0);
+  var rv = 0, rw = 0;
+  if (pass['spar.nordsund.buffert.saldo']){ var r1 = v('spar.nordsund.buffert.ranta'); if (r1 != null){ rv += r1 * pass['spar.nordsund.buffert.saldo'].varde; rw += pass['spar.nordsund.buffert.saldo'].varde; } }
+  if (pass['spar.alvsund.sparkonto.saldo'] && v('spar.alvsund.ranta') != null){ rv += v('spar.alvsund.ranta') * pass['spar.alvsund.sparkonto.saldo'].varde; rw += pass['spar.alvsund.sparkonto.saldo'].varde; }
+  var tjanst = (v('pension.tjanst.sara') || 0) + (v('pension.tjanst.johan') || 0);
+  return {
+    p:{ id:'lindqvist', bostad_typ:'villa', bostad_varde:v('bostad.varde') || 0,
+      bolan_skuld:v('bolan.skuld') || 0, bolan_langivare:'Nordsund Bank', bolan_rantetyp:v('bolan.skuld') ? 'rörlig' : null,
+      bolan_ranta:v('bolan.ranta'), bolan_bindning_slutdatum:null, amortering_per_manad:v('bolan.amortering'),
+      privatlan_skuld:0, billan_skuld:v('billan.skuld') || 0, billan_ranta:v('billan.ranta'),
+      kreditkort_skuld:v('kort.nordsund.skuld') || 0, kreditkort_limit:v('kort.nordsund.limit'), kreditkort_ranta:null,
+      csn_skuld:0, kreditbetyg:null, betalningsanmarkningar:false,
+      inkomst_brutto_ar:v('inkomst.brutto_ar') || 0, anstallningsform:v('hushall.anstallning') || 'tillsvidare',
+      hushall_vuxna:2, hushall_barn:v('hushall.barn') || 0,
+      sparande_totalt:sparTot, sparranta:rw ? Math.round(rv / rw * 100) / 100 : null,
+      fondsparande_totalt:v('isk.varde') || 0, fondavgift:v('isk.fondavgift'), handelsvolym_ar:v('isk.handel') || 0,
+      pension_flyttbar:!!v('pension.flyttbar.sara'), fackmedlem:false,
+      total_kostnad: v('billan.aviavgift') != null ? { aviavgifter_ar: v('billan.aviavgift') * 12 } : undefined },
+    pension:tjanst };
+}
+
+var NAMN = { bolan_ranta:'bolåneränta', privatlan_ranta:'privatlåneränta', billan_ranta:'billåneränta', kreditkort_ranta:'kortränta',
+  kreditkort_limit:'kortkredit', kreditkort_arsavgift:'kortets årsavgift', sparranta:'sparränta', fondavgift:'fondavgift', courtage_sats:'courtage', aviavgifter_ar:'aviavgifter' };
+
+function ritaResultat(){
+  var x = profil(), r = M.beraknaBesparing(x.p, { pensionKapital:x.pension }); resultat = r;
+  var MD = M.PARAMETRAR.marknadsdata || {}, sn = MD.bolan_snitt_nya_avtal_aug_2026 || {}, bs = MD.sparranta_basta_rorlig || {};
+  var bastaSpar = Object.keys(bs).filter(function(k){ return k !== 'kalla'; }).map(function(k){ return bs[k]; }).sort(function(a,b){ return b-a; })[0];
+  var cmp = [];
+  if (x.p.bolan_ranta != null && sn.rorlig) cmp.push(['Bolåneränta, rörlig', x.p.bolan_ranta, sn.rorlig, 'Snitt för nya avtal, ' + (sn.kalla || 'SCB'), true]);
+  if (x.p.sparranta != null && bastaSpar) cmp.push(['Sparränta, snitt för er', x.p.sparranta, bastaSpar, 'Bästa rörliga sparränta, ' + (bs.kalla || ''), false]);
+  if (x.p.fondavgift != null) cmp.push(['Fondavgift, ISK', x.p.fondavgift, (M.PARAMETRAR.basta_marknadsvillkor || {}).fondavgift || 0.2, 'Billig indexfond', true]);
+  var spec = r.specifikation.map(function(s){
+    var neg = s.kr_hog < 0 || s.kr_lag < 0, a = Math.min(Math.abs(s.kr_lag), Math.abs(s.kr_hog)), b = Math.max(Math.abs(s.kr_lag), Math.abs(s.kr_hog));
+    var efter = s.efter_lag === s.efter_hog ? s.efter_hog : s.efter_lag + ' till ' + s.efter_hog;
+    return '<li><div class="pt"><b>' + esc(s.post) + '</b><span class="mono ' + (neg ? 'neg' : 'pos') + '">' + (neg ? '−' : '+') + esc(spann(a, b)) + '</span></div><p>' + esc(sv(s.fore)) + ' → ' + esc(sv(efter)) + '. ' + esc(sv(s.varfor)) + '</p></li>';
+  }).join('');
+  var est = (r.uppskattade_varden || []).map(function(k){ return NAMN[k]; }).filter(Boolean);
+  var vs = r.vinst_spann;
+  $('#result').innerHTML =
+    '<div class="big"><div><div class="v mono">' + esc(spann(vs.lag, vs.hog)) + '</div><div class="l">per år för hela relationen, ungefär ' + esc(spann(vs.lag_manad, vs.hog_manad)) + ' i månaden</div></div></div>' +
+    '<p>' + esc(r.sammanfattning) + '</p>' +
+    (cmp.length ? '<div class="cmp">' + cmp.map(function(c){
+      var diff = c[1] - c[2], samre = c[4] ? diff > 0 : diff < 0;
+      return '<div><div class="t">' + esc(c[0]) + '</div><div class="n"><b>' + esc(pct(c[1])) + '</b><span class="' + (samre ? 'neg' : 'pos') + ' mono">' + (diff > 0 ? '+' : '−') + esc(pct(Math.abs(diff)).replace(' %', '')) + ' pe mot marknaden</span></div><div class="k">Marknaden: ' + esc(pct(c[2])) + ' · ' + esc(c[3]) + '</div></div>';
+    }).join('') + '</div>' : '') +
+    '<ul class="parts">' + spec + '</ul>' +
+    '<p class="note">Den lägre siffran tar er ' + Math.round(M.PARAMETRAR.spann.lag * 100) + ' % av vägen mot marknadens bästa villkor, den högre ' + Math.round(M.PARAMETRAR.spann.hog * 100) + ' %. Värderingsmodell ' + esc(r.modellversion) + ', marknadsdata hämtad ' + esc(MD.hamtad || '') + '.' + (est.length ? ' Uppskattat av modellen: ' + esc(est.join(', ')) + '.' : '') + '</p>' +
+    '<button class="cta" type="button" data-go="7">Visa hur passet delas med en bank</button>';
+  $('#sum6').textContent = spann(vs.lag, vs.hog) + '/år';
+  logga('Värdering körd med modell ' + r.modellversion + ': ' + spann(vs.lag, vs.hog) + ' per år');
+}
+
+/* Dela */
+var BANKER = ['Exempelbanken', 'Testbanken Syd', 'Provbanken'];
+function ritaDela(){
+  $('#banks').innerHTML = BANKER.map(function(b){ return '<button class="bankopt" type="button" data-bank="' + esc(b) + '" aria-pressed="' + (b === valdBank) + '">' + esc(b) + '</button>'; }).join('');
+  var n = Object.keys(pass).length;
+  $('#share-what').innerHTML = valdBank
+    ? '<strong>' + esc(valdBank) + ' får</strong><ul><li>Hela passet: ' + n + ' datapunkter med källa och verifieringsstatus.</li><li>Inte vår värdering, och inte vad vi tror att ni kan få.</li><li>Kontaktuppgifter bara om ni kryssar i det nedan.</li></ul><p class="ver" style="margin-top:8px">Samtyckestext för delning v0.1 · utkast, ej juristgranskat</p>'
+    : '<span class="lead">Välj en bank för att se exakt vad som delas.</span>';
+  $('#c-share-text').textContent = valdBank ? 'Jag godkänner att passet delas med ' + valdBank + '.' : 'Jag godkänner att passet delas med banken.';
+  $('#share').disabled = !(valdBank && $('#c-share').checked);
+}
+
+/* ---------------- Händelser ---------------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-go')){
+    var n = +t.getAttribute('data-go');
+    if (n === 2){ logga('Inloggad som Sara Lindqvist (test-BankID)'); $('#sum1').textContent = 'Sara Lindqvist'; }
+    if (n === 7) ritaDela();
+    ga(n);
+  }
+  if (t.id === 'give-consent'){ logga('Samtycke till insamling och värdering givet (text v0.1)', 'con'); $('#sum2').textContent = 'Givet'; ritaVal(); ga(3); }
+  if (t.id === 'start-fetch'){
+    document.querySelectorAll('.pick').forEach(function(c){ S.valda[c.getAttribute('data-id')] = c.checked; });
+    if (LIVE.pa && LIVE.bank){ laggTillLive(); S.valda.nordsund = false; S.valda.alvsund = false; S.valda['enable-live'] = true; logga('Bankkonton hämtas från Enables testmiljö: ' + LIVE.bank.name); }
+    if (!valda().length) return;
+    $('#sum3').textContent = valda().length + ' valda'; logga(valda().length + ' källor valda'); ritaKorningar(); ga(4);
+  }
+  if (t.hasAttribute('data-login')){ var k = KALLOR.filter(function(x){ return x.id === t.getAttribute('data-login'); })[0]; if (k) hamta(k); }
+  if (t.id === 'run-all'){
+    t.disabled = true;
+    valda().filter(function(k){ return k.adapter !== 'live'; }).reduce(function(p, k){ return p.then(function(){ return hamta(k); }); }, Promise.resolve()).then(function(){ t.disabled = false; });
+  }
+  if (t.hasAttribute('data-raw')){ var r = korningar[t.getAttribute('data-raw')]; r.visa = !r.visa; ritaKorningar(); }
+  if (t.id === 'to-fill'){
+    var miss = valda().filter(function(k){ return !(korningar[k.id] && korningar[k.id].s === 'ok'); });
+    if (miss.length) logga('Fortsätter utan: ' + miss.map(function(k){ return k.namn; }).join(', '));
+    ritaFyll(); ga(5);
+  }
+  if (t.id === 'run-model'){
+    var p = [];
+    var bv = las('bostad_varde'), ink = las('inkomst_brutto_ar'), ar = las('alvsund_ranta'), an = las('anstallningsform'), barn = las('hushall_barn');
+    if (bv != null) p.push(dp('bostad.varde', 'Bostadens värde', 'Hushåll och bostad', bv, 'kr', 'Kunden', 'egen'));
+    if (ink != null) p.push(dp('inkomst.brutto_ar', 'Bruttoinkomst per år', 'Inkomst och vardag', ink, 'kr', 'Kunden', 'egen'));
+    if (ar != null) p.push(dp('spar.alvsund.ranta', 'Sparkonto, Älvsund Sparbank, ränta', 'Konton och sparande', ar, '%', 'Kunden', 'egen'));
+    if (an) p.push(dp('hushall.anstallning', 'Anställning', 'Hushåll och bostad', an, '', 'Kunden', 'egen'));
+    if (barn != null) p.push(dp('hushall.barn', 'Barn i hushållet', 'Hushåll och bostad', barn, '', 'Kunden', 'egen'));
+    skriv(p); logga(p.length + ' egna uppgifter tillagda av kunden');
+    $('#sum5').textContent = p.length + ' tillagda';
+    ritaResultat(); ga(6);
+  }
+  if (t.hasAttribute('data-bank')){ valdBank = t.getAttribute('data-bank'); $('#c-share').checked = false; ritaDela(); }
+  if (t.id === 'share'){
+    var n = Object.keys(pass).length, id = 'LIG-' + new Date().toISOString().slice(0,10) + '-0001', kontakt = $('#c-contact').checked;
+    logga('Samtycke till delning med ' + valdBank + ' givet (text v0.1)', 'con');
+    logga('Leverans ' + id + ' skapad: ' + n + ' datapunkter, krypterad' + (kontakt ? ', med kontaktuppgifter' : ''));
+    $('#delivery').innerHTML = '<div class="delivery"><h3>Passet är delat med ' + esc(valdBank) + '</h3><dl>' +
+      '<dt>Leverans</dt><dd class="mono">' + esc(id) + '</dd><dt>Innehåll</dt><dd>' + n + ' datapunkter med källa och status</dd>' +
+      '<dt>Kontakt</dt><dd>' + (kontakt ? 'Banken får höra av sig' : 'Inga kontaktuppgifter delade') + '</dd><dt>Format</dt><dd>Krypterad fil med åtkomstlogg</dd>' +
+      '<dt>Gäller</dt><dd>Tills ni tar tillbaka samtycket</dd></dl><p class="note" style="margin-top:10px">Simulering: ingenting har skickats.</p></div>';
+    $('#sum7').textContent = valdBank; S.klara[7] = true; t.disabled = true;
+  }
+  if (t.classList.contains('ptab')){
+    vy = t.getAttribute('data-view');
+    document.querySelectorAll('.ptab').forEach(function(b){ b.setAttribute('aria-selected', String(b === t)); });
+    ritaPass();
+  }
+  if (t.id === 'reset') start();
+});
+document.addEventListener('change', function(e){
+  if (e.target.id === 'live-pa'){ LIVE.pa = e.target.checked; ritaLive(); }
+  if (e.target.id === 'live-bank'){ var i = +e.target.value; LIVE.bank = LIVE.banker[i] || null; }
+  if (e.target.id === 'c-collect') $('#give-consent').disabled = !e.target.checked;
+  if (e.target.id === 'c-share') $('#share').disabled = !(valdBank && e.target.checked);
+});
+
+function start(){
+  nollstall();
+  ['#sum1','#sum2','#sum3','#sum4','#sum5','#sum6','#sum7'].forEach(function(s){ $(s).textContent = ''; });
+  $('#c-collect').checked = false; $('#give-consent').disabled = true; $('#c-share').checked = false; $('#c-contact').checked = false;
+  $('#delivery').innerHTML = ''; $('#result').innerHTML = ''; $('#runs').innerHTML = ''; $('#share').disabled = true;
+  ritaVal(); ritaPass(); ritaLogg(); ritaSteg();
+}
+/* ---------------- Enables riktiga testmiljö ---------------- */
+function laggTillLive(){
+  if (KALLOR.some(function(k){ return k.adapter === 'live'; })) return;
+  KALLOR.unshift({ id:'enable-live', namn:LIVE.bank.name, vad:'Riktig testbank', via:'Enable (testmiljö)', grupp:'bank', adapter:'live' });
+}
+function ritaLive(){
+  var el = $('#live'); if (!el) return;
+  if (LIVE.laddar){ el.innerHTML = '<span class="lead">Kontrollerar om Enables testmiljö går att nå …</span>'; return; }
+  if (LIVE.fel){ el.innerHTML = '<strong>Enables testmiljö</strong><span class="err">' + esc(LIVE.fel) + '</span><span class="lead">Bankerna nedan är simulerade.</span>'; return; }
+  el.innerHTML = '<label class="check"><input type="checkbox" id="live-pa"' + (LIVE.pa ? ' checked' : '') + '><span><strong>Hämta bankkonton från Enables riktiga testmiljö</strong> <span class="tag-live">live</span><br><span class="lead">Ersätter de simulerade bankerna. Ni loggar in hos en testbank med Enables testuppgifter.</span></span></label>' +
+    (LIVE.pa ? '<div class="field"><label for="live-bank">Testbank</label><select id="live-bank">' + LIVE.banker.map(function(b, i){ return '<option value="' + i + '"' + (LIVE.bank === b ? ' selected' : '') + '>' + esc(b.name + ' (' + b.country + ')') + '</option>'; }).join('') + '</select></div>' : '');
+  if (LIVE.pa && !LIVE.bank) LIVE.bank = LIVE.banker[0] || null;
+}
+function laddaBanker(land){
+  return fetch(API + '?action=aspsps&country=' + land).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.fel || ('HTTP ' + r.status)); return d.aspsps || []; }); });
+}
+function initLive(){
+  if (location.protocol === 'file:'){ LIVE.laddar = false; LIVE.fel = 'Testmiljön nås bara när sidan körs på Netlify med nycklarna inlagda.'; ritaLive(); return; }
+  laddaBanker('SE').then(function(b){ return b.length ? b : laddaBanker('FI'); }).then(function(b){
+    LIVE.banker = b; LIVE.laddar = false; if (!b.length) LIVE.fel = 'Enable listade inga testbanker.'; ritaLive();
+  }).catch(function(e){ LIVE.laddar = false; LIVE.fel = 'Testmiljön svarade inte: ' + e.message; ritaLive(); });
+}
+function spara(extra){
+  try { sessionStorage.setItem(NYCKEL, JSON.stringify(Object.assign({ S:S, pass:pass, logg:logg, korningar:korningar, bank:LIVE.bank,
+    sum:['#sum1','#sum2','#sum3','#sum4'].map(function(s){ return $(s).textContent; }) }, extra || {}))); return true; } catch (e) { return false; }
+}
+function hamtaLive(k){
+  var r = korningar[k.id] = korningar[k.id] || { s:'wait', forsok:0 };
+  if (r.s === 'busy' || r.s === 'bankid' || r.s === 'ok') return Promise.resolve();
+  r.s = 'bankid'; r.forsok++; ritaKorningar();
+  var state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  logga('Skickar Sara till ' + k.namn + ' i Enables testmiljö');
+  if (!spara({ state:state })){ r.s = 'err'; logga('Fel: webbläsaren tillåter inte att flödet sparas under inloggningen.', 'err'); ritaKorningar(); return Promise.resolve(); }
+  return fetch(API + '?action=start', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ aspsp:LIVE.bank, state:state }) })
+    .then(function(x){ return x.json().then(function(d){ if (!x.ok) throw new Error(d.fel || ('HTTP ' + x.status)); return d; }); })
+    .then(function(d){ location.href = d.url; return new Promise(function(){}); })
+    .catch(function(e){ r.s = 'err'; logga('Fel: ' + e.message, 'err'); ritaKorningar(); });
+}
+function aterupta(){
+  var q = new URLSearchParams(location.search);
+  if (!q.get('code') && !q.get('error')) return;
+  var s; try { s = JSON.parse(sessionStorage.getItem(NYCKEL) || 'null'); } catch (e) { s = null; }
+  history.replaceState(null, '', location.pathname);
+  if (!s || s.state !== q.get('state')){ logga('Tillbaka från banken, men flödet kunde inte återställas. Börja om.', 'err'); return; }
+  S = s.S; pass = s.pass; korningar = s.korningar; LIVE.bank = s.bank; LIVE.pa = true;
+  logg = s.logg.map(function(e){ return { t:new Date(e.t), text:e.text, typ:e.typ }; });
+  laggTillLive();
+  ['#sum1','#sum2','#sum3','#sum4'].forEach(function(sel, i){ $(sel).textContent = s.sum[i] || ''; });
+  $('#c-collect').checked = true;
+  var r = korningar['enable-live'] = korningar['enable-live'] || { s:'wait', forsok:1 };
+  ritaVal(); ritaPass(); ritaLogg(); ritaSteg();
+  if (q.get('error')){ r.s = 'err'; ritaKorningar(); logga('Fel från banken: ' + (q.get('error_description') || q.get('error')), 'err'); return; }
+  r.s = 'busy'; ritaKorningar(); logga('Inloggad hos ' + LIVE.bank.name + ' i testmiljön. Hämtar konton …');
+  fetch(API + '?action=session', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ code:q.get('code') }) })
+    .then(function(x){ return x.json().then(function(d){ if (!x.ok) throw new Error(d.fel || ('HTTP ' + x.status)); return d; }); })
+    .then(function(d){
+      var k = KALLOR.filter(function(x){ return x.adapter === 'live'; })[0]; k.konton = d.konton; k.svar = d;
+      var res = skriv(ADAPTER.live(k));
+      r.s = 'ok'; r.nya = res.nya; r.ihop = res.ihop; ritaKorningar();
+      logga(d.konton.length + ' konton och ' + res.nya + ' datapunkter hämtade från ' + LIVE.bank.name + ' (Enable testmiljö)');
+      var el = document.querySelector('.step[data-step="4"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block:'start' });
+    })
+    .catch(function(e){ r.s = 'err'; ritaKorningar(); logga('Fel: ' + e.message, 'err'); });
+}
+
+start();
+initLive();
+aterupta();
+})();
+</script>
