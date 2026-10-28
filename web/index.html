@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liguwa – FinansPass</title>
+<meta name="description" content="FinansPass samlar hela din bankrelation i ett standardiserat, verifierat pass. Du ser vad relationen är värd, bestämmer vad du delar och låter bankerna konkurrera om den.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liguwa">
+<meta property="og:title" content="Liguwa – FinansPass">
+<meta property="og:description" content="FinansPass samlar hela din bankrelation i ett standardiserat, verifierat pass. Du ser vad relationen är värd, bestämmer vad du delar och låter bankerna konkurrera om den.">
+<meta property="og:url" content="https://liguwa.com/">
+<meta property="og:image" content="https://liguwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A0466C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="/analys.js" defer></script>
+</head>
+<body>
+<style>
+/* Layout: ett passomslag är sidans huvudperson. Det öppnas medan man scrollar, bankernas bud landar, sedan visas budtabellen. Därefter två problem som visas ett i taget. */
+:root{
+  --plum:#A0466C; --plum-700:#7A3150; --plum-900:#4A1C30; --plum-100:#F2E1E9; --plum-50:#FAF3F6;
+  --ink:#14201A; --ink-soft:#4B5550; --charcoal:#2E2A28;
+  --bg:#FFFFFF; --bg-alt:#F6F4F3; --surface:#FFFFFF; --line:#E6E2E0;
+  --btn:#14201A; --btn-ink:#FFFFFF;
+  --ok:#2F6B4F;
+  --f-display:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --wrap:1180px;
+  /* passets egna material, samma i båda teman */
+  --cover:#A0466C; --cover-dk:#7E3455; --foil:#F6DCE7; --paper:#FBF8F5; --paper-ink:#14201A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --plum:#E8A9C2; --plum-700:#F4CCDB; --plum-900:#F8DCE8; --plum-100:#3A2230; --plum-50:#221A1E;
+    --ink:#EEF1EF; --ink-soft:#A9B2AD; --charcoal:#1C2420;
+    --bg:#111814; --bg-alt:#161E1A; --surface:#1B231F; --line:#2B3530;
+    --btn:#EEF1EF; --btn-ink:#111814; --ok:#7CC4A0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --plum:#E8A9C2; --plum-700:#F4CCDB; --plum-900:#F8DCE8; --plum-100:#3A2230; --plum-50:#221A1E;
+  --ink:#EEF1EF; --ink-soft:#A9B2AD; --charcoal:#1C2420;
+  --bg:#111814; --bg-alt:#161E1A; --surface:#1B231F; --line:#2B3530;
+  --btn:#EEF1EF; --btn-ink:#111814; --ok:#7CC4A0;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--plum)}
+a:hover{color:var(--plum-700)}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-0.025em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:20px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-soft)}
+
+/* Ordmärke */
+.lockup{text-decoration:none;white-space:nowrap;line-height:1;letter-spacing:-0.02em}
+.lockup .wm{font-weight:800;color:var(--plum)}
+.lockup .wm-prod{font-weight:500;color:var(--ink)}
+
+/* Knappar och länkar */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn .arr{transition:transform .2s}
+.btn:hover{background:var(--plum);color:#fff}
+.btn:hover .arr{transform:translateX(4px)}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .2s,color .2s}
+.link:hover{color:var(--ink);text-decoration-color:var(--plum)}
+
+/* Header */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.site-head.scrolled{background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom-color:var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.site-head .lockup{font-size:24px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--plum)}
+.nav .btn,.nav a.btn{min-height:42px;padding:0 16px;font-size:14.5px;color:var(--btn-ink)}
+.nav a.btn:hover{color:#fff}
+@media (max-width:860px){ .nav a:not(.btn){display:none} }
+@media (max-width:400px){ .site-head .lockup{font-size:20px} .nav .btn{padding:0 13px} }
+
+/* ============ Sektioner ============ */
+section{padding-block:120px}
+section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2{font-size:clamp(34px,5vw,60px);font-weight:800;letter-spacing:-0.035em}
+.sec-head p{margin-top:20px;font-size:19px;color:var(--ink-soft);max-width:58ch}
+@media (max-width:700px){ section{padding-block:84px} .sec-head{margin-bottom:40px} }
+
+/* Scroll-reveal (bara när JS kör och rörelse är ok) */
+.js [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* För banker */
+.cmp-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
+.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:18px 24px;border-top:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-top:0;font-size:15px;font-weight:700;color:var(--ink)}
+.cmp thead th:last-child{color:var(--plum)}
+.cmp tbody th{font-weight:600;width:18%}
+.cmp td{color:var(--ink-soft);width:41%}
+.tiers{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tier{padding:28px;border-radius:22px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.tier .t{font-family:var(--f-mono);font-size:13px;color:var(--plum)}
+.tier h3{font-size:20px;font-weight:700;margin:10px 0 8px;letter-spacing:-0.01em}
+.tier p{font-size:15.5px;color:var(--ink-soft)}
+.asks{margin-top:64px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.asks h3{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-0.03em}
+.asks p{margin-top:14px;color:var(--ink-soft)}
+.asks ol{margin:0;padding:0;list-style:none;counter-reset:q}
+.asks li{counter-increment:q;display:grid;grid-template-columns:48px minmax(0,1fr);padding:22px 0;border-top:1px solid var(--line);font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:-0.01em;line-height:1.35}
+.asks li:last-child{border-bottom:1px solid var(--line)}
+.asks li::before{content:"0" counter(q);font-family:var(--f-mono);font-size:14px;color:var(--plum);font-weight:400;padding-top:5px}
+@media (max-width:900px){ .tiers{grid-template-columns:1fr} .asks{grid-template-columns:1fr;gap:28px} }
+
+/* Varför nu */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.why > div{padding:36px 32px 8px 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.why > div + div{padding-left:32px;border-left:1px solid var(--line)}
+.why .big{font-family:var(--f-display);font-weight:800;font-size:clamp(52px,6vw,80px);letter-spacing:-0.045em;color:var(--plum);line-height:.95;font-variant-numeric:tabular-nums}
+.why h3{font-size:19px;font-weight:700;letter-spacing:-0.01em}
+.why p{font-size:15.5px;color:var(--ink-soft)}
+.why .src{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+@media (max-width:860px){ .why{grid-template-columns:1fr} .why > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)} .why > div{padding-bottom:32px} }
+
+/* Anmälan */
+.signup .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.signup h2{font-size:clamp(38px,5.5vw,68px);font-weight:800;letter-spacing:-0.04em}
+.signup .intro p{margin-top:20px;font-size:19px;color:var(--ink-soft);max-width:42ch}
+.signup .intro .fine2{margin-top:28px;font-size:15px;color:var(--ink-soft);max-width:44ch;border-top:1px solid var(--line);padding-top:20px}
+form.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:22px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.f label,.f legend{font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.f .opt{font-weight:400;color:var(--ink-soft)}
+.f input[type=text],.f input[type=email],.f textarea,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+.f textarea{min-height:92px;resize:vertical}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--plum);box-shadow:0 0 0 3px color-mix(in srgb, var(--plum) 22%, transparent)}
+fieldset.f{border:0;padding:0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:14.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s}
+.chip input:checked + span{background:var(--plum);border-color:var(--plum);color:#fff}
+.chip input:focus-visible + span{outline:2px solid var(--plum);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-soft);line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--plum);flex:none}
+.form-msg{font-size:15px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb, #B3261E 12%, transparent);color:var(--ink)}
+.thanks{display:flex;flex-direction:column;gap:14px;padding:6px 0}
+.thanks h3{font-size:30px;font-weight:800;letter-spacing:-0.03em}
+.thanks p{color:var(--ink-soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){ .signup .wrap{grid-template-columns:1fr;gap:40px} }
+@media (max-width:520px){ .f-row{grid-template-columns:1fr} form.card{padding:22px} }
+
+/* Footer */
+footer{padding-block:56px 64px;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer .lockup{font-size:22px}
+footer .cols{display:flex;gap:48px;flex-wrap:wrap}
+footer .cols div{display:flex;flex-direction:column;gap:6px}
+footer .cols b{color:var(--ink);font-weight:600;margin-bottom:2px}
+footer a{color:var(--ink-soft);text-decoration:none}
+footer a:hover{color:var(--plum)}
+.fine{margin-top:32px;font-size:13px;max-width:80ch;line-height:1.55}
+@media (prefers-reduced-motion: reduce){ .js [data-reveal]{transition:none} }
+
+/* Ett plommonord per rubrik */
+h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
+.two-lines{max-width:none!important}
+.two-lines span{display:block}
+
+/* ============ Formulär, ny version ============ */
+.join{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+.join h2{font-size:clamp(38px,5.5vw,68px);font-weight:800;letter-spacing:-0.04em}
+.join .lead{margin-top:18px;font-size:19px;color:var(--ink-soft);max-width:34ch}
+.form2{background:var(--surface);border-radius:24px;padding:36px;box-shadow:0 1px 2px rgba(20,32,26,.05),0 30px 60px -36px rgba(74,28,48,.35);display:flex;flex-direction:column;gap:22px}
+.form2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form2 label.fl,.form2 .fl{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
+.form2 input[type=text],.form2 input[type=email],.form2 textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg-alt);border:1.5px solid transparent;border-radius:12px;padding:0 16px;height:54px;transition:border-color .15s,background .15s,box-shadow .15s}
+.form2 textarea{height:96px;padding:14px 16px;resize:vertical}
+.form2 input:focus,.form2 textarea:focus{outline:none;background:var(--surface);border-color:var(--plum);box-shadow:0 0 0 4px color-mix(in srgb, var(--plum) 15%, transparent)}
+.form2 input::placeholder,.form2 textarea::placeholder{color:color-mix(in srgb, var(--ink-soft) 70%, transparent)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--bg-alt);font-size:14.5px;font-weight:500;color:var(--ink);transition:background .15s,color .15s,box-shadow .15s}
+.seg input:checked + span{background:var(--ink);color:var(--bg)}
+.seg.light input:checked + span{background:var(--plum-50);color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.seg input:focus-visible + span{outline:2px solid var(--plum);outline-offset:2px}
+.form2 .consent{font-size:13px;line-height:1.5;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start}
+.form2 .consent input{width:18px;height:18px;margin-top:1px;accent-color:var(--plum);flex:none}
+.form2 .btn{width:100%;justify-content:center;min-height:56px;font-size:16.5px}
+.form2 .note{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:-8px}
+@media (max-width:900px){ .join{grid-template-columns:1fr;gap:36px} }
+@media (max-width:520px){ .form2{padding:24px} .form2 .row2{grid-template-columns:1fr} }
+
+
+/* ============ Berättelsen: passet ============ */
+.story{position:relative;height:460vh;height:460svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:68px}
+.stage .wrap{height:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.caps{display:grid;align-items:center}
+.cap{grid-area:1/1;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(24px);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap h1{font-size:clamp(46px,6.6vw,92px);font-weight:800;letter-spacing:-0.04em;line-height:.98}
+.cap h1 .q{display:block;color:var(--plum)}
+.cap h2{font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.035em}
+.cap p{margin-top:22px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft);max-width:36ch;line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:34px}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:opacity .3s}
+.hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--ink-soft),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.illus{position:absolute;right:20px;bottom:18px;font-size:12px;color:var(--ink-soft);opacity:0;transition:opacity .4s}
+.illus.on{opacity:1}
+
+.pp-stage{position:relative;height:100%;display:flex;align-items:center;justify-content:center;perspective:1800px;min-width:0}
+.pp-float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pp{--pw:min(400px,36vw,calc(62svh * .704));width:var(--pw);aspect-ratio:88/125;position:relative;transform-style:preserve-3d;will-change:transform,opacity}
+.pp-page,.pp-cover,.pp-face{position:absolute;inset:0;border-radius:6px 14px 14px 6px}
+.pp-page{background:var(--paper);color:var(--paper-ink);box-shadow:0 30px 60px -28px rgba(20,32,26,.45),0 2px 6px rgba(20,32,26,.12);
+  background-image:repeating-radial-gradient(circle at 120% 110%, transparent 0 9px, rgba(160,70,108,.07) 9px 10px),repeating-radial-gradient(circle at -20% -10%, transparent 0 11px, rgba(20,32,26,.04) 11px 12px);
+  padding:7% 8%;display:flex;flex-direction:column;font-size:calc(var(--pw) * .036)}
+.pp-cover{transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.pp-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pp-front{background:linear-gradient(150deg, #B04F7A 0%, var(--cover) 42%, var(--cover-dk) 100%);box-shadow:inset 7px 0 10px -6px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.08),0 30px 60px -24px rgba(74,28,48,.55),0 3px 8px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 10% 11%;color:var(--foil);text-align:center}
+.pp-front::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 30% 0%, rgba(255,255,255,.16), transparent 55%);pointer-events:none}
+.pp-front .t1{font-size:calc(var(--pw) * .043);letter-spacing:.32em;font-weight:600;text-transform:uppercase;opacity:.92}
+.pp-front svg{width:44%;height:auto;opacity:.95}
+.pp-front .lk{display:flex;flex-direction:column;gap:2px;line-height:1}
+.pp-front .lk b{font-weight:800;font-size:calc(var(--pw) * .135);letter-spacing:-0.03em;text-shadow:0 1px 0 rgba(0,0,0,.25),0 -1px 0 rgba(255,255,255,.12)}
+.pp-front .lk span{font-weight:500;font-size:calc(var(--pw) * .075);letter-spacing:-0.01em;opacity:.9}
+.pp-front .chip{width:13%;opacity:.85}
+.pp-back{transform:rotateY(180deg);background:#F3E6EC;box-shadow:inset -8px 0 12px -8px rgba(0,0,0,.25);border-radius:14px 6px 6px 14px;
+  background-image:repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(160,70,108,.12) 7px 8px);display:flex;align-items:flex-end;padding:10%}
+.pp-back p{font-size:calc(var(--pw) * .05);color:#4A1C30;font-weight:600;line-height:1.35;max-width:12em}
+.pp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(20,32,26,.15);padding-bottom:4%;margin-bottom:4%}
+.pp-head b{font-size:1.05em;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.pp-head span{font-family:var(--f-mono);font-size:.9em;color:#5b6660}
+.pp-rows{display:flex;flex-direction:column;flex:1}
+.pp-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:3.2% 0;border-bottom:1px dashed rgba(20,32,26,.14);opacity:0;transform:translateY(8px)}
+.pp-row .k{font-size:.82em;text-transform:uppercase;letter-spacing:.08em;color:#5b6660;grid-column:1/-1}
+.pp-row .v{font-family:var(--f-mono);font-size:1.18em;font-weight:500;letter-spacing:-0.01em}
+.pp-row .s{font-size:.82em;color:#2F6B4F;font-weight:600;align-self:center;white-space:nowrap}
+.pp-mrz{font-family:var(--f-mono);font-size:.78em;letter-spacing:.06em;color:#39433e;line-height:1.5;margin-top:4%;white-space:nowrap;overflow:hidden}
+.pp-row{position:relative;transition:background .4s}
+.pp-row::after{content:"";position:absolute;left:-6%;top:0;bottom:0;width:3px;border-radius:2px;background:#A0466C;transform:scaleY(0);transition:transform .4s}
+.pp-row.sig{background:rgba(160,70,108,.08)}
+.pp-row.sig::after{transform:scaleY(1)}
+.pp-row.sig .k{color:#7A3150}
+
+/* Budkortet, som i prototypen */
+.offers{position:absolute;left:50%;top:50%;width:min(500px,100%);transform:translate(-50%,-46%);opacity:0;pointer-events:none}
+.offers.on{pointer-events:auto}
+.oc{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -36px rgba(20,32,26,.45);padding:20px 22px}
+.oc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.oc-bank{font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.oc-bank small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-soft);margin-top:2px;letter-spacing:0}
+.oc-total{text-align:right}
+.oc-total b{display:block;font-family:var(--f-mono);font-weight:500;font-size:22px;color:var(--ok);line-height:1.1}
+.oc-total span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.oc-sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 2px}
+.oc-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.oc-line b{display:block;font-size:14px;font-weight:600}
+.oc-line span{font-size:13px;color:var(--ink)}
+.oc-line span i{font-style:normal;color:var(--ink-soft)}
+.oc-line .g{font-family:var(--f-mono);font-size:13.5px;font-weight:500;color:var(--ok);white-space:nowrap}
+.oc-tl{margin-top:8px;padding:11px 13px;border-radius:12px;background:var(--plum-50);border:1px solid var(--plum-100)}
+.oc-tl-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.oc-badge{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--plum);border:1px solid currentColor;border-radius:999px;padding:2px 8px}
+.oc-tl p{font-size:13.5px;margin-top:6px;line-height:1.4}
+.oc-why{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+.oc-why b{color:var(--ink);font-weight:600}
+.oc-meta{font-size:12px;color:var(--ink-soft);margin-top:12px}
+.oc-act{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.oc-act span{font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px}
+.oc-act .no{border:1px solid var(--line);color:var(--ink-soft)}
+.oc-act .yes{background:var(--btn);color:var(--btn-ink);transition:background .4s,box-shadow .4s}
+.oc.picked .oc-act .yes{background:var(--plum);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb, var(--plum) 25%, transparent)}
+.oc-more{margin-top:10px;font-size:13px;color:var(--ink-soft);text-align:center}
+.oc-more b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+[data-o]{opacity:0;transform:translateY(8px)}
+
+@media (max-width:860px){
+  .stage .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;align-content:start;padding-top:3svh}
+  .cap h1{font-size:clamp(38px,11vw,56px)}
+  .cap h2{font-size:clamp(28px,8vw,40px)}
+  .cap p{margin-top:12px;font-size:16px}
+  .cta{margin-top:18px;gap:16px}
+  .pp{--pw:min(62vw,calc(36svh * .704))}
+  .hint{display:none}
+  .illus{left:20px;right:auto}
+  .offers{transform:translate(-50%,-50%)}
+  .oc{padding:14px 16px}
+  .oc .std,.oc-meta,.oc-why{display:none}
+  .oc-total b{font-size:18px}
+}
+
+/* ============ Rörligt band med datapunkter ============ */
+.band{padding-block:34px;border-block:1px solid var(--line);overflow:hidden;background:var(--bg-alt);display:flex;flex-direction:column;gap:12px}
+.band .row{display:flex;gap:12px;width:max-content;will-change:transform}
+.fchip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
+.fchip b{font-weight:600}
+.fchip .mono{font-size:13.5px;color:var(--ink-soft)}
+.fchip .src{font-size:12px;font-weight:600;color:var(--ok)}
+
+/* ============ Två problem, en lösning ============ */
+.thread{position:relative;padding-left:72px;margin-top:64px;display:flex;flex-direction:column;gap:112px}
+.thread::before,.thread-fill{content:"";position:absolute;left:11px;top:6px;width:2px;border-radius:2px}
+.thread::before{bottom:0;background:var(--line)}
+.thread-fill{background:var(--plum);height:0;will-change:height}
+.node{position:relative;min-width:0}
+.node::before{content:"";position:absolute;left:-67px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .4s,border-color .4s,transform .4s}
+.node.lit::before{background:var(--plum);border-color:var(--plum);transform:scale(1.15)}
+.node-k{font-size:14px;font-weight:600;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:12px;display:block}
+.node.lit .node-k{color:var(--plum)}
+.node h3{font-size:clamp(28px,3.8vw,48px);font-weight:800;letter-spacing:-0.035em;max-width:20ch}
+.node h3 em{font-style:normal;color:var(--plum)}
+.node > p{margin-top:16px;font-size:18.5px;color:var(--ink-soft);max-width:56ch}
+.node-body{margin-top:36px}
+
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ledger > div{padding:30px 32px 32px;border-radius:22px;min-width:0}
+.ledger .bank{background:var(--charcoal);color:#F3EFEC}
+.ledger .you{background:var(--surface);border:1px solid var(--line)}
+.ledger h4{font-size:15px;font-weight:600;margin:0 0 16px}
+.ledger .bank h4{color:#C9C2BE}
+.ledger .you h4{color:var(--ink-soft)}
+.ledger ul{list-style:none;margin:0;padding:0}
+.ledger li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(127,127,127,.2);font-size:17px}
+.ledger li:first-child{border-top:0}
+.ledger li .mono{font-size:14.5px;white-space:nowrap}
+.ledger .bank .mono{color:#E8A9C2}
+.ledger .you .mono{color:var(--ink)}
+.ledger .you .unk{color:var(--ink-soft);font-family:var(--f-mono);font-size:13px;letter-spacing:.06em}
+.blur{filter:blur(5px);user-select:none;opacity:.8}
+
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,140px) minmax(0,1fr);align-items:stretch}
+.cv-people{display:flex;flex-direction:column;gap:14px}
+.cv-p{padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.cv-p span{font-size:13px;font-weight:600;color:var(--plum)}
+.cv-p b{font-size:16.5px;font-weight:600}
+.cv-mid{position:relative;min-height:1px}
+.cv-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.cv-lines path{fill:none;stroke:var(--plum);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.55;stroke-dasharray:4 5}
+.cv-std{align-self:center;padding:28px 30px;border-radius:20px;background:var(--bg-alt);border:1px dashed color-mix(in srgb, var(--ink-soft) 45%, transparent)}
+.cv-tag{display:inline-block;font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--surface)}
+.cv-std h4{margin:12px 0 10px;font-size:24px;font-weight:800;letter-spacing:-0.02em;color:var(--ink-soft)}
+.cv-std ul{list-style:none;margin:0;padding:0}
+.cv-std li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:16px}
+@media (max-width:900px){
+  .conv{grid-template-columns:1fr}
+  .cv-people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cv-p{padding:12px 14px}
+  .cv-p b{font-size:14.5px}
+  .cv-mid{display:none}
+  .cv-std{margin-top:14px}
+}
+.u-note{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+
+.solve{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.solve .sv{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sv-k{font-family:var(--f-mono);font-size:13px;color:var(--plum)}
+.solve h4{margin:0;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-0.035em;line-height:1.08}
+.solve p{margin-top:10px;font-size:18px;line-height:1.5;color:var(--ink-soft);max-width:48ch}
+.v-lead{font-size:clamp(28px,3.6vw,46px);font-weight:800;letter-spacing:-0.035em;line-height:1.12;text-wrap:balance;max-width:24ch}
+.v-body{margin-top:18px;font-size:19px;color:var(--ink-soft);max-width:60ch}
+
+
+/* Rälsen och låsningen (klassen sätts av JS på stora skärmar) */
+.rail{display:none}
+.v-intro{margin-left:-72px}
+.vpin.pinned{height:460vh;height:460svh}
+.vpin.pinned .vp-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:112px}
+.vpin.pinned .vp-grid{height:100%}
+.vpin.pinned .rail{display:flex;flex-direction:column;position:absolute;left:max(10px,calc((100vw - var(--wrap)) / 2 - 22px));top:50%;transform:translateY(-50%);height:220px;width:16px;transition:opacity .4s}
+.vpin.pinned .rail.off{opacity:0}
+@media (max-width:1100px){ .vpin.pinned .rail{display:none} }
+.rail::before,.rail-fill{content:"";position:absolute;left:6px;top:7px;width:2px;border-radius:2px}
+.rail::before{bottom:7px;background:var(--line)}
+.rail-fill{background:var(--plum);height:0;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.rail span{position:relative;flex:1;font-size:0}
+.rail span:last-child{flex:0 0 16px}
+.rail span::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .4s}
+.rail span.lit{color:var(--plum)}
+.rail span.lit::before{background:var(--plum);border-color:var(--plum)}
+.vpin.pinned .thread{display:grid;padding-left:0;margin-top:0;gap:0;align-content:start}
+.vpin.pinned .thread::before,.vpin.pinned .thread-fill,.vpin.pinned .node::before{display:none}
+.vpin.pinned .v-intro{margin-left:0}
+.vpin.pinned .frame{grid-area:1/1;opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.vpin.pinned .frame.on{opacity:1;transform:none;pointer-events:auto}
+.vpin.pinned .frame [data-reveal]{opacity:1!important;transform:none!important}
+.vpin.pinned .v-intro h2{font-size:clamp(44px,6vw,80px)}
+.vpin.pinned .node .node-k{display:none}
+.vpin.pinned .node h3{font-size:clamp(28px,3.2vw,42px)}
+.vpin.pinned .node-body{margin-top:26px}
+.vpin.pinned .ledger li{padding:10px 0;font-size:16px}
+.vpin.pinned .ledger > div{padding:22px 26px}
+.vpin.pinned .cv-people{gap:10px}
+@media (max-height:780px){ .vpin.pinned .vp-stage{padding-top:92px} .vpin.pinned .node > p{display:none} }
+
+/* ============ Din finansiella identitet ============ */
+.ident .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.ident .sec-head{margin-bottom:0}
+.ident h2 .hl{color:var(--plum)}
+.scene{position:relative;height:460px}
+.bp{position:absolute;left:0;top:0;width:var(--cw,190px);aspect-ratio:88/125;border-radius:6px 13px 13px 6px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;
+  color:var(--foil);background:linear-gradient(150deg,#B04F7A 0%,var(--cover) 42%,var(--cover-dk) 100%);
+  box-shadow:inset 6px 0 9px -6px rgba(0,0,0,.35),0 28px 48px -26px rgba(74,28,48,.55);will-change:transform}
+.bp.b2{background:linear-gradient(150deg,#8E3B5E 0%,#6E2A48 100%);z-index:2}
+.bp.b3{background:linear-gradient(150deg,#433C39 0%,#2E2A28 100%)}
+.bp .lk{font-size:13px;letter-spacing:-0.01em;line-height:1}
+.bp .lk b{font-weight:800;color:#fff}
+.bp .lk span{font-weight:500}
+.bp .who{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-0.03em;color:#fff;line-height:1.05}
+.bp p{font-size:12.5px;line-height:1.4;margin-top:6px}
+.bp .tag{position:absolute;top:14px;right:12px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.14)}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links line{stroke:var(--plum);stroke-width:2;stroke-dasharray:5 6}
+.combo{position:absolute;border:2px solid var(--plum);border-radius:26px;opacity:0;pointer-events:none}
+.combo span{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);white-space:nowrap;background:var(--bg-alt);padding:4px 14px;border-radius:999px;border:1px solid var(--plum);font-size:14px;font-weight:600;color:var(--plum)}
+.ident.pinned{height:260vh;height:260svh;padding:0;border:0}
+.ident.pinned .id-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:68px;overflow:hidden}
+.ident:not(.pinned) .scene{height:auto;display:flex;flex-direction:column;gap:14px}
+.ident:not(.pinned) .bp{position:relative;width:100%;aspect-ratio:auto;min-height:150px;transform:none!important}
+.ident:not(.pinned) .links,.ident:not(.pinned) .combo{display:none}
+@media (max-width:900px){ .ident .wrap{grid-template-columns:1fr;gap:36px} }
+
+@media (max-width:900px){
+  .v-intro{margin-left:-36px}
+  .thread{padding-left:36px;gap:80px;margin-top:40px}
+  .thread::before,.thread-fill{left:5px}
+  .node::before{left:-37px;width:12px;height:12px}
+  .ledger{grid-template-columns:1fr}
+  .solve .sv{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .ledger > div{padding:24px}
+}
+
+/* ============ Prototypen ============ */
+.proto-head{text-align:center;max-width:640px;margin:0 auto}
+.proto-head h2{font-size:clamp(34px,5vw,60px);font-weight:800;letter-spacing:-0.035em}
+.proto-head p{margin-top:16px;font-size:19px;color:var(--ink-soft)}
+.proto-steps{list-style:none;margin:48px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:980px}
+.proto-steps li{padding-top:16px;border-top:2px solid var(--line);font-size:15px;color:var(--ink-soft)}
+.proto-steps li b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:4px}
+.phone{width:min(430px,100%);margin:56px auto 0;border:1px solid var(--line);border-radius:30px;background:var(--bg-alt);padding:8px;box-shadow:0 40px 80px -40px rgba(74,28,48,.45)}
+.phone iframe{display:block;width:100%;height:780px;border:0;border-radius:23px;background:var(--bg-alt)}
+.proto-full{text-align:center;margin-top:20px}
+@media (max-width:860px){ .proto-steps{grid-template-columns:1fr 1fr} .phone iframe{height:700px} }
+@media (max-width:480px){ .proto-steps{grid-template-columns:1fr;gap:14px} }
+
+/* ============ Teaser för banker ============ */
+.bank-teaser{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:40px;align-items:end;padding:48px;border-radius:26px;background:var(--charcoal);color:#F3EFEC}
+.bank-teaser h2{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-0.035em}
+.bank-teaser p{margin-top:16px;font-size:18px;color:#D6D0CC;max-width:52ch}
+.bank-teaser .btn{background:#F3EFEC;color:#14201A}
+.bank-teaser .btn:hover{background:#E8A9C2;color:#14201A}
+@media (max-width:760px){ .bank-teaser{grid-template-columns:1fr;padding:30px} }
+
+@media (prefers-reduced-motion: reduce){
+  .pp-float,.hint i{animation:none}
+  .cap,.frame{transition:none}
+}
+.v-lead em{font-style:normal;color:var(--plum)}
+.v-body strong{font-weight:700;color:var(--plum)}
+
+/* ============ Testa själv och personaväljaren ============ */
+.micro{margin-top:14px!important;font-size:14px!important;color:var(--ink-soft);letter-spacing:.01em}
+.try{background:var(--plum-50);border-block:1px solid var(--plum-100)}
+.try-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.try h2{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-0.04em}
+.try .lead{margin-top:18px;font-size:19px;color:var(--ink-soft);max-width:40ch}
+.fine3{margin-top:18px;font-size:14px;color:var(--ink-soft);max-width:44ch}
+.try-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.try-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:24px 0;border-top:1px solid var(--plum-100)}
+.try-steps li:last-child{border-bottom:1px solid var(--plum-100)}
+.try-steps .mono{font-size:14px;color:var(--plum);padding-top:3px}
+.try-steps b{font-size:clamp(19px,2vw,23px);font-weight:700;letter-spacing:-0.015em}
+.try-steps p{margin-top:6px;font-size:16px;color:var(--ink-soft)}
+@media (max-width:900px){ .try-grid{grid-template-columns:1fr;gap:36px} }
+.pv-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:18px;background:var(--surface)}
+.personas{max-width:980px;margin:40px auto 0;text-align:center}
+.pers-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+.pers{font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .15s,background .15s}
+.pers b{font-size:15.5px;font-weight:700}
+.pers span{font-size:13.5px;color:var(--ink-soft)}
+.pers:hover{border-color:var(--plum)}
+.pers.on{border-color:var(--plum);background:var(--plum-50)}
+.pers.on b{color:var(--plum)}
+@media (max-width:700px){ .pers-row{grid-template-columns:1fr 1fr} }
+.proto-next{max-width:560px;margin:28px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;text-align:center}
+.proto-next p{font-size:17px;color:var(--ink-soft)}
+.proto-next p b{color:var(--ink)}
+
+/* Passet glider till testsidan */
+@view-transition{navigation:auto}
+#pp{view-transition-name:bankpass}
+::view-transition-group(bankpass){animation-duration:.95s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+
+/* ============ Mobil: meny i headern ============ */
+.menu-btn{display:none}
+.mnav{display:none}
+@media (max-width:860px){
+  .site-head .wrap{gap:10px}
+  .site-head .lockup{font-size:17px;margin-right:auto}
+  .menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:40px;height:40px;margin-left:-9px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;flex:none}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .nav .btn,.nav a.btn{min-height:38px;padding:0 12px;font-size:13px;white-space:nowrap}
+  .nav .cta-long{display:none}
+  .site-head.menu-open{background:var(--bg);border-bottom-color:var(--line)}
+  .mnav{display:block;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -28px rgba(20,32,26,.35);padding:4px 20px 22px}
+  .mnav[hidden]{display:none}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font-size:21px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);text-decoration:none}
+  .mnav a span{color:var(--plum);font-weight:500}
+  .mnav .mnav-mail{display:block;min-height:0;border:0;margin-top:18px;font-family:var(--f-mono);font-size:14px;font-weight:400;color:var(--ink-soft)}
+}
+@media (max-width:380px){ .site-head .lockup{font-size:15px} .nav .btn,.nav a.btn{padding:0 10px} }
+
+/* ============ Mobil: en skärm i taget ============ */
+.cv-lines-m{display:none}
+@media (max-width:860px){
+  .m-hide{display:none!important}
+}
+@media (max-width:900px){
+  /* Två problem, utan låsning: linjen ska inte gå genom rubriken */
+  .v-intro{position:relative;z-index:1;background:var(--bg);padding-bottom:8px}
+  /* Standard: linjerna går nedåt in i standardpaketet */
+  .conv{display:flex;flex-direction:column}
+  .cv-mid{display:block;height:58px}
+  .cv-lines{display:none}
+  .cv-lines-m{display:block;width:100%;height:100%;overflow:visible}
+  .cv-lines-m path{fill:none;stroke:var(--plum);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:.55;stroke-dasharray:4 5}
+  .cv-std{margin-top:0;padding:16px 18px;align-self:stretch}
+  .cv-std h4{margin:10px 0 4px;font-size:20px}
+  .cv-std ul{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .cv-std li{font-size:13.5px;padding:7px 0}
+
+  /* Två problem, låst: en bild per skärm */
+  .vpin.pinned{height:440vh;height:440svh}
+  .vpin.pinned .vp-stage{padding-top:calc(68px + 3svh)}
+  .vpin.pinned .v-intro h2{font-size:clamp(40px,11.5vw,56px)}
+  .vpin.pinned .v-intro p{font-size:17px}
+  .v-intro .two-lines span{display:inline}
+  .vpin.pinned .node h3{font-size:clamp(26px,7.4vw,34px)}
+  .vpin.pinned .node > p{display:none}
+  .vpin.pinned .node-body{margin-top:18px}
+  .vpin.pinned .ledger{gap:10px}
+  .vpin.pinned .ledger > div{padding:14px 18px 8px}
+  .vpin.pinned .ledger h4{margin-bottom:4px;font-size:13.5px}
+  .vpin.pinned .ledger li{padding:9px 0;font-size:15px}
+  .vpin.pinned .ledger li .mono{font-size:13px}
+  .vpin.pinned .ledger li.m-x{display:none}
+  .vpin.pinned .cv-p{padding:10px 12px}
+  .vpin.pinned .cv-p span{font-size:12px}
+  .vpin.pinned .cv-p b{font-size:14px;line-height:1.3}
+  .vpin.pinned .solve .sv{padding:14px 0;gap:4px}
+  .vpin.pinned .solve h4{font-size:clamp(22px,6.2vw,28px)}
+  .vpin.pinned .solve p{display:none}
+  .vpin.pinned .node-body.solve + .node-body{margin-top:9svh}
+  .vpin.pinned .v-lead{font-size:clamp(23px,6.4vw,30px)}
+  .vpin.pinned .v-body{margin-top:12px;font-size:17px}
+  .vpin.pinned .v-body .vb-intro{display:none}
+
+  /* Identiteten, låst: tre pass kopplas ihop */
+  .ident.pinned{height:300vh;height:300svh}
+  .ident.pinned .id-stage{flex-direction:column;align-items:stretch;padding-top:68px}
+  .ident.pinned .wrap{display:flex;flex-direction:column;align-items:stretch;gap:12px;flex:1;width:100%;min-height:0;padding-block:3svh 5svh}
+  .ident.pinned .sec-head h2{font-size:clamp(30px,8.4vw,40px)}
+  .ident.pinned .sec-head p{margin-top:12px;font-size:16px}
+  .ident.pinned .scene{flex:1;min-height:0;height:auto}
+  .ident.pinned .bp{padding:12px 10px;border-radius:5px 11px 11px 5px}
+  .ident.pinned .bp p{display:none}
+  .ident.pinned .bp .lk{font-size:11px;display:flex;flex-direction:column;gap:2px;line-height:1.05}
+  .ident.pinned .bp .lk span{font-size:10.5px;margin-left:-.28em}
+  .ident.pinned .bp .who{font-size:15px;letter-spacing:-0.02em}
+  .ident.pinned .combo span{font-size:13px;padding:3px 12px}
+}
+@media (max-width:860px){
+  /* Testa själv på en skärm */
+  .try-steps li{padding:14px 0}
+  .try-steps p{display:none}
+  .try h2{font-size:clamp(34px,9.6vw,44px)}
+  .try .lead{font-size:17px}
+  /* Prototypen: korten styr, appen fyller skärmen */
+  .proto-head p{font-size:16px}
+  .personas{margin-top:24px}
+  .pers{padding:10px 12px}
+  .pers b{font-size:14.5px}
+  .pers span{font-size:12.5px}
+  .proto-steps,.proto-next{display:none}
+  .phone{margin-top:20px;padding:6px;border-radius:26px;scroll-margin-top:76px}
+  .phone iframe{height:calc(100vh - 68px - 28px);height:calc(100svh - 68px - 28px);min-height:520px;max-height:760px;border-radius:21px}
+  .proto-full{margin-top:14px}
+  /* Kortare avslut */
+  .bank-teaser{padding:26px 24px;gap:20px}
+  .bank-teaser p{font-size:16px;margin-top:12px}
+  .join{gap:24px}
+  .join .lead{font-size:17px}
+  .form2{padding:22px 20px;gap:18px}
+}
+</style>
+
+<header class="site-head" id="head">
+  <div class="wrap">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Meny"><span></span><span></span></button>
+    <a class="lockup" href="#top" aria-label="Liguwa FinansPass, till toppen"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="#prototyp">Så fungerar det</a>
+      <a href="banker/index.html">För banker</a>
+      <a class="btn" href="testa/index.html"><span>Testa <span class="cta-long">med </span>dina siffror</span></a>
+    </nav>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Meny" hidden>
+    <a href="#prototyp">Så fungerar det <span>→</span></a>
+    <a href="testa/index.html">Testa med dina siffror <span>→</span></a>
+    <a href="banker/index.html">För banker <span>→</span></a>
+    <a href="#anmal">Få bud när vi öppnar <span>→</span></a>
+    <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ Berättelsen ============ -->
+<div class="story" id="story">
+  <div class="stage">
+    <div class="wrap">
+      <div class="caps">
+        <div class="cap on">
+          <h1>Bankerna vet ditt värde. <span class="q">Vet du?</span></h1>
+          <p>Banken räknar på hela din relation. Nu kan du också göra det, och få ett erbjudande byggt för just dig.</p>
+          <div class="cta">
+            <a class="btn m-hide" href="testa/index.html">Se vad din relation är värd <span class="arr" aria-hidden="true">→</span></a>
+            <a class="link" href="#prototyp">Se hur FinansPass fungerar</a>
+          </div>
+        </div>
+        <div class="cap">
+          <h2>Din finansiella identitet är <em>unik.</em></h2>
+          <p>Ingen sparar, lånar, investerar och betalar som du. Passet beskriver just din ekonomi. Verifierat, uppgift för uppgift.</p>
+        </div>
+        <div class="cap">
+          <h2>Varför ska <em>ditt</em> erbjudande vara standard?</h2>
+          <p>Du bestämmer vad som delas. Bankerna ser ett anonymt pass, med signalerna i hur du faktiskt lever, och kan bjuda efter just dig.</p>
+        </div>
+        <div class="cap">
+          <h2>Ett erbjudande byggt för <em>dig.</em></h2>
+          <p>Bankerna bjuder på det de ser i ditt pass, och du ser varför. Först när du tackar ja får banken veta vem du är.</p>
+          <div class="cta m-hide"><a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+
+      <div class="pp-stage">
+        <div class="pp-float" aria-hidden="true">
+          <div class="pp" id="pp">
+            <div class="pp-page">
+              <div class="pp-head"><b>Finansiellt pass</b><span>Nr 48291</span></div>
+              <div class="pp-rows">
+                <div class="pp-row"><span class="k">Inkomst · UC</span><span class="v">620 000 kr/år</span><span class="s">✓ verifierad</span></div>
+                <div class="pp-row"><span class="k">Bolån · UC</span><span class="v">3 120 000 kr</span><span class="s">✓ verifierad</span></div>
+                <div class="pp-row"><span class="k">Sparande · open banking</span><span class="v">184 300 kr</span><span class="s">✓ verifierad</span></div>
+                <div class="pp-row" data-sig><span class="k">Beteende · kortköp</span><span class="v">27 % utland</span><span class="s">✓ verifierad</span></div>
+                <div class="pp-row" data-sig><span class="k">Hushåll · BankID</span><span class="v">2 vuxna, 2 barn</span><span class="s">✓ verifierad</span></div>
+              </div>
+              <div class="pp-mrz">P&lt;LGW&lt;&lt;FINANSPASS&lt;&lt;FINANSIELLT&lt;PASS&lt;&lt;&lt;&lt;&lt;&lt;<br>48291&lt;&lt;&lt;SWE&lt;2609300&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04</div>
+            </div>
+            <div class="pp-cover" id="ppCover">
+              <div class="pp-face pp-front">
+                <div class="t1">Finansiellt pass</div>
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="1.5 2.5"/>
+                  <circle cx="50" cy="50" r="30"/>
+                  <path d="M41 33v34h19" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="lk"><b>Liguwa</b><span>FinansPass</span></div>
+                <svg class="chip" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="38" height="24" rx="3"/><circle cx="20" cy="13" r="6"/><path d="M1 13h13M26 13h13"/></svg>
+              </div>
+              <div class="pp-face pp-back"><p>Den här relationen tillhör dig.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offers" id="offers" role="group" aria-label="Exempel på ett bud">
+          <div class="oc" id="oc">
+            <div class="oc-top" data-o>
+              <div class="oc-bank">Bank C<small>Bud på hela relationen</small></div>
+              <div class="oc-total"><b>+16 900 kr</b><span>per år</span></div>
+            </div>
+            <div class="std">
+              <div class="oc-sec" data-o>Standard</div>
+              <div class="oc-line" data-o><div><b>Bolån</b><span>2,67 % ränta <i>· nu 2,95 %</i></span></div><span class="g">+8 700 kr</span></div>
+              <div class="oc-line" data-o><div><b>Sparkonto</b><span>2,00 % sparränta <i>· nu 0,5 %</i></span></div><span class="g">+2 800 kr</span></div>
+              <div class="oc-line" data-o><div><b>Fonder</b><span>0,40 % snittavgift <i>· nu 0,85 %</i></span></div><span class="g">+2 800 kr</span></div>
+            </div>
+            <div class="oc-sec" data-o>Skräddarsytt av Bank C</div>
+            <div class="oc-tl" data-o>
+              <div class="oc-tl-top"><span class="oc-badge">Resor och valuta</span><span class="g mono" style="color:var(--ok);font-size:13.5px">+2 000 kr</span></div>
+              <p>Kort med 0 % valutapåslag i ditt bankpaket.</p>
+              <div class="oc-why"><b>Banken såg:</b> 27 % av kortköpen i utländsk valuta.</div>
+            </div>
+            <div class="oc-tl" data-o>
+              <div class="oc-tl-top"><span class="oc-badge">Familj</span><span class="g mono" style="color:var(--ok);font-size:13.5px">+600 kr</span></div>
+              <p>Barnsparkonto med 3,0 % ränta för båda barnen.</p>
+              <div class="oc-why"><b>Banken såg:</b> två barn i hushållet.</div>
+            </div>
+            <div class="oc-meta" data-o>Giltigt i 21 dagar · indikativt tills Bank C har verifierat dina uppgifter</div>
+            <div class="oc-act" data-o aria-hidden="true"><span class="no">Nej tack</span><span class="yes">Gå vidare</span></div>
+          </div>
+          <div class="oc-more" data-o>Två bud till: Bank A <b>+10 600 kr</b> · Nischbank <b>+6 200 kr</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="hint" id="hint"><span>Scrolla</span><i></i></div>
+  </div>
+</div>
+
+<!-- ============ Band ============ -->
+<div class="band" aria-label="Exempel på datapunkter i passet">
+  <div class="row" data-drift="-1">
+    <span class="fchip"><b>Bolån</b><span class="mono">3 120 000 kr</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>Belåningsgrad</b><span class="mono">62 %</span><span class="src">beräknad</span></span>
+    <span class="fchip"><b>Villkorsändringsdag</b><span class="mono">om 47 dagar</span><span class="src">✓ dokument</span></span>
+    <span class="fchip"><b>Sparränta</b><span class="mono">≈ 0 %</span><span class="src">✓ open banking</span></span>
+    <span class="fchip"><b>Fondavgift</b><span class="mono">0,85 %</span><span class="src">✓ uppladdat</span></span>
+    <span class="fchip"><b>Pension</b><span class="mono">341 000 kr</span><span class="src">✓ inloggning</span></span>
+    <span class="fchip"><b>Utlandsköp</b><span class="mono">27 % av kortköpen</span><span class="src">✓ transaktioner</span></span>
+    <span class="fchip"><b>Resor</b><span class="mono">8 senaste året</span><span class="src">✓ transaktioner</span></span>
+    <span class="fchip"><b>Bolån</b><span class="mono">3 120 000 kr</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>Belåningsgrad</b><span class="mono">62 %</span><span class="src">beräknad</span></span>
+    <span class="fchip"><b>Villkorsändringsdag</b><span class="mono">om 47 dagar</span><span class="src">✓ dokument</span></span>
+  </div>
+  <div class="row" data-drift="1" style="margin-left:-600px">
+    <span class="fchip"><b>Inkomst</b><span class="mono">620 000 kr/år</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>UC-score</b><span class="mono">687 / 800</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>Månadssparande</b><span class="mono">4 200 kr</span><span class="src">identifierad</span></span>
+    <span class="fchip"><b>Billån</b><span class="mono">142 000 kr · 5,95 %</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>ISK</b><span class="mono">14 innehav</span><span class="src">✓ inloggning</span></span>
+    <span class="fchip"><b>Skuldkvot</b><span class="mono">5,3×</span><span class="src">beräknad</span></span>
+    <span class="fchip"><b>Hushåll</b><span class="mono">2 vuxna, 2 barn</span><span class="src">✓ BankID</span></span>
+    <span class="fchip"><b>Eget AB</b><span class="mono">lön + utdelning</span><span class="src">✓ dokument</span></span>
+    <span class="fchip"><b>Inkomst</b><span class="mono">620 000 kr/år</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>UC-score</b><span class="mono">687 / 800</span><span class="src">✓ UC</span></span>
+    <span class="fchip"><b>Månadssparande</b><span class="mono">4 200 kr</span><span class="src">identifierad</span></span>
+  </div>
+</div>
+
+<!-- ============ Vision: två problem, en lösning ============ -->
+<section id="vision" class="vpin" aria-labelledby="vision-h">
+ <div class="vp-stage">
+  <div class="wrap vp-grid">
+    <div class="rail" id="rail" aria-hidden="true"><i class="rail-fill" id="railFill"></i><span>Asymmetri</span><span>Standard</span><span>Lösningen</span></div>
+    <div class="thread" id="thread">
+      <span class="thread-fill" id="threadFill" aria-hidden="true"></span>
+      <div class="frame v-intro sec-head" data-reveal style="margin-bottom:0">
+        <h2 id="vision-h">Två problem. <em>En lösning.</em></h2>
+        <p class="two-lines"><span>Vi ser två problem i hur bankrelationer fungerar i dag.</span> <span>De hänger ihop, och FinansPass löser båda på en gång.</span></p>
+      </div>
+
+      <div class="node frame">
+        <span class="node-k">Asymmetri</span>
+        <h3 data-reveal>Banken vet <em>mycket</em> om dig. Du vet <em>mindre</em> om banken.</h3>
+        <p data-reveal>Banken ser dina flöden, sina marginaler och vad du är värd för dem över tid. Du ser några siffror, men inte vad helheten är värd.</p>
+        <div class="node-body ledger">
+          <div class="you" data-reveal>
+            <h4>Vad du ser</h4>
+            <ul>
+              <li>Ränta på bolånet <span class="mono">2,95 %</span></li>
+              <li class="m-x">Sparränta <span class="mono">0,5 %</span></li>
+              <li class="m-x">Fondavgift <span class="mono">0,85 %</span></li>
+              <li>Vad banken tjänar på dig <span class="mono blur" aria-label="okänt">14 200 kr/år</span></li>
+              <li>Vad relationen är värd <span class="unk">bankhemlighet</span></li>
+            </ul>
+          </div>
+          <div class="bank" data-reveal style="--d:.12s">
+            <h4>Vad banken ser</h4>
+            <ul>
+              <li>Marginal på ditt bolån <span class="mono">räknad</span></li>
+              <li class="m-x">Marginal på sparande och pension <span class="mono">räknad</span></li>
+              <li>Hur du använder dina pengar <span class="mono">analyserat</span></li>
+              <li class="m-x">Vad mer du kan köpa <span class="mono">modellerat</span></li>
+              <li>Vad du är värd över tid <span class="mono">modellerat</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="node frame">
+        <span class="node-k">Standard</span>
+        <h3 data-reveal>Du är <em>unik.</em> Relationen är standard.</h3>
+        <p data-reveal>Ditt finansiella beteende ser inte ut som någon annans. Ändå får nästan alla samma paket och samma listräntor.</p>
+        <div class="node-body">
+          <div class="conv" id="conv">
+            <div class="cv-people">
+              <div class="cv-p" data-reveal><span>Resenären</span><b>27 % av kortköpen utomlands</b></div>
+              <div class="cv-p" data-reveal style="--d:.08s"><span>Familjen</span><b>Två barn, sparar varje månad</b></div>
+              <div class="cv-p" data-reveal style="--d:.16s"><span>Företagaren</span><b>Eget aktiebolag vid sidan av</b></div>
+              <div class="cv-p" data-reveal style="--d:.24s"><span>Spararen</span><b>1,8 mkr i likvida medel</b></div>
+            </div>
+            <div class="cv-mid"><svg class="cv-lines" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 C 55 50, 45 200, 100 200"/><path d="M0 150 C 55 150, 45 200, 100 200"/>
+              <path d="M0 250 C 55 250, 45 200, 100 200"/><path d="M0 350 C 55 350, 45 200, 100 200"/>
+            </svg><svg class="cv-lines-m" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M50 0 C 50 34, 200 24, 200 58"/><path d="M150 0 C 150 34, 200 24, 200 58"/>
+              <path d="M250 0 C 250 34, 200 24, 200 58"/><path d="M350 0 C 350 34, 200 24, 200 58"/>
+            </svg></div>
+            <div class="cv-std" data-reveal style="--d:.3s">
+              <span class="cv-tag">Samma för alla</span>
+              <h4>Standardpaketet</h4>
+              <ul><li>Bankkort med valutapåslag</li><li>Listränta på bolånet</li><li>Sparkonto med låg ränta</li><li>Bankens egna fonder</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="node frame">
+        <span class="node-k">Lösningen</span>
+        <h3 data-reveal>FinansPass löser <em>båda.</em></h3>
+        <div class="node-body solve">
+          <div class="sv" data-reveal><span class="sv-k">Löser asymmetrin</span><div><h4>Du ser vad din relation är värd.</h4><p>Samma bild av din ekonomi som banken har, i ett pass som är ditt.</p></div></div>
+          <div class="sv" data-reveal style="--d:.1s"><span class="sv-k">Löser standarden</span><div><h4>Banken ser vem du är.</h4><p>Verifierat och anonymt, så att den kan bjuda på dig i stället för på ett snitt.</p></div></div>
+        </div>
+        <div class="node-body" data-reveal>
+          <p class="v-lead">Vår vision är att varje bankrelation ska vara lika unik som <em>kunden.</em></p>
+          <p class="v-body"><span class="vb-intro">Vi vill skapa en ny standard för hur en persons ekonomi beskrivs: ett pass som du äger, kan ta med dig och låta bankerna bjuda på. </span><strong>Allt i en bankrelation ska gå att förhandla.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ Testa själv ============ -->
+<section id="testa" class="try" aria-labelledby="try-h">
+  <div class="wrap try-grid">
+    <div data-reveal>
+      <h2 id="try-h">Hur ser <em>din</em> bankrelation ut?</h2>
+      <p class="lead">Fyll i ungefärliga siffror och se vad din relation är värd för en bank, och var du ser ut att ha standardvillkor.</p>
+      <div class="cta"><a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a></div>
+      
+    </div>
+    <ol class="try-steps" data-reveal style="--d:.1s">
+      <li><span class="mono">1</span><div><b>Fyll i ungefär</b><p>Reglage och intervall. Inga namn, inget BankID. Hoppa över det du inte har.</p></div></li>
+      <li><span class="mono">2</span><div><b>Se din relation i siffror</b><p>Vad banken uppskattningsvis tjänar på dig per år, del för del, och vilka signaler i din ekonomi som gör dig unik.</p></div></li>
+      <li><span class="mono">3</span><div><b>Berätta vad du tycker</b><p>Fyra korta frågor. Det är så vi bygger FinansPass.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Din finansiella identitet ============ -->
+<section class="ident alt" id="ident" aria-labelledby="ident-h">
+  <div class="id-stage">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="ident-h">Din finansiella identitet är <span class="hl">större än ett konto.</span></h2>
+        <p>Koppla ihop ditt FinansPass med din partner och ditt företag. Då ser bankerna hela er ekonomi, och ni får bud på hela relationen.</p>
+      </div>
+      <div class="scene" id="scene" aria-label="Tre FinansPass som kopplas ihop: ditt, din partners och ditt företags">
+        <svg class="links" id="links" aria-hidden="true"><line id="ln1"/><line id="ln2"/></svg>
+        <div class="bp b1"><div class="lk"><b>Liguwa</b><span>&nbsp;FinansPass</span></div><div><div class="who">Du</div><p>Lön, bolån, sparande, pension och hur du använder dina pengar.</p></div></div>
+        <div class="bp b2"><div class="lk"><b>Liguwa</b><span>&nbsp;FinansPass</span></div><div><div class="who">Din partner</div><p>Ansluter med eget BankID och väljer vad som tas med.</p></div></div>
+        <div class="bp b3"><div class="lk"><b>Liguwa</b><span>&nbsp;FinansPass</span></div><div><div class="who">Ditt företag</div><p>Bolagets bankaffär prissätts ihop med det privata.</p></div></div>
+        <div class="combo" id="combo"><span>En relation, starkare förhandling</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Prototypen ============ -->
+<section id="prototyp" aria-labelledby="proto-h">
+  <div class="wrap">
+    <div class="proto-head" data-reveal>
+      
+      <h2 id="proto-h">Så här kommer FinansPass att <em>fungera.</em></h2>
+      <p>Välj någon som liknar dig och se deras pass och bankernas bud. Eller klicka igenom hela kundresan från BankID.</p>
+    </div>
+    <div class="personas" role="group" aria-label="Välj en profil" data-reveal style="--d:.05s">
+      <div class="pers-row">
+        <button type="button" class="pers" data-p="BP-045"><b>Resenären</b><span>27 % av kortköpen utomlands</span></button>
+        <button type="button" class="pers" data-p="BP-001"><b>Familjen</b><span>Radhus, ett barn, dyrt privatlån</span></button>
+        <button type="button" class="pers" data-p="BP-042"><b>Företagaren</b><span>Eget aktiebolag, hyr</span></button>
+        <button type="button" class="pers" data-p="BP-006"><b>Spararen</b><span>2,3 mkr i fritt kapital</span></button>
+        <button type="button" class="pers" data-p="BP-010"><b>Första jobbet</b><span>24 år, hyr i Uppsala</span></button>
+        <button type="button" class="pers on" data-p=""><b>Hela kundresan</b><span>Börja med BankID</span></button>
+      </div>
+    </div>
+    <ol class="proto-steps" data-reveal style="--d:.1s">
+      <li><b>Logga in med BankID</b>Med ditt samtycke hämtar vi uppgifter om din ekonomi.</li>
+      <li><b>Anslut resten</b>Bank, fonder, pension och försäkring, eller ladda upp ett dokument.</li>
+      <li><b>Se värdet</b>Öppna menyn och välj Uppskattat värde.</li>
+      <li><b>Ta in bud</b>Välj banker under Erbjudanden och jämför.</li>
+    </ol>
+    <div class="phone" id="phone" data-reveal style="--d:.15s"><iframe id="protoFrame" src="app/index.html" title="Så fungerar FinansPass" loading="lazy"></iframe></div>
+    <div class="proto-next" data-reveal>
+      <p><b>Vill du se din egen?</b> Prova med dina riktiga siffror, anonymt.</p>
+      <a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <p class="proto-full"><a class="link" id="protoFull" href="app/index.html">Öppna i helskärm →</a></p>
+  </div>
+</section>
+
+<!-- ============ För banker (teaser) ============ -->
+<section aria-labelledby="bt-h">
+  <div class="wrap">
+    <div class="bank-teaser" data-reveal>
+      <div>
+        <h2 id="bt-h">Är du från en bank?</h2>
+        <p>Nå hushåll som själva har valt att vara öppna för ett erbjudande, med verifierad data om hela deras ekonomi. Locka med mer än listräntan.</p>
+      </div>
+      <a class="btn" href="banker/index.html">För banker <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Anmälan ============ -->
+<section id="anmal" class="alt" aria-labelledby="signup-h">
+  <div class="wrap join">
+    <div data-reveal>
+      <h2 id="signup-h">Få bud när <em>FinansPass öppnar.</em></h2>
+      <p class="lead">Lämna din e-post så hör vi av oss när bankerna kan börja lägga bud.<span class="m-hide"> Har du redan testat med dina siffror kan du hoppa över det här.</span></p>
+    </div>
+    <form class="form2" id="signup" name="signup" method="POST" action="tack/index.html" data-netlify="true" netlify-honeypot="bot-field" novalidate data-reveal style="--d:.1s">
+      <input type="hidden" name="form-name" value="signup">
+      <p class="hp"><label for="bot-field">Lämna tomt</label><input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off"></p>
+      <div data-fields style="display:flex;flex-direction:column;gap:22px">
+        <div><label class="fl" for="f-email">E-post</label><input type="email" id="f-email" name="epost" autocomplete="email" placeholder="namn@exempel.se" required data-label="din e-post"></div>
+        <div>
+          <span class="fl" id="role-l">Jag är</span>
+          <div class="seg" role="radiogroup" aria-labelledby="role-l">
+            <label><input type="radio" name="roll" value="privatperson" id="r-priv" checked><span>Privatperson</span></label>
+            <label><input type="radio" name="roll" value="bank" id="r-bank"><span>Från en bank</span></label>
+            <label><input type="radio" name="roll" value="investerare" id="r-inv"><span>Investerare</span></label>
+            <label><input type="radio" name="roll" value="annat" id="r-ann"><span>Annat</span></label>
+          </div>
+        </div>
+        <div>
+          <span class="fl" id="int-l">Vad vill du kunna förhandla om? (valfritt)</span>
+          <div class="seg light" role="group" aria-labelledby="int-l">
+            <label><input type="checkbox" id="i-bolan" name="intresse" value="bolån"><span>Bolån</span></label>
+            <label><input type="checkbox" id="i-spar" name="intresse" value="sparande"><span>Sparande</span></label>
+            <label><input type="checkbox" id="i-fond" name="intresse" value="fonder och ISK"><span>Fonder</span></label>
+            <label><input type="checkbox" id="i-pension" name="intresse" value="pension"><span>Pension</span></label>
+            <label><input type="checkbox" id="i-hela" name="intresse" value="hela relationen"><span>Hela relationen</span></label>
+          </div>
+        </div>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="samtycke" value="ja" required><span>Liguwa får spara min e-post för att kontakta mig om FinansPass. <a href="integritet/index.html">Integritetspolicy</a></span></label>
+        <div data-msg class="form-msg" role="alert" hidden></div>
+        <button class="btn" type="submit">Meddela mig <span class="arr" aria-hidden="true">→</span></button>
+        <p class="note">Kostnadsfritt och inte bindande.</p>
+      </div>
+      <div data-thanks class="thanks" hidden>
+        <h3>Du står på listan.</h3>
+        <p data-thanks-text>Vi hör av oss när det finns något att testa. Under tiden kan du testa med dina egna siffror.</p>
+        <p><a class="link" href="testa/index.html">Testa med dina siffror →</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="lockup" href="#top"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
+      <p style="margin-top:10px">Stockholm</p>
+    </div>
+    <div class="cols">
+      <div><b>Produkten</b><a href="testa/index.html">Testa med dina siffror</a><a href="#prototyp">Så fungerar det</a><a href="banker/index.html">För banker</a></div>
+      <div><b>Liguwa</b><a href="integritet/index.html">Integritet</a></div>
+      <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fine">FinansPass är under utveckling och erbjuder ännu inga finansiella tjänster. Banker, bud och belopp på sidan är exempel. © 2026 Liguwa.</p>
+  </div>
+</footer>
+
+<script>
+/* Delat mellan sidorna: header, scroll-reveal, uppräkning och formulär */
+var LG = (function(){
+  "use strict";
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b){ return clamp((p - a) / (b - a)); }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  function easeBack(t){ var c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+
+  /* Header blir solid när man scrollat */
+  var head = document.getElementById('head');
+  function onHead(){ if (head) head.classList.toggle('scrolled', window.scrollY > 10); }
+
+  /* En gemensam scroll-loop som sidorna kan hänga på */
+  var hooks = [onHead], ticking = false;
+  function frame(){ ticking = false; hooks.forEach(function(f){ f(); }); }
+  function req(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', req, { passive:true });
+  window.addEventListener('resize', req);
+  function onScroll(f){ hooks.push(f); req(); }
+
+  /* Innehåll glider upp */
+  function countUp(el){
+    el.querySelectorAll('[data-count]').forEach(function(n){
+      var to = parseFloat(n.getAttribute('data-count')), dec = +n.getAttribute('data-dec'), t0 = null;
+      function step(ts){
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 1400);
+        n.textContent = (to * easeOut(k)).toFixed(dec).replace('.', ',');
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  if (!reduce && 'IntersectionObserver' in window){
+    root.classList.add('js');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); countUp(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+  }
+
+  /* Formulär: Netlify Forms (POST till "/"), eller data-endpoint för annan tjänst */
+  var host = location.hostname;
+  document.querySelectorAll('form[data-netlify]').forEach(function(form){
+    var fields = form.querySelector('[data-fields]');
+    var thanks = form.querySelector('[data-thanks]');
+    var msg = form.querySelector('[data-msg]');
+    var btn = form.querySelector('button[type=submit]');
+    var btnHtml = btn.innerHTML;
+    var endpoint = form.getAttribute('data-endpoint') || '/';
+    var isLive = endpoint !== '/' || /(^|\.)liguwa\.(com|se)$/.test(host) || /\.netlify\.app$/.test(host);
+    function showError(t, el){ msg.textContent = t; msg.hidden = false; if (el) el.focus(); }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.hidden = true;
+      var req = form.querySelectorAll('[required]');
+      for (var i = 0; i < req.length; i++){
+        var el = req[i];
+        if (el.type === 'checkbox' && !el.checked){ showError('Kryssa i rutan för samtycke så att vi får spara dina uppgifter.'); return; }
+        if (el.type !== 'checkbox' && !el.value.trim()){ showError('Fyll i ' + (el.getAttribute('data-label') || 'fältet') + '.', el); return; }
+        if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())){ showError('Kontrollera e-postadressen, den ser inte komplett ut.', el); return; }
+      }
+      var done = function(preview){
+        fields.hidden = true; thanks.hidden = false;
+        if (preview){ var t = thanks.querySelector('[data-thanks-text]'); if (t) t.textContent = 'Det här är en förhandsvisning, så inget skickades. När sajten ligger live kommer det fram till oss.'; }
+      };
+      if (!isLive){ done(true); return; }
+      btn.disabled = true; btn.textContent = 'Skickar …';
+      var opts = endpoint === '/'
+        ? { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString() }
+        : { method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form) };
+      fetch(endpoint, opts).then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        done(false);
+      }).catch(function(){
+        btn.disabled = false; btn.innerHTML = btnHtml;
+        showError('Det kom inte fram. Försök igen om en stund, eller mejla hej@liguwa.com.');
+      });
+    });
+  });
+
+  return { reduce:reduce, clamp:clamp, seg:seg, easeOut:easeOut, easeBack:easeBack, onScroll:onScroll };
+})();
+
+(function(){
+  "use strict";
+  var seg = LG.seg, clamp = LG.clamp, easeOut = LG.easeOut, reduce = LG.reduce;
+  function progress(el){
+    var r = el.getBoundingClientRect(), total = el.offsetHeight - window.innerHeight;
+    return total > 0 ? clamp(-r.top / total) : 0;
+  }
+  var big = window.matchMedia('(min-width: 901px) and (min-height: 640px)');
+  var small = window.matchMedia('(max-width: 900px) and (min-height: 560px)');
+
+  /* ---------- Passet ---------- */
+  var story = document.getElementById('story');
+  var pp = document.getElementById('pp');
+  var cover = document.getElementById('ppCover');
+  var rows = [].slice.call(pp.querySelectorAll('.pp-row'));
+  var sigRows = [].slice.call(pp.querySelectorAll('.pp-row[data-sig]'));
+  var caps = [].slice.call(document.querySelectorAll('.cap'));
+  var offers = document.getElementById('offers');
+  var oc = document.getElementById('oc');
+  var oItems = [].slice.call(offers.querySelectorAll('[data-o]'));
+  var hint = document.getElementById('hint');
+  var ppStage = pp.closest('.pp-stage');
+  var curCap = 0;
+
+  function renderStory(p){
+    var pw = pp.offsetWidth;
+    var room = ppStage.clientWidth + (window.innerWidth > 860 ? 60 : -16);
+    var openScale = Math.min(1, room / (2 * pw));
+    var o = easeOut(seg(p, 0.08, 0.28));
+    var s = 1 - (1 - openScale) * o;
+    var back = easeOut(seg(p, 0.68, 0.76));
+    pp.style.transform = 'translateX(' + (o * pw * 0.5 * s) + 'px) translateY(' + (-back * 30) + 'px) rotateX(' + ((1 - o) * 10) + 'deg) rotateY(' + ((1 - o) * -22) + 'deg) scale(' + (s * (1 - back * 0.08)) + ')';
+    pp.style.opacity = 1 - back * 0.85;
+    cover.style.transform = 'rotateY(' + (-178 * o) + 'deg)';
+    rows.forEach(function(r, i){
+      var t = easeOut(seg(p, 0.22 + i * 0.03, 0.28 + i * 0.03));
+      r.style.opacity = t; r.style.transform = 'translateY(' + ((1 - t) * 8) + 'px)';
+    });
+    sigRows.forEach(function(r, i){ r.classList.toggle('sig', p > 0.50 + i * 0.06); });
+
+    var t = easeOut(seg(p, 0.70, 0.78));
+    offers.style.opacity = t;
+    offers.style.transform = 'translate(-50%,' + ((window.innerWidth > 860 ? -46 : -50) + (1 - t) * 8) + '%)';
+    offers.classList.toggle('on', t > 0.5);
+    var n = oItems.length;
+    oItems.forEach(function(el, i){
+      var k = easeOut(seg(p, 0.74 + i * (0.14 / n), 0.78 + i * (0.14 / n)));
+      el.style.opacity = k; el.style.transform = 'translateY(' + ((1 - k) * 8) + 'px)';
+    });
+    oc.classList.toggle('picked', p > 0.93);
+
+    var c = p < 0.10 ? 0 : p < 0.42 ? 1 : p < 0.69 ? 2 : 3;
+    if (c !== curCap){ caps[curCap].classList.remove('on'); caps[c].classList.add('on'); curCap = c; }
+    hint.style.opacity = p > 0.03 ? 0 : 1;
+  }
+
+  /* ---------- Bandet driver med scroll ---------- */
+  var drift = [].slice.call(document.querySelectorAll('[data-drift]'));
+  function renderBand(){
+    var y = window.scrollY;
+    drift.forEach(function(row){
+      row.style.transform = 'translateX(' + (+row.getAttribute('data-drift') * ((y * 0.35) % 900)) + 'px)';
+    });
+  }
+
+  /* ---------- Två problem: låses ett i taget på stora skärmar, annars en linje ---------- */
+  var vs = document.getElementById('vision');
+  var thread = document.getElementById('thread');
+  var fill = document.getElementById('threadFill');
+  var frames = [].slice.call(vs.querySelectorAll('.frame'));
+  var nodes = [].slice.call(thread.querySelectorAll('.node'));
+  var railSpans = [].slice.call(vs.querySelectorAll('.rail span'));
+  var railFill = document.getElementById('railFill');
+  var curF = -1;
+  function renderVision(){
+    if (vs.classList.contains('pinned')){
+      var p = progress(vs);
+      var f = p < 0.16 ? 0 : p < 0.44 ? 1 : p < 0.72 ? 2 : 3;
+      if (f !== curF){
+        frames.forEach(function(el, i){ el.classList.toggle('on', i === f); });
+        railSpans.forEach(function(el, i){ el.classList.toggle('lit', i < f); });
+        railFill.parentNode.classList.toggle('off', f === 0);
+        var rail = railFill.parentNode, h = rail.clientHeight - 14;
+        railFill.style.height = (f <= 1 ? 0 : (f - 1) / 2 * h) + 'px';
+        curF = f;
+      }
+    } else {
+      var r = thread.getBoundingClientRect(), mark = window.innerHeight * 0.55;
+      fill.style.height = Math.max(0, Math.min(r.height - 6, mark - r.top)) + 'px';
+      nodes.forEach(function(nd){ nd.classList.toggle('lit', nd.getBoundingClientRect().top < mark); });
+    }
+  }
+
+  /* ---------- Tre FinansPass kopplas ihop ---------- */
+  var id = document.getElementById('ident');
+  var scene = document.getElementById('scene');
+  var cards = [].slice.call(scene.querySelectorAll('.bp'));
+  var ln = [document.getElementById('ln1'), document.getElementById('ln2')];
+  var combo = document.getElementById('combo');
+  function lerp(a, b, t){ return a + (b - a) * t; }
+  function renderIdent(){
+    if (!id.classList.contains('pinned')) return;
+    var p = progress(id);
+    var W = scene.clientWidth, H = scene.clientHeight;
+    var w = Math.min(200, W * (small.matches ? 0.3 : 0.29)), h = Math.min(w * 125 / 88, H * 0.62); w = Math.min(w, h * 88 / 125);
+    scene.style.setProperty('--cw', w + 'px');
+    var m = easeOut(seg(p, 0.30, 0.70));                 // ihopkoppling
+    var spread = [[0.17, -4], [0.5, 0], [0.83, 4]], merged = [[0.5 - 0.30 * w / W, -8], [0.5, 0], [0.5 + 0.30 * w / W, 8]];
+    var intro = easeOut(seg(p, 0.0, 0.18));
+    var pts = [];
+    cards.forEach(function(c, i){
+      var cx = lerp(spread[i][0], merged[i][0], m) * W, cy = H * lerp(0.5, 0.46, m);
+      var rot = lerp(spread[i][1], merged[i][1], m);
+      c.style.transform = 'translate(' + (cx - w / 2) + 'px,' + (cy - h / 2 + (1 - intro) * 30) + 'px) rotate(' + rot + 'deg)';
+      c.style.opacity = intro;
+      pts.push([cx, cy]);
+    });
+    var lk = seg(p, 0.14, 0.34), fade = 1 - seg(p, 0.62, 0.72);
+    [[0, 1], [1, 2]].forEach(function(pair, k){
+      var a = pts[pair[0]], b = pts[pair[1]], l = ln[k];
+      l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]);
+      l.setAttribute('x2', lerp(a[0], b[0], lk)); l.setAttribute('y2', lerp(a[1], b[1], lk));
+      l.style.opacity = lk > 0 ? fade : 0;
+    });
+    var cb = easeOut(seg(p, 0.70, 0.86));
+    var cw = w * (1 + 2 * 0.30) + 70, chh = h + 70;
+    combo.style.width = cw + 'px'; combo.style.height = chh + 'px';
+    combo.style.left = (W / 2 - cw / 2) + 'px'; combo.style.top = (H * 0.46 - chh / 2) + 'px';
+    combo.style.opacity = cb; combo.style.transform = 'scale(' + (1.06 - 0.06 * cb) + ')';
+  }
+
+  function setModes(){
+    var on = (big.matches || small.matches) && !reduce;
+    vs.classList.toggle('pinned', on);
+    id.classList.toggle('pinned', on);
+    if (!on){ frames.forEach(function(f){ f.classList.remove('on'); }); curF = -1; cards.forEach(function(c){ c.style.transform = ''; c.style.opacity = ''; }); }
+    curF = -1;
+  }
+  if (big.addEventListener){ big.addEventListener('change', setModes); small.addEventListener('change', setModes); }
+  setModes();
+
+  if (reduce){
+    renderStory(1);
+    caps.forEach(function(c, i){ c.classList.toggle('on', i === 0); }); curCap = 0;
+  } else {
+    LG.onScroll(function(){ renderStory(progress(story)); renderBand(); });
+  }
+  LG.onScroll(renderVision);
+  LG.onScroll(renderIdent);
+})();
+
+/* Personaväljaren styr prototypen */
+(function(){
+  var fr=document.getElementById('protoFrame'), full=document.getElementById('protoFull');
+  document.querySelectorAll('.pers').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.pers').forEach(function(x){ x.classList.toggle('on', x===b); });
+      var id=b.getAttribute('data-p'), url='app/index.html'+(id?'#'+id:'');
+      if(!id){ fr.src='about:blank'; setTimeout(function(){ fr.src='app/index.html'; },30); } else { fr.src=url; }
+      full.href=url;
+      if (window.innerWidth <= 860){ var ph=document.getElementById('phone'); if (ph) ph.scrollIntoView({behavior: LG.reduce ? 'auto' : 'smooth', block:'start'}); }
+    });
+  });
+})();
+
+/* Mobilmenyn */
+(function(){
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mnav'), head=document.getElementById('head');
+  if(!btn||!nav) return;
+  function set(open){ nav.hidden=!open; btn.setAttribute('aria-expanded', open?'true':'false'); head.classList.toggle('menu-open', open); }
+  btn.addEventListener('click',function(){ set(nav.hidden); });
+  nav.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !nav.hidden){ set(false); btn.focus(); } });
+  document.addEventListener('click',function(e){ if(!nav.hidden && !head.contains(e.target)) set(false); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>860) set(false); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liguwa.com/sitemap.xml
