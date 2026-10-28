@@ -22,11 +22,12 @@ web/
 
 Koppla repot i Netlify (Site configuration → Build & deploy → Link repository) och sätt:
 
-- **Base directory:** `web`
+- **Base directory:** tomt
 - **Build command:** tomt
-- **Publish directory:** `web`
 
-Därefter publiceras sajten automatiskt vid varje push till `main`. Formulären `signup` och `banksamtal` hanteras av Netlify Forms.
+`netlify.toml` i roten sätter publiceringsmappen till `web` och funktionsmappen till `netlify/functions`. Lås publiceringen under Deploys ("Lock to stop auto publishing") så att en push bara bygger en version och ingenting går live förrän någon klickar "Publish deploy". Formulären `signup` och `banksamtal` hanteras av Netlify Forms.
+
+Drar ni i stället upp mappen `web/` för hand gäller `web/netlify.toml`, och sandlådans funktion följer inte med.
 
 ## Ändra innehållet
 
