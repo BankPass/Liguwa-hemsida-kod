@@ -6,7 +6,7 @@ Här beskriver vi vilka personuppgifter vi behandlar när du använder FinansPas
 
 ## Personuppgiftsansvarig
 
-Liguwa AB, organisationsnummer 559608-4482, är personuppgiftsansvarig för behandlingen i FinansPass. Frågor om dataskydd: dataskydd@liguwa.com. Övriga frågor: hej@liguwa.com.
+Liguwa AB, organisationsnummer 559608-4482, är personuppgiftsansvarig för behandlingen i FinansPass. Postadress: Liguwa AB, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka. Frågor om dataskydd: dataskydd@liguwa.com. Övriga frågor: hej@liguwa.com.
 
 ## Vilka uppgifter vi behandlar
 
