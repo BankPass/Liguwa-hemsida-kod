@@ -2,7 +2,7 @@
 
 *Utkast 2026-11-24 – granskas av jurist före lansering.*
 
-FinansPass använder bara kakor och lagring som behövs för att tjänsten ska fungera. Därför frågar vi inte om samtycke för dem (6 kap. 18 § lagen om elektronisk kommunikation). Vi använder inga kakor för reklam, spårning eller analys, och inga tredjepartskakor.
+FinansPass använder bara kakor och lagring som behövs för att tjänsten ska fungera. Därför frågar vi inte om samtycke för dem (9 kap. 28 § lagen (2022:482) om elektronisk kommunikation). Vi använder inga kakor för reklam, spårning eller analys, och inga tredjepartskakor.
 
 | Namn | Typ | Syfte | Hur länge |
 |---|---|---|---|
