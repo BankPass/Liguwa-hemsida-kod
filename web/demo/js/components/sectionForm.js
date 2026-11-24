@@ -5,6 +5,7 @@ import { listEditor } from './loanPartsEditor.js';
 import { fileUpload } from './fileUpload.js';
 import { validateSection } from '../validate.js';
 import { assetEditor } from './assetCard.js';
+import { verifyPanel, docFields, VERIFY_PITCH } from './verifyPanel.js';
 import api from '../api/index.js';
 
 /**
@@ -37,9 +38,10 @@ export function normalizeDraft(section, draft) {
  * sectionForm(section, { draft, docs, onChange, idPrefix, extra })
  * draft: { nyckel: värde } – muteras direkt.
  * extra(section, draft): valfri nod som visas sist (t.ex. live-belåningsgrad).
+ * uploads: 'inline' (vid varje fält), 'group' (samlat sist, hopfällt) eller 'none' (eget steg i flödet).
  * Returnerar { el, validate(showAll) -> errors, isValid() }
  */
-export function sectionForm(section, { draft, docs, onChange = () => {}, idPrefix = section.id, extra = null }) {
+export function sectionForm(section, { draft, docs, onChange = () => {}, idPrefix = section.id, extra = null, uploads = 'inline' }) {
   const root = h('div', { class: 'stack-lg' });
   const extraSlot = h('div');
   let controls = new Map();
@@ -149,10 +151,20 @@ export function sectionForm(section, { draft, docs, onChange = () => {}, idPrefi
         block.append(ctrl.el);
       }
 
-      if (f.doc) block.append(fileUpload({ fieldPath: `${section.tier}.${f.key}`, label: f.doc.label, docs, onChanged: onChange }));
+      if (f.doc && uploads === 'inline') block.append(fileUpload({ fieldPath: `${section.tier}.${f.key}`, label: f.doc.label, docs, onChanged: onChange }));
       blocks.push(block);
     }
-    mount(root, blocks, extraSlot);
+    let verify = null;
+    const withDocs = uploads === 'group' ? docFields(section, draft) : [];
+    if (withDocs.length) {
+      const hasDoc = withDocs.some((f) => docs.some((d) => d.fieldPath === `${section.tier}.${f.key}`));
+      verify = h('details', { class: 'fold', open: hasDoc || null },
+        h('summary', null, h('span', null, 'Verifiera uppgifterna ', h('span', { class: 'opt' }, 'valfritt'))),
+        h('div', { class: 'fold-body stack' },
+          h('p', { class: 'small', style: { margin: 0 } }, VERIFY_PITCH),
+          verifyPanel({ groups: [{ section, fields: withDocs }], docs, onChanged: onChange, showTitles: false })));
+    }
+    mount(root, blocks, extraSlot, verify);
     if (extra) mount(extraSlot, extra(section, draft));
     refreshErrors();
   }

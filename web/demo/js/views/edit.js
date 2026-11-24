@@ -8,6 +8,7 @@ import { TIERS, TIER1_STEPS, sectionById, sectionsInTier, tierById } from '../se
 import { valuesOf, sectionStatus, ltv, sumMortgage } from '../derive.js';
 import { validateSection } from '../validate.js';
 import { sectionForm, normalizeDraft } from '../components/sectionForm.js';
+import { verifyPanel, docFields, VERIFY_PITCH } from '../components/verifyPanel.js';
 import { stepper } from '../components/stepper.js';
 import { statusPill } from '../components/sectionCard.js';
 import { fieldRow } from '../components/fieldRow.js';
@@ -130,7 +131,8 @@ function wizard(container, ctx, data, startId) {
   for (const s of TIER1_STEPS) initial[s.id] = payload(s, drafts[s.id]);
   const visited = new Set();
 
-  const steps = [...TIER1_STEPS.map((s) => ({ id: s.id, label: s.step })), { id: 'granska', label: 'Granska' }];
+  const steps = [...TIER1_STEPS.map((s) => ({ id: s.id, label: s.step })), { id: 'verifiera', label: 'Verifiera' }, { id: 'granska', label: 'Granska' }];
+  const tier1Docs = () => docs.some((d) => d.fieldPath.startsWith('tier1.'));
   let idx;
   if (startId === 'tier1') {
     const firstMissing = TIER1_STEPS.findIndex((s) => Object.keys(validateSection(s, drafts[s.id])).length);
@@ -148,6 +150,7 @@ function wizard(container, ctx, data, startId) {
 
   const stepState = () => steps.map((s, i) => {
     if (s.id === 'granska') return { ...s, done: false, error: false };
+    if (s.id === 'verifiera') return { ...s, done: tier1Docs(), error: false };
     const errs = validateSection(sectionById(s.id), drafts[s.id]);
     const ok = !Object.keys(errs).length;
     return { ...s, done: ok, error: !ok && visited.has(s.id) && i !== idx };
@@ -170,11 +173,12 @@ function wizard(container, ctx, data, startId) {
     updateNotice();
     const step = steps[idx];
     if (step.id === 'granska') { renderReview(); return; }
+    if (step.id === 'verifiera') { renderVerify(); return; }
     const section = sectionById(step.id);
     let form;
     const showLtv = section.id === 'bolan' || section.id === 'bostad';
     form = sectionForm(section, {
-      draft: drafts[section.id], docs, idPrefix: `w-${section.id}`,
+      draft: drafts[section.id], docs, idPrefix: `w-${section.id}`, uploads: 'none',
       onChange: () => { updateNotice(); },
       extra: showLtv ? () => liveLtv() : null,
     });
@@ -183,7 +187,7 @@ function wizard(container, ctx, data, startId) {
       visited.add(section.id);
       if (Object.keys(errs).length) { renderStepper(); return; }
       go(idx + 1);
-    } }, idx === steps.length - 2 ? 'Nästa: Granska' : 'Nästa →');
+    } }, steps[idx + 1].id === 'verifiera' ? 'Nästa: Verifiera' : 'Nästa →');
     const back = idx > 0 ? h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => { visited.add(section.id); go(idx - 1); } }, '← Tillbaka') : h('a', { class: 'btn btn-ghost', href: '#/pass' }, 'Avbryt');
     mount(body, h('section', { class: 'card', 'aria-labelledby': `step-${section.id}` },
       h('p', { class: 'eyebrow' }, `Steg ${idx + 1} av ${steps.length}`),
@@ -195,6 +199,20 @@ function wizard(container, ctx, data, startId) {
         h('div', { class: 'row' },
           isDirty() ? h('button', { type: 'button', class: 'link-btn small', onclick: () => go(steps.length - 1) }, 'Gå till granska och spara') : null,
           next))));
+  }
+
+  function renderVerify() {
+    const groups = TIER1_STEPS.map((s) => ({ section: s, fields: docFields(s, drafts[s.id]) }));
+    mount(body, h('section', { class: 'card', 'aria-labelledby': 'step-verifiera' },
+      h('p', { class: 'eyebrow' }, `Steg ${idx + 1} av ${steps.length} · valfritt`),
+      h('h2', { id: 'step-verifiera', class: 'h-section' }, 'Verifiera uppgifterna'),
+      h('p', null, VERIFY_PITCH),
+      h('p', { class: 'small muted' }, 'Ladda upp det du har nära till hands. Du kan hoppa över steget och lägga till underlag senare under Mina uppgifter.'),
+      verifyPanel({ groups, docs, onChanged: () => renderStepper() }),
+      h('hr', { class: 'sep' }),
+      h('div', { class: 'row-between' },
+        h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => go(idx - 1) }, '← Tillbaka'),
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => go(idx + 1) }, tier1Docs() ? 'Nästa: Granska' : 'Hoppa över och granska'))));
   }
 
   function renderReview() {
@@ -270,7 +288,7 @@ function single(container, ctx, data, section) {
   router.setLeaveGuard(isDirty);
   const noticeSlot = h('div');
   const updateNotice = () => mount(noticeSlot, data.hasActiveShares && isDirty() ? activeShareNotice() : null);
-  const form = sectionForm(section, { draft, docs, idPrefix: `s-${section.id}`, onChange: updateNotice });
+  const form = sectionForm(section, { draft, docs, idPrefix: `s-${section.id}`, onChange: updateNotice, uploads: 'group' });
   initial = payload(section, draft); // efter normalisering av listor
   const attest = attestBox();
   const errBox = h('div', { 'aria-live': 'polite' });

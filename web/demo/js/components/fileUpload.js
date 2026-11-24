@@ -8,7 +8,7 @@ import { openModal, confirmDialog } from './modal.js';
 
 const ACCEPT = '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png';
 const MAX = 10 * 1024 * 1024;
-const MASK_ADVICE = 'Dölj kontonummer och sådant som inte behövs. Välj gärna årsbesked i stället för lönespec – en lönespec kan visa fackavgift och sjukfrånvaro.';
+export const MASK_ADVICE = 'Dölj kontonummer och sådant som inte behövs. Välj gärna årsbesked i stället för lönespec – en lönespec kan visa fackavgift och sjukfrånvaro.';
 
 export function openPreview(doc) {
   const url = api.documents.previewUrl(doc.id);
@@ -32,7 +32,7 @@ export function openPreview(doc) {
  * fileUpload({ fieldPath, label, docs, onChanged })
  * docs är en delad array med alla dokument; komponenten uppdaterar den.
  */
-export function fileUpload({ fieldPath, label, docs, onChanged = () => {} }) {
+export function fileUpload({ fieldPath, label, docs, onChanged = () => {}, advice = true }) {
   const errId = `upl-err-${fieldPath.replace(/\W/g, '-')}`;
   const err = h('p', { class: 'err', id: errId, 'aria-live': 'polite' });
   const listEl = h('ul', { class: 'upload-list' });
@@ -92,6 +92,6 @@ export function fileUpload({ fieldPath, label, docs, onChanged = () => {} }) {
     h('div', { class: 'upload-head' },
       h('div', null, h('b', null, label), h('div', { class: 'tiny muted' }, 'Valfritt. PDF, JPG eller PNG, max 10 MB.')),
       btn),
-    h('p', { class: 'advice' }, icon('shield'), MASK_ADVICE),
+    advice ? h('p', { class: 'advice' }, icon('shield'), MASK_ADVICE) : null,
     listEl, err);
 }

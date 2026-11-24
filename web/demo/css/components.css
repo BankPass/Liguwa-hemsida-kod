@@ -62,6 +62,20 @@
 .field { display:flex; flex-direction:column; gap:6px; min-width:0; }
 .field > label, .field > .label, legend.label { font-size:14px; font-weight:600; color:var(--ink); }
 .field .hint { font-size:13px; color:var(--ink-soft); margin:0; line-height:1.45; }
+.label-row { display:flex; align-items:center; gap:8px; }
+.label-row > label { font-size:14px; font-weight:600; color:var(--ink); }
+.opt { font-weight:400; color:var(--ink-soft); }
+.info-btn {
+  position:relative; flex:none; width:22px; height:22px; border-radius:50%;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+  font:italic 600 13px/1 Georgia, 'Times New Roman', serif; display:inline-grid; place-items:center;
+  cursor:pointer; padding:0; vertical-align:middle; margin-left:6px;
+}
+.label-row .info-btn { margin-left:0; }
+.info-btn::after { content:""; position:absolute; inset:-11px; }
+.info-btn[aria-expanded="true"] { background:var(--plum-700); border-color:var(--plum-700); color:var(--bg); }
+.info-btn:focus-visible { outline:2px solid var(--plum-700); outline-offset:2px; }
+.field .hint:not([hidden]) { background:var(--bg-alt); border-radius:10px; padding:8px 12px; }
 .req { color:var(--plum-700); margin-left:2px; }
 .input, .select {
   height:48px; padding:0 16px; border-radius:var(--r-field);
@@ -223,6 +237,8 @@ button.doc-pill { cursor:pointer; }
 .upload-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
 .upload-head b { font-size:14px; }
 .upload .advice { font-size:12.5px; color:var(--ink-soft); margin:0; display:flex; gap:8px; }
+.verify-advice { font-size:13px; color:var(--ink-soft); margin:0; display:flex; gap:8px; padding:10px 12px; background:var(--bg-alt); border-radius:10px; }
+.verify-advice svg { width:16px; height:16px; flex:none; margin-top:2px; color:var(--plum-700); }
 .upload .advice svg { width:16px; height:16px; flex:none; margin-top:2px; color:var(--plum-700); }
 .upload-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
 .upload-list li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; background:var(--surface); border:1px solid var(--line); border-radius:10px; font-size:13.5px; }

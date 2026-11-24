@@ -27,12 +27,22 @@ function liveGroup(input) {
  * Returnerar { el, setError(msg) }
  */
 export function control(def, { id, value, onChange, onBlur = () => {}, required = def.required }) {
-  const hintId = def.help ? `${id}-hint` : null;
+  // "Valfritt." i början av hjälptexten blir en kort markering vid etiketten. Resten av texten
+  // ligger bakom en i-knapp så att formuläret blir kort i mobilen. Skärmläsare får texten ändå.
+  const optional = !required && /^Valfritt\.?\s*/.test(def.help || '');
+  const helpText = (def.help || '').replace(/^Valfritt\.?\s*/, '') || null;
+  const hintId = helpText ? `${id}-hint` : null;
   const errId = `${id}-err`;
   const err = h('p', { class: 'err', id: errId, 'aria-live': 'polite' });
   const describedBy = [hintId, errId].filter(Boolean).join(' ');
-  const labelText = [def.label, required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null];
-  const hint = def.help ? h('p', { class: 'hint', id: hintId }, def.help) : null;
+  const hint = helpText ? h('p', { class: 'hint', id: hintId, hidden: true }, helpText) : null;
+  const infoBtn = helpText ? h('button', { type: 'button', class: 'info-btn', 'aria-expanded': 'false', 'aria-controls': hintId, 'aria-label': `Mer om ${def.label.toLowerCase()}` }, 'i') : null;
+  if (infoBtn) infoBtn.addEventListener('click', () => {
+    hint.hidden = !hint.hidden;
+    infoBtn.setAttribute('aria-expanded', String(!hint.hidden));
+  });
+  const labelText = [def.label, optional ? h('span', { class: 'opt' }, ' valfritt') : null, required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null];
+  const labelRow = (labelEl) => (infoBtn ? h('div', { class: 'label-row' }, labelEl, infoBtn) : labelEl);
   let focusables = [];
 
   const common = { id, 'aria-describedby': describedBy, 'aria-required': required ? 'true' : null };
@@ -45,7 +55,7 @@ export function control(def, { id, value, onChange, onBlur = () => {}, required 
     input.addEventListener('blur', () => { if (opts.onBlurFmt) opts.onBlurFmt(input); onBlur(); });
     focusables = [input];
     const inner = opts.suffix ? h('div', { class: 'input-wrap', style: `--sfx:${opts.suffix.length}ch` }, input, h('span', { class: 'suffix', 'aria-hidden': 'true' }, opts.suffix)) : input;
-    return h('div', { class: 'field' }, h('label', { for: id }, labelText), hint, inner, err);
+    return h('div', { class: 'field' }, labelRow(h('label', { for: id }, labelText)), hint, inner, err);
   };
 
   switch (def.type) {
@@ -75,7 +85,7 @@ export function control(def, { id, value, onChange, onBlur = () => {}, required 
       sel.value = value ?? '';
       sel.addEventListener('change', () => { onChange(sel.value || null, { structural: true }); onBlur(); });
       focusables = [sel];
-      el = h('div', { class: 'field' }, h('label', { for: id }, labelText), hint, sel, err);
+      el = h('div', { class: 'field' }, labelRow(h('label', { for: id }, labelText)), hint, sel, err);
       break;
     }
     case 'radio':
@@ -103,7 +113,7 @@ export function control(def, { id, value, onChange, onBlur = () => {}, required 
       });
       focusables = inputs.map((l) => l.querySelector('input'));
       el = h('fieldset', { class: 'field', 'aria-describedby': describedBy, role: multi ? 'group' : 'radiogroup', 'aria-labelledby': legendId, 'aria-required': required && !multi ? 'true' : null },
-        h('legend', { class: 'label', id: legendId, style: { marginBottom: '6px' } }, labelText), hint, h('div', { class: 'chips' }, inputs), err);
+        h('legend', { class: 'label', id: legendId, style: { marginBottom: '6px' } }, labelText, infoBtn), hint, h('div', { class: 'chips' }, inputs), err);
       break;
     }
     default:

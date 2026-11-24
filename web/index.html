@@ -184,6 +184,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 .join{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
 .join h2{font-size:clamp(38px,5.5vw,68px);font-weight:800;letter-spacing:-0.04em}
 .join .lead{margin-top:18px;font-size:19px;color:var(--ink-soft);max-width:34ch}
+.go-cta{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .form2{background:var(--surface);border-radius:24px;padding:36px;box-shadow:0 1px 2px rgba(20,32,26,.05),0 30px 60px -36px rgba(74,28,48,.35);display:flex;flex-direction:column;gap:22px}
 .form2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form2 label.fl,.form2 .fl{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
@@ -621,17 +622,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <nav class="nav" aria-label="Huvudmeny">
       <a href="#prototyp">Så fungerar det</a>
       <a href="banker/index.html">För banker</a>
-      <a href="https://app.liguwa.com">Logga in</a>
-      <a class="btn" href="testa/index.html"><span>Testa <span class="cta-long">med </span>dina siffror</span></a>
+      <a class="btn" href="https://app.liguwa.com"><span>Logga in<span class="cta-long"> med BankID</span></span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
     <a href="#prototyp">Så fungerar det <span>→</span></a>
-    <a href="testa/index.html">Testa med dina siffror <span>→</span></a>
     <a href="banker/index.html">För banker <span>→</span></a>
-    <a href="demo/index.html">Testa demot <span>→</span></a>
-    <a href="#anmal">Få bud när vi öppnar <span>→</span></a>
-    <a href="https://app.liguwa.com">Logga in <span>→</span></a>
+    <a href="https://app.liguwa.com">Logga in med BankID <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
   </nav>
 </header>
@@ -645,9 +642,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <div class="caps">
         <div class="cap on">
           <h1>Bankerna vet ditt värde. <span class="q">Vet du?</span></h1>
-          <p>Banken räknar på hela din relation. Nu kan du också göra det, och få ett erbjudande byggt för just dig.</p>
+          <p>Banken räknar på hela din relation. Samla din i ett pass, välj vilka banker som får se det och få ett erbjudande byggt för just dig.</p>
           <div class="cta">
-            <a class="btn m-hide" href="testa/index.html">Se vad din relation är värd <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn" href="https://app.liguwa.com">Logga in med BankID <span class="arr" aria-hidden="true">→</span></a>
             <a class="link" href="#prototyp">Se hur FinansPass fungerar</a>
           </div>
         </div>
@@ -662,7 +659,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         <div class="cap">
           <h2>Ett erbjudande byggt för <em>dig.</em></h2>
           <p>Bankerna bjuder på det de ser i ditt pass, och du ser varför. Först när du tackar ja får banken veta vem du är.</p>
-          <div class="cta m-hide"><a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a></div>
         </div>
       </div>
 
@@ -845,23 +841,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
  </div>
 </section>
 
-<!-- ============ Testa själv ============ -->
-<section id="testa" class="try" aria-labelledby="try-h">
-  <div class="wrap try-grid">
-    <div data-reveal>
-      <h2 id="try-h">Hur ser <em>din</em> bankrelation ut?</h2>
-      <p class="lead">Fyll i ungefärliga siffror och se vad din relation är värd för en bank, och var du ser ut att ha standardvillkor.</p>
-      <div class="cta"><a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a></div>
-      
-    </div>
-    <ol class="try-steps" data-reveal style="--d:.1s">
-      <li><span class="mono">1</span><div><b>Fyll i ungefär</b><p>Reglage och intervall. Inga namn, inget BankID. Hoppa över det du inte har.</p></div></li>
-      <li><span class="mono">2</span><div><b>Se din relation i siffror</b><p>Vad banken uppskattningsvis tjänar på dig per år, del för del, och vilka signaler i din ekonomi som gör dig unik.</p></div></li>
-      <li><span class="mono">3</span><div><b>Berätta vad du tycker</b><p>Fyra korta frågor. Det är så vi bygger FinansPass.</p></div></li>
-    </ol>
-  </div>
-</section>
-
 <!-- ============ Din finansiella identitet ============ -->
 <section class="ident alt" id="ident" aria-labelledby="ident-h">
   <div class="id-stage">
@@ -917,48 +896,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   </div>
 </section>
 
-<!-- ============ Anmälan ============ -->
-<section id="anmal" class="alt" aria-labelledby="signup-h">
+<!-- ============ Kom igång ============ -->
+<section id="kom-igang" class="alt" aria-labelledby="go-h">
   <div class="wrap join">
     <div data-reveal>
-      <h2 id="signup-h">Få bud när <em>FinansPass öppnar.</em></h2>
-      <p class="lead">Lämna din e-post så hör vi av oss när bankerna kan börja lägga bud.<span class="m-hide"> Har du redan testat med dina siffror kan du hoppa över det här.</span></p>
+      <h2 id="go-h">Skapa ditt <em>FinansPass.</em></h2>
+      <p class="lead">Logga in med BankID och fyll i dina uppgifter. Du väljer själv vilka banker som får se dem. Det kostar ingenting och du kan radera allt när du vill.</p>
     </div>
-    <form class="form2" id="signup" name="signup" method="POST" action="tack/index.html" data-netlify="true" netlify-honeypot="bot-field" novalidate data-reveal style="--d:.1s">
-      <input type="hidden" name="form-name" value="signup">
-      <p class="hp"><label for="bot-field">Lämna tomt</label><input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off"></p>
-      <div data-fields style="display:flex;flex-direction:column;gap:22px">
-        <div><label class="fl" for="f-email">E-post</label><input type="email" id="f-email" name="epost" autocomplete="email" placeholder="namn@exempel.se" required data-label="din e-post"></div>
-        <div>
-          <span class="fl" id="role-l">Jag är</span>
-          <div class="seg" role="radiogroup" aria-labelledby="role-l">
-            <label><input type="radio" name="roll" value="privatperson" id="r-priv" checked><span>Privatperson</span></label>
-            <label><input type="radio" name="roll" value="bank" id="r-bank"><span>Från en bank</span></label>
-            <label><input type="radio" name="roll" value="investerare" id="r-inv"><span>Investerare</span></label>
-            <label><input type="radio" name="roll" value="annat" id="r-ann"><span>Annat</span></label>
-          </div>
-        </div>
-        <div>
-          <span class="fl" id="int-l">Vad vill du kunna förhandla om? (valfritt)</span>
-          <div class="seg light" role="group" aria-labelledby="int-l">
-            <label><input type="checkbox" id="i-bolan" name="intresse" value="bolån"><span>Bolån</span></label>
-            <label><input type="checkbox" id="i-spar" name="intresse" value="sparande"><span>Sparande</span></label>
-            <label><input type="checkbox" id="i-fond" name="intresse" value="fonder och ISK"><span>Fonder</span></label>
-            <label><input type="checkbox" id="i-pension" name="intresse" value="pension"><span>Pension</span></label>
-            <label><input type="checkbox" id="i-hela" name="intresse" value="hela relationen"><span>Hela relationen</span></label>
-          </div>
-        </div>
-        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="samtycke" value="ja" required><span>Liguwa får spara min e-post för att kontakta mig om FinansPass. <a href="integritet/index.html">Integritetspolicy</a></span></label>
-        <div data-msg class="form-msg" role="alert" hidden></div>
-        <button class="btn" type="submit">Meddela mig <span class="arr" aria-hidden="true">→</span></button>
-        <p class="note">Kostnadsfritt och inte bindande.</p>
-      </div>
-      <div data-thanks class="thanks" hidden>
-        <h3>Du står på listan.</h3>
-        <p data-thanks-text>Vi hör av oss när det finns något att testa. Under tiden kan du testa med dina egna siffror.</p>
-        <p><a class="link" href="testa/index.html">Testa med dina siffror →</a></p>
-      </div>
-    </form>
+    <div class="go-cta" data-reveal style="--d:.1s">
+      <a class="btn" href="https://app.liguwa.com">Logga in med BankID <span class="arr" aria-hidden="true">→</span></a>
+      <a class="link" href="demo/index.html">Eller klicka runt i demot först</a>
+    </div>
   </div>
 </section>
 
@@ -971,7 +919,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p style="margin-top:10px">Stockholm</p>
     </div>
     <div class="cols">
-      <div><b>Produkten</b><a href="testa/index.html">Testa med dina siffror</a><a href="demo/index.html">Testa demot</a><a href="banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
+      <div><b>Produkten</b><a href="#prototyp">Så fungerar det</a><a href="demo/index.html">Testa demot</a><a href="banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
       <div><b>Juridiskt</b><a href="integritet/index.html">Integritetspolicy</a><a href="villkor/index.html">Villkor</a><a href="kakor/index.html">Kakor</a></div>
       <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a><a href="mailto:dataskydd@liguwa.com" class="mono" style="font-size:13.5px">dataskydd@liguwa.com</a></div>
     </div>
