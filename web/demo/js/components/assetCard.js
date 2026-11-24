@@ -5,7 +5,7 @@ import { icon } from '../icons.js';
 import * as fmt from '../format.js';
 import { sourceBadge, badge } from './sourceBadge.js';
 import { fieldRow } from './fieldRow.js';
-import { statusPill } from './sectionCard.js';
+import { statusPill, foldCard } from './sectionCard.js';
 import { assetDialog } from './assetPicker.js';
 import { kindOf, itemTitle, itemSub, sumValue, sumKey, distribution, initials } from '../assets.js';
 import { sectionStatus } from '../derive.js';
@@ -134,12 +134,8 @@ export function assetSectionCard(section, { tierData = {}, docs = [], derivedRow
   }
   const hasOtherFields = section.fields.some((f) => f.type !== 'assets');
 
-  return h('article', { class: `card section-card asset-card${section.layout === 'wide' ? ' is-wide' : ''}`, 'aria-labelledby': titleId },
-    h('div', { class: 'card-head' },
-      h('div', { class: 'title' },
-        h('h3', { id: titleId, class: 'h4', style: { fontSize: section.layout === 'wide' ? '22px' : '18px', margin: 0 } }, section.title),
-        pill),
-      addBtn),
+  return foldCard({ section, titleId, pill, extraClass: ` asset-card${section.layout === 'wide' ? ' is-wide' : ''}`, body: [
+    h('div', { class: 'fold-actions' }, addBtn),
     answeredNo
       ? h('div', { class: 'rows' }, fieldRow({
         label: main.gate, def: { type: 'text' }, valueEl: document.createTextNode('Nej'),
@@ -149,7 +145,7 @@ export function assetSectionCard(section, { tierData = {}, docs = [], derivedRow
       : assetBlock(main, { items, onAdd: (kind) => open({ kind }), onEdit: (item) => open({ item }), partnerName: ctx.partnerName }),
     otherRows.length ? h('div', { class: 'rows asset-extra' }, otherRows) : null,
     hasOtherFields ? h('div', { class: 'actions' },
-      h('a', { class: 'link-arrow', href: `#/redigera/${section.id}`, 'aria-label': `Fler uppgifter: ${section.title}` }, 'Fler uppgifter')) : null);
+      h('a', { class: 'link-arrow', href: `#/redigera/${section.id}`, 'aria-label': `Fler uppgifter: ${section.title}` }, 'Fler uppgifter')) : null] });
 }
 
 /**

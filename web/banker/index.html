@@ -292,6 +292,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font-size:21px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);text-decoration:none}
   .mnav a span{color:var(--plum);font-weight:500}
   .mnav .mnav-mail{display:block;min-height:0;border:0;margin-top:18px;font-family:var(--f-mono);font-size:14px;font-weight:400;color:var(--ink-soft)}
+  .mnav .mnav-legal{display:flex;gap:18px;margin:12px 0 0;font-size:14px}
+  .mnav .mnav-legal a{display:inline;min-height:0;border:0;font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:380px){ .site-head .lockup{font-size:15px} .nav .btn,.nav a.btn{padding:0 10px} }
 
@@ -381,19 +383,19 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Meny"><span></span><span></span></button>
     <a class="lockup" href="../index.html" aria-label="Liguwa FinansPass, till startsidan"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
     <nav class="nav" aria-label="Huvudmeny">
-      <a href="../index.html#prototyp">Så fungerar det</a>
-      <a href="index.html" aria-current="page">För banker</a>
-      <a href="https://app.liguwa.com">Logga in</a>
+      <a href="../index.html">För privatpersoner</a>
+      <a href="../demo/bank/index.html">Bankens demo</a>
+      <a href="https://app.liguwa.com/bank/">Logga in</a>
       <a class="btn" href="#samtal"><span>Boka<span class="cta-long"> ett</span> samtal</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
-    <a href="../index.html">Startsidan <span>→</span></a>
-    <a href="../index.html#prototyp">Så fungerar det <span>→</span></a>
-    <a href="../demo/index.html">Testa demot <span>→</span></a>
-    <a href="https://app.liguwa.com">Logga in <span>→</span></a>
+    <a href="../demo/bank/index.html">Bankens demo <span>→</span></a>
     <a href="#samtal">Boka ett samtal <span>→</span></a>
+    <a href="https://app.liguwa.com/bank/">Logga in för banker <span>→</span></a>
+    <a href="../index.html">För privatpersoner <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
+    <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
   </nav>
 </header>
 

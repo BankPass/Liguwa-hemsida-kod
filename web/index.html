@@ -219,6 +219,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 .cap h2{font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.035em}
 .cap p{margin-top:22px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft);max-width:36ch;line-height:1.5}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:34px}
+.cap p.soon{margin-top:26px;font-size:14.5px;line-height:1.5;max-width:44ch;display:flex;gap:10px;align-items:baseline}
+.cap p.soon::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--plum);transform:translateY(-1px)}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:opacity .3s}
 .hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--ink-soft),transparent);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -528,6 +530,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .mnav a{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line);font-size:21px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);text-decoration:none}
   .mnav a span{color:var(--plum);font-weight:500}
   .mnav .mnav-mail{display:block;min-height:0;border:0;margin-top:18px;font-family:var(--f-mono);font-size:14px;font-weight:400;color:var(--ink-soft)}
+  .mnav .mnav-legal{display:flex;gap:18px;margin:12px 0 0;font-size:14px}
+  .mnav .mnav-legal a{display:inline;min-height:0;border:0;font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:380px){ .site-head .lockup{font-size:15px} .nav .btn,.nav a.btn{padding:0 10px} }
 
@@ -622,14 +626,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <nav class="nav" aria-label="Huvudmeny">
       <a href="#prototyp">Så fungerar det</a>
       <a href="banker/index.html">För banker</a>
+      <a href="demo/index.html">Testa demot</a>
       <a class="btn" href="https://app.liguwa.com"><span>Logga in<span class="cta-long"> med BankID</span></span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
     <a href="#prototyp">Så fungerar det <span>→</span></a>
     <a href="banker/index.html">För banker <span>→</span></a>
+    <a href="demo/index.html">Testa demot <span>→</span></a>
     <a href="https://app.liguwa.com">Logga in med BankID <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
+    <p class="mnav-legal"><a href="integritet/index.html">Integritetspolicy</a><a href="villkor/index.html">Villkor</a><a href="kakor/index.html">Kakor</a></p>
   </nav>
 </header>
 
@@ -647,6 +654,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
             <a class="btn" href="https://app.liguwa.com">Logga in med BankID <span class="arr" aria-hidden="true">→</span></a>
             <a class="link" href="#prototyp">Se hur FinansPass fungerar</a>
           </div>
+          <p class="soon">Bankerna kan ännu inte lägga bud. Bygg ditt pass nu, så hör vi av oss när de kan. Du väljer själv om och när en bank får se det.</p>
         </div>
         <div class="cap">
           <h2>Din finansiella identitet är <em>unik.</em></h2>
@@ -654,11 +662,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         </div>
         <div class="cap">
           <h2>Varför ska <em>ditt</em> erbjudande vara standard?</h2>
-          <p>Du bestämmer vad som delas. Bankerna ser ett anonymt pass, med signalerna i hur du faktiskt lever, och kan bjuda efter just dig.</p>
+          <p>Du bestämmer vad som delas och med vilka banker. De ser signalerna i hur du faktiskt lever och kan göra ett erbjudande efter just dig.</p>
         </div>
         <div class="cap">
           <h2>Ett erbjudande byggt för <em>dig.</em></h2>
-          <p>Bankerna bjuder på det de ser i ditt pass, och du ser varför. Först när du tackar ja får banken veta vem du är.</p>
+          <p>Banken räknar själv på ditt pass och hör av sig med ett erbjudande. Snart kan bankerna också lägga bud direkt i FinansPass.</p>
         </div>
       </div>
 
@@ -874,7 +882,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <li><b>Välj banker och dela</b>Du ser exakt vad varje bank får och kan återkalla när som helst.</li>
       <li><b>Banken hör av sig</b>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande.</li>
     </ol>
-    <div class="phone" id="phone" data-reveal style="--d:.15s"><iframe id="protoFrame" src="demo/kund.html" title="Demo av FinansPass med påhittade uppgifter" loading="lazy"></iframe></div>
+    <div class="phone" id="phone" data-reveal style="--d:.15s"><iframe id="protoFrame" src="demo/kund.html?inbaddad=1" title="Demo av FinansPass med påhittade uppgifter" loading="lazy"></iframe></div>
     <div class="proto-next" data-reveal>
       <p><b>Vill du se bankens sida?</b> Se inkorgen och kundernas pass som en handläggare på en påhittad bank.</p>
       <a class="btn" href="demo/bank/index.html">Se bankens vy <span class="arr" aria-hidden="true">→</span></a>
@@ -901,7 +909,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap join">
     <div data-reveal>
       <h2 id="go-h">Skapa ditt <em>FinansPass.</em></h2>
-      <p class="lead">Logga in med BankID och fyll i dina uppgifter. Du väljer själv vilka banker som får se dem. Det kostar ingenting och du kan radera allt när du vill.</p>
+      <p class="lead">Bankerna kan ännu inte lägga bud, men du kan bygga ditt pass redan nu. Vi hör av oss när de kan. Du väljer själv om och när en bank får se det, och du kan radera allt när du vill. Det kostar ingenting.</p>
     </div>
     <div class="go-cta" data-reveal style="--d:.1s">
       <a class="btn" href="https://app.liguwa.com">Logga in med BankID <span class="arr" aria-hidden="true">→</span></a>

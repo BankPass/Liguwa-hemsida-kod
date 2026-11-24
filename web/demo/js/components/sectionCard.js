@@ -1,7 +1,35 @@
 // Sektionskort på passet: status (Ifyllt / Saknas X / Valfritt), rader och knapp.
 import { h } from '../dom.js';
+import { icon } from '../icons.js';
 import { fieldRow } from './fieldRow.js';
 import { sectionStatus } from '../derive.js';
+
+// Vilka sektioner som är utfällda. Ligger i minnet så att de förblir öppna när sidan ritas om.
+const openSections = new Set();
+
+/**
+ * Hopfällbart sektionskort: rubrik, status och ev. en åtgärd syns alltid, resten fälls ut vid klick.
+ * foldCard({ section, titleId, pill, headAction, body, extraClass })
+ */
+export function foldCard({ section, titleId, pill, headAction = null, body, extraClass = '' }) {
+  const bodyId = `${titleId}-body`;
+  const isOpen = openSections.has(section.id);
+  const content = h('div', { class: 'fold-content', id: bodyId, hidden: !isOpen }, body);
+  const article = h('article', { class: `card section-card is-fold${isOpen ? ' is-open' : ''}${extraClass}`, 'aria-labelledby': titleId });
+  const toggle = h('button', { type: 'button', class: 'fold-toggle', id: titleId, 'aria-expanded': String(isOpen), 'aria-controls': bodyId },
+    h('span', { class: 'fold-title' }, section.title),
+    pill,
+    h('span', { class: 'fold-chev', 'aria-hidden': 'true' }, icon('chevron')));
+  toggle.addEventListener('click', () => {
+    const open = content.hidden;
+    content.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    article.classList.toggle('is-open', open);
+    if (open) openSections.add(section.id); else openSections.delete(section.id);
+  });
+  article.append(h('div', { class: 'fold-head' }, h('h3', { class: 'fold-h' }, toggle), headAction), content);
+  return article;
+}
 
 export function statusPill(st) {
   const cls = st.state === 'ok' ? 'status-ok' : st.state === 'missing' ? 'status-missing' : 'status-optional';
@@ -43,11 +71,14 @@ export function sectionCard(section, { tierData = {}, docs = [], derivedRows = [
   }
 
   const btnLabel = anyFilled ? 'Redigera' : 'Fyll i';
-  return h('article', { class: 'card section-card', 'aria-labelledby': titleId },
-    h('div', { class: 'card-head' },
-      h('div', { class: 'title' }, h('h3', { id: titleId, class: 'h4', style: { fontSize: '18px', margin: 0 } }, section.title)),
-      statusPill(st)),
-    rows.length ? h('div', { class: 'rows' }, rows) : (section.intro ? h('p', { class: 'small', style: { margin: 0 } }, section.intro) : null),
-    h('div', { class: 'actions' },
-      h('a', { class: 'link-arrow', href: `#/redigera/${section.id}`, 'aria-label': `${btnLabel}: ${section.title}` }, btnLabel)));
+  const editLink = () => h('a', { class: 'link-arrow', href: `#/redigera/${section.id}`, 'aria-label': `${btnLabel}: ${section.title}` }, btnLabel);
+  return foldCard({
+    section, titleId, pill: statusPill(st),
+    // Tomma sektioner får Fyll i direkt i raden, så man inte behöver fälla ut dem först.
+    headAction: anyFilled ? null : editLink(),
+    body: [
+      anyFilled && rows.length ? h('div', { class: 'rows' }, rows) : (section.intro ? h('p', { class: 'small', style: { margin: 0 } }, section.intro) : null),
+      anyFilled ? h('div', { class: 'actions' }, editLink()) : null,
+    ],
+  });
 }

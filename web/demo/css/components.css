@@ -203,6 +203,31 @@ button.doc-pill { cursor:pointer; }
 /* På breda skärmar fylls raden med så många kort som får plats (3 kolumner från ca 1600 px). */
 @media (min-width:1500px) { .sections { grid-template-columns:repeat(auto-fill, minmax(400px, 1fr)); } }
 .section-card .card-head { align-items:center; }
+.sections { align-items:start; }
+.section-card.is-fold { padding-block:6px; }
+.fold-head { display:flex; align-items:center; gap:12px; }
+.fold-h { flex:1; margin:0; font-size:inherit; }
+.fold-toggle {
+  width:100%; min-height:52px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:none; border:0; padding:8px 0; text-align:left; color:var(--ink); cursor:pointer; font:inherit;
+}
+.fold-title { font-size:18px; font-weight:700; letter-spacing:-0.01em; margin-right:auto; }
+.fold-chev { display:inline-grid; place-items:center; width:24px; height:24px; color:var(--ink-soft); transition:transform var(--t); order:3; }
+.fold-chev svg { width:18px; height:18px; }
+.is-open .fold-chev { transform:rotate(90deg); }
+.fold-toggle:focus-visible { outline:2px solid var(--plum-700); outline-offset:4px; border-radius:8px; }
+.fold-head .link-arrow { flex:none; }
+.fold-content { padding:4px 0 14px; display:flex; flex-direction:column; gap:12px; }
+.fold-content[hidden] { display:none; }
+.fold-actions { display:flex; justify-content:flex-start; }
+@media (max-width:600px) {
+  .fold-toggle { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; row-gap:2px; }
+  .fold-title { grid-column:1; margin:0; font-size:17px; }
+  .fold-toggle > .status { grid-column:1; grid-row:2; justify-self:start; }
+  .fold-chev { grid-column:2; grid-row:1 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .fold-chev { transition:none; } }
+
 .section-card .title { display:flex; flex-direction:column; gap:2px; }
 .section-card .actions { margin-top:10px; display:flex; justify-content:flex-end; }
 .start-panel { border:1.5px solid var(--plum); background:var(--plum-50); }

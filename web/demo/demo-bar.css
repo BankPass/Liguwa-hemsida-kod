@@ -1,0 +1,25 @@
+/* Demofältet: liten, lugn rad överst som alltid visar vägen tillbaka och växlar mellan vyerna. */
+.demo-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 6px max(16px, 2vw); min-height: 48px;
+  background: var(--ink); color: var(--bg);
+  font: 500 14px/1.3 var(--f-body);
+  position: relative; z-index: 60;
+}
+.demo-bar a { color: inherit; text-decoration: none; }
+.demo-bar .db-home { font-weight: 600; padding: 8px 4px; }
+.demo-bar .db-home:hover { text-decoration: underline; }
+.demo-bar .db-label { opacity: .75; margin-right: auto; }
+.demo-bar .db-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 16%, transparent); }
+.demo-bar .db-seg a { padding: 7px 16px; border-radius: 999px; font-weight: 600; min-width: 64px; text-align: center; }
+.demo-bar .db-seg a[aria-current="page"] { background: var(--bg); color: var(--ink); }
+.demo-bar a:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 560px) {
+  .demo-bar .db-label { display: none; }
+  .demo-bar .db-seg { margin-left: auto; }
+}
+/* Sidomenyn är lika hög som fönstret. Med demofältet överst blir den 48 px kortare, så att Logga ut syns. */
+@media (min-width: 960px) {
+  body:has(.demo-bar) .has-banner .sidebar { height: calc(100vh - 80px); }
+  body:has(.demo-bar) .sidebar { height: calc(100vh - 48px); }
+}
