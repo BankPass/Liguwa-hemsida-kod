@@ -148,7 +148,8 @@ export default {
               "type": "rate",
               "required": false,
               "max": 5,
-              "help": "Valfritt. Rabatten du har från listräntan, i procentenheter. Står ofta i bankens app."
+              "help": "Valfritt. Rabatten du har från listräntan, i procentenheter. Står ofta i bankens app.",
+              "placeholder": "t.ex. 0,85"
             }
           ],
           "doc": {

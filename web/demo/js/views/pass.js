@@ -16,6 +16,22 @@ import { skeleton, errorPanel } from '../ui.js';
 import { toast } from '../components/toast.js';
 
 export function derivedRowsFor(section, { t1, t2 = {}, partner }) {
+  if (section.id === 'bolan') {
+    const parts = Array.isArray(t1['mortgage.parts']) ? t1['mortgage.parts'].filter((p) => Number(p.amount) > 0) : [];
+    if (!parts.length) return [];
+    const total = parts.reduce((a, p) => a + Number(p.amount), 0);
+    const withRate = parts.filter((p) => p.rate != null && p.rate !== '');
+    const rateBase = withRate.reduce((a, p) => a + Number(p.amount), 0);
+    const avgRate = rateBase ? withRate.reduce((a, p) => a + Number(p.amount) * Number(p.rate), 0) / rateBase : null;
+    const amort = parts.reduce((a, p) => a + (Number(p.amortization) || 0), 0);
+    const next = parts.map((p) => p.endDate).filter(Boolean).sort()[0] || null;
+    return [
+      { label: 'Bolån totalt', value: fmt.kr(total), help: `Summan av ${fmt.plural(parts.length, 'lånedel', 'lånedelar')}.` },
+      { label: 'Snittränta', value: avgRate != null ? fmt.rate(avgRate) : null, help: 'Räntan per lånedel, viktad efter belopp.' },
+      { label: 'Amortering per månad', value: fmt.krMonth(amort) },
+      { label: 'Nästa villkorsändring', value: next ? fmt.isoDay(next) : null, help: 'Den lånedel som först får ny ränta. Då är det enklast att flytta lånet.' },
+    ];
+  }
   if (section.id === 'sparkonton') {
     const v = freeCapital(t1, t2);
     return [{ label: 'Totalt fritt sparat kapital', value: v != null ? fmt.kr(v) : null,

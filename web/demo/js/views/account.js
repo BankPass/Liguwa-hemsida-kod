@@ -99,18 +99,32 @@ export default async function accountView(container, ctx) {
     return h('label', { class: 'switch', for: id }, h('span', { class: 'switch-label' }, h('b', null, label), h('small', null, hint)), input, h('span', { class: 'track', 'aria-hidden': 'true' }));
   };
 
-  // ---------- Export ----------
-  const exportBtn = h('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => {
-    try {
-      const out = await busy(exportBtn, () => api.account.export(), 'Förbereder…');
-      const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = h('a', { href: url, download: `finanspass-export-${new Date().toISOString().slice(0, 10)}.json` });
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      toast('Filen är nedladdad');
-    } catch (e) { toast(e.message, { type: 'error' }); }
-  } }, icon('download'), 'Exportera mina uppgifter');
+  // ---------- Export: läsbar PDF/Excel/CSV och maskinläsbar JSON ----------
+  const save = (blob, name) => {
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Filen är nedladdad');
+  };
+  const fileBtn = (format, label) => {
+    const b = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: async () => {
+      try {
+        if (format === 'json') {
+          const out = await busy(b, () => api.account.export(), 'Förbereder…');
+          save(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), `finanspass-export-${new Date().toISOString().slice(0, 10)}.json`);
+        } else {
+          const f = await busy(b, () => api.account.exportFile(format), 'Förbereder…');
+          save(f.blob, f.name);
+        }
+      } catch (e) { toast(e.message, { type: 'error' }); }
+    } }, icon('download'), label);
+    return b;
+  };
+  // Läsbara filer skapas i backend; i webbläsarläget (demo) finns bara JSON.
+  const exportBtn = h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } },
+    api.account.exportFile ? [fileBtn('pdf', 'PDF'), fileBtn('xlsx', 'Excel'), fileBtn('csv', 'CSV')] : null,
+    fileBtn('json', 'JSON'));
 
   const logoutBtn = h('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => {
     try { await api.auth.logout(); } catch { /* lokalt ändå */ }
@@ -143,7 +157,7 @@ export default async function accountView(container, ctx) {
         notifSwitch('notifySms', 'Sms', 'Till ditt mobilnummer')),
       h('section', { class: 'card', 'aria-labelledby': 'k-data' },
         h('h2', { id: 'k-data', class: 'h4', style: { fontSize: '18px' } }, 'Dina uppgifter'),
-        h('p', { class: 'small' }, 'Ladda ned allt: passet, dokumentuppgifter, samtycken, delningar och aktivitetslogg, som en JSON-fil.'),
+        h('p', { class: 'small' }, 'Ladda ned allt: passet, dokumentuppgifter, samtycken, delningar och aktivitetslogg. PDF för att läsa, Excel eller CSV för att räkna, JSON för att flytta till en annan tjänst.'),
         exportBtn,
         h('hr', { class: 'sep' }),
         h('h3', { class: 'h4', style: { color: 'var(--danger)' } }, 'Radera konto'),

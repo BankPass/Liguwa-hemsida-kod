@@ -435,7 +435,6 @@ hr.sep { border:0; border-top:1px solid var(--line); margin:20px 0; }
 .toast-action:hover { background:rgba(255,255,255,.12); }
 
 /* ---------- Tillgångar i Mitt pass ---------- */
-.sections > .asset-card.is-wide { grid-column:1 / -1; }
 .asset-card .card-head { align-items:center; }
 .asset-card .title { flex-direction:row; align-items:center; gap:10px; flex-wrap:wrap; }
 .add-asset svg { width:16px; height:16px; }
@@ -487,10 +486,6 @@ hr.sep { border:0; border-top:1px solid var(--line); margin:20px 0; }
 :root[data-theme="dark"] .asset-empty { background:var(--bg-alt); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .asset-empty { background:var(--bg-alt); } }
 .sublist li .sub { font-family:var(--f-body); font-size:13px; color:var(--ink-soft); }
-/* Tvåkolumnslayout: står kortet före ett brett kort ensamt på raden tar det hela raden, så att det inte blir ett hål. */
-@media (min-width:1100px) and (max-width:1499px) {
-  .sections > article:nth-child(odd):has(+ .asset-card.is-wide) { grid-column:1 / -1; }
-}
 
 /* Kontaktförfrågan och bankens händelser */
 .contact-box { margin-top:14px; padding:12px 14px; border-radius:12px; background:var(--bg-alt); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; }

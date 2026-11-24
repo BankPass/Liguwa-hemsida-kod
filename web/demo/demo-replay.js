@@ -91,7 +91,7 @@
       var l = data.logins[body.userId];
       return l ? json(l) : err(404, 'Kontot finns inte i demon.');
     }
-    if (p === '/auth/logout') return json(null, 204);
+    if (p === '/auth/logout') { try { sessionStorage.setItem('liguwa.demo.loggedOut', '1'); } catch (e) { /* */ } return json(null, 204); }
 
     var tok = tokenOf(init);
     var login = Object.keys(data.logins).map(function (k) { return data.logins[k]; }).find(function (x) { return x.token === tok; });

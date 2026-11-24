@@ -146,3 +146,8 @@ tr.is-revoked td { color:var(--ink-soft); }
 .pager { display:flex; align-items:center; justify-content:center; gap:14px; margin:14px 0 0; flex-wrap:wrap; }
 
 .export-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+/* Kort med tabeller (lånedelar, tillgångar) får hela bredden, så att kolumnerna inte trycks ihop. */
+.sections > article:has(.data-table) { grid-column:1 / -1; }
+.data-table td { white-space:nowrap; }
+.data-table td.small { white-space:normal; min-width:220px; }
