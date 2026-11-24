@@ -114,7 +114,7 @@ def page(slug: str, title: str, description: str, body: str, current: str) -> st
 {body}
 </main>
 <footer>
-<span>Liguwa AB · org.nr 559608-4482 · Stockholm</span>
+<span>Liguwa AB · org.nr 559608-4482 · momsnr SE559608448201 · Stockholm</span>
 <a href="mailto:hej@liguwa.com">hej@liguwa.com</a>
 <a href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>
 <a href="{up}index.html">liguwa.com</a>
@@ -139,7 +139,7 @@ WEBBPLATSEN = f"""
 <div class="box"><p><b>Kortfattat:</b> vi sparar bara det du själv lämnar, vi delar ingenting med en bank utan ditt samtycke, vi säljer aldrig uppgifter och du kan när som helst få dem raderade.</p></div>
 
 <h2>Personuppgiftsansvarig</h2>
-<p>Liguwa AB, organisationsnummer 559608-4482, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka. Frågor om dataskydd: <a class="mono" href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>. Övriga frågor: <a class="mono" href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
+<p>Liguwa AB, organisationsnummer 559608-4482, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka, momsregistreringsnummer SE559608448201. Frågor om dataskydd: <a class="mono" href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>. Övriga frågor: <a class="mono" href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
 
 <h2>Tjänsten FinansPass</h2>
 <p>När du loggar in i FinansPass med BankID gäller <a href="finanspass/index.html">integritetspolicyn för FinansPass</a>. Där står vilka uppgifter tjänsten behandlar, hur delning med banker fungerar och hur länge uppgifterna sparas.</p>

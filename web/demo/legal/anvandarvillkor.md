@@ -2,7 +2,7 @@
 
 *Utkast 2026-11-24 – granskas av jurist före lansering.*
 
-De här villkoren gäller när du använder FinansPass, en tjänst från Liguwa AB (organisationsnummer 559608-4482, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka). Genom att skapa ett konto godkänner du villkoren.
+De här villkoren gäller när du använder FinansPass, en tjänst från Liguwa AB (organisationsnummer 559608-4482, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka, momsregistreringsnummer SE559608448201). Genom att skapa ett konto godkänner du villkoren.
 
 ## Tjänsten
 
