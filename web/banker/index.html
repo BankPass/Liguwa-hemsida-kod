@@ -142,7 +142,7 @@ form.card{background:var(--surface);border:1px solid var(--line);border-radius:2
 .f{display:flex;flex-direction:column;gap:8px;min-width:0}
 .f label,.f legend{font-size:14px;font-weight:600;color:var(--ink);padding:0}
 .f .opt{font-weight:400;color:var(--ink-soft)}
-.f input[type=text],.f input[type=email],.f textarea,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f textarea,.f select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
 .f textarea{min-height:92px;resize:vertical}
 .f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--plum);box-shadow:0 0 0 3px color-mix(in srgb, var(--plum) 22%, transparent)}
 fieldset.f{border:0;padding:0;margin:0}
@@ -186,7 +186,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 .form2{background:var(--surface);border-radius:24px;padding:36px;box-shadow:0 1px 2px rgba(20,32,26,.05),0 30px 60px -36px rgba(74,28,48,.35);display:flex;flex-direction:column;gap:22px}
 .form2 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form2 label.fl,.form2 .fl{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
-.form2 input[type=text],.form2 input[type=email],.form2 textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg-alt);border:1.5px solid transparent;border-radius:12px;padding:0 16px;height:54px;transition:border-color .15s,background .15s,box-shadow .15s}
+.form2 input[type=text],.form2 input[type=email],.form2 input[type=tel],.form2 textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg-alt);border:1.5px solid transparent;border-radius:12px;padding:0 16px;height:54px;transition:border-color .15s,background .15s,box-shadow .15s}
 .form2 textarea{height:96px;padding:14px 16px;resize:vertical}
 .form2 input:focus,.form2 textarea:focus{outline:none;background:var(--surface);border-color:var(--plum);box-shadow:0 0 0 4px color-mix(in srgb, var(--plum) 15%, transparent)}
 .form2 input::placeholder,.form2 textarea::placeholder{color:color-mix(in srgb, var(--ink-soft) 70%, transparent)}
@@ -364,12 +364,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .form2{padding:18px;gap:14px}
   .form2 [data-fields]{gap:14px!important}
   .form2 .row2{grid-template-columns:1fr 1fr;gap:10px}
-  .form2 input[type=text],.form2 input[type=email]{height:48px;padding:0 12px;font-size:15px}
+  .form2 input[type=text],.form2 input[type=email],.form2 input[type=tel]{height:48px;padding:0 12px;font-size:15px}
   .form2 label.fl,.form2 .fl{margin-bottom:5px}
   .seg span{min-height:38px;padding:0 13px;font-size:13.5px}
   .form2 .btn{min-height:52px}
 }
 .demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.demo-grid.one{grid-template-columns:minmax(0,560px)}
 .demo-card{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}
 .demo-card:hover,.demo-card:focus-visible{transform:translateY(-3px);box-shadow:0 30px 60px -36px rgba(20,32,26,.45)}
 .demo-card b{font-size:20px;letter-spacing:-.01em}.demo-card span{color:var(--ink-soft);font-size:15.5px}.demo-card i{font-style:normal;font-weight:700;color:var(--plum);margin-top:auto;padding-top:8px}
@@ -383,17 +384,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Meny"><span></span><span></span></button>
     <a class="lockup" href="../index.html" aria-label="Liguwa FinansPass, till startsidan"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
     <nav class="nav" aria-label="Huvudmeny">
-      <a href="../index.html">För privatpersoner</a>
-      <a href="../demo/bank/index.html">Bankens demo</a>
+      <a href="#how">Så fungerar det</a>
+      <a href="../demo/bank/index.html">Testa demot</a>
       <a href="https://app.liguwa.com/bank/">Logga in</a>
       <a class="btn" href="#samtal"><span>Boka<span class="cta-long"> ett</span> samtal</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
-    <a href="../demo/bank/index.html">Bankens demo <span>→</span></a>
+    <a href="#how">Så fungerar det <span>→</span></a>
+    <a href="../demo/bank/index.html">Testa demot <span>→</span></a>
     <a href="#samtal">Boka ett samtal <span>→</span></a>
-    <a href="https://app.liguwa.com/bank/">Logga in för banker <span>→</span></a>
-    <a href="../index.html">För privatpersoner <span>→</span></a>
+    <a href="https://app.liguwa.com/bank/">Logga in <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
     <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
   </nav>
@@ -405,14 +406,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap">
     <div data-reveal>
       <h1 id="b-h"><span>Vinn hela kundrelationen.</span> Inte bara räntan.</h1>
-      <p class="lede">Kundförvärv hör till bankens dyraste processer.<span class="m-hide"> FinansPass ger er hushåll som själva har valt att vara öppna för ett erbjudande, med verifierad data om hela deras ekonomi.</span><span class="m-only"> FinansPass ger er hushåll som själva vill ha ett bud.</span></p>
+      <p class="lede">Kundförvärv hör till bankens dyraste processer.<span class="m-hide"> FinansPass ger er hushåll som själva har valt att vara öppna för ett erbjudande, med verifierad data om hela deras ekonomi.</span><span class="m-only"> FinansPass ger er hushåll som själva vill ha ett erbjudande.</span></p>
       <div class="cta">
         <a class="btn" href="#samtal">Boka ett samtal <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href="../demo/bank/index.html">Se bankens vy i demot</a>
+        <a class="link" href="../demo/bank/index.html">Testa demot</a>
       </div>
     </div>
-    <div class="bv" data-reveal style="--d:.12s" role="img" aria-label="Exempel på hur en bank ser ett anonymt pass">
-      <div class="bv-top"><b>Anonymt pass</b><span>#48291 · öppet för bud</span></div>
+    <div class="bv" data-reveal style="--d:.12s" role="img" aria-label="Exempel på ett pass som en kund har delat med banken">
+      <div class="bv-top"><b>Delat pass</b><span>#48291 · vill bli kontaktad</span></div>
       <div class="bv-grid">
         <div><span>Bolån</span><b>3,12 mkr</b></div>
         <div><span>Belåningsgrad</span><b>62 %</b></div>
@@ -445,13 +446,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   </div>
 </section>
 
-<section aria-labelledby="how-h">
+<section id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 id="how-h">Så fungerar det <em>för er</em></h2></div>
     <div class="how">
-      <div data-reveal><span class="n">1</span><h3>Kunden skapar sitt pass</h3><p>Med BankID, gärna tillsammans med hushållet. Kunden väljer vad som är öppet för bud.</p></div>
-      <div data-reveal style="--d:.1s"><span class="n">2</span><h3>Ni ser ett anonymt pass</h3><p>Verifierad data i samma format, oavsett var kunden har sina pengar i dag.</p></div>
-      <div data-reveal style="--d:.2s"><span class="n">3</span><h3>Ni lägger ett bud</h3><p>Standard eller skräddarsytt. Tackar kunden ja får ni veta vem det är.</p></div>
+      <div data-reveal><span class="n">1</span><h3>Kunden skapar sitt pass</h3><p>Med BankID, gärna tillsammans med hushållet, och med underlag som styrker uppgifterna.</p></div>
+      <div data-reveal style="--d:.1s"><span class="n">2</span><h3>Kunden delar med er</h3><p>Passet hamnar i er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag.</p></div>
+      <div data-reveal style="--d:.2s"><span class="n">3</span><h3>Ni hör av er med ett erbjudande</h3><p>Ni räknar själva med era egna modeller. Snart kan ni också lägga bud direkt i FinansPass.</p></div>
     </div>
   </div>
 </section>
@@ -480,17 +481,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <table class="cmp">
         <thead><tr><th scope="col"></th><th scope="col">Kunden får</th><th scope="col">Banken får</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Kärnvärde</th><td>Förstår vad hela relationen är värd och får bud på den</td><td>Verifierade kunder som är öppna för ett erbjudande</td></tr>
+          <tr><th scope="row">Kärnvärde</th><td>Hela relationen samlad, och ett erbjudande byggt för den</td><td>Verifierade kunder som är öppna för ett erbjudande</td></tr>
           <tr><th scope="row">Innehåll</th><td>Hela relationen samlad på ett ställe, med BankID</td><td>Standardiserad rådata, samma format oavsett nuvarande bank</td></tr>
           <tr><th scope="row">Timing</th><td>Påminnelse när det går att flytta utan kostnad</td><td>Vet när kunden kan byta, till exempel inför villkorsändringsdagen</td></tr>
-          <tr><th scope="row">Insats</th><td>Inga formulär; data hämtas automatiskt eller från dokument</td><td>Tillräckligt underlag för ett indikativt bud utan manuell handläggning</td></tr>
+          <tr><th scope="row">Insats</th><td>Fyller i en gång, med underlag om man vill</td><td>Tillräckligt underlag för ett indikativt erbjudande utan manuell handläggning</td></tr>
           <tr><th scope="row">Kontroll</th><td>Väljer vad som delas, med vem, och kan återkalla</td><td>Gör sin egen värdering med sina egna kreditmodeller</td></tr>
         </tbody>
       </table>
     </div>
     <div class="tiers">
       <h3 class="tiers-h m-only">Datan i tre nivåer</h3>
-      <div class="tier" data-reveal><span class="t">Tier 1</span><h3>Underlag för ett indikativt bud</h3><p>Identitet och inkomst, bolån och bostad med bindningstider och villkorsändringsdagar, sparande, UC-score, övriga skulder och hushållets storlek.</p></div>
+      <div class="tier" data-reveal><span class="t">Tier 1</span><h3>Underlag för ett indikativt bud</h3><p>Identitet och inkomst, bolån och bostad med bindningstider och villkorsändringsdagar, sparande, övriga skulder och hushållets storlek.</p></div>
       <div class="tier" data-reveal style="--d:.1s"><span class="t">Tier 2</span><h3>Det som lyfter erbjudandet</h3><p>Pensionskapital och flytträtt, kort och konsumtionskrediter, månadssparande, huvudbank och nuvarande paketrabatter.</p></div>
       <div class="tier" data-reveal style="--d:.2s"><span class="t">Tier 3</span><h3>Djup och rådgivning</h3><p>12–24 månaders kassaflödeshistorik, övriga tillgångar och skulder, försäkringar och transaktionsmönster.</p></div>
     </div>
@@ -514,9 +515,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         <div class="src">Affärslivet, SCB-data, juni 2026</div>
       </div>
       <div data-reveal style="--d:.2s">
-        <div class="big">0</div>
-        <h3>formulär för kunden</h3>
-        <p>BankID, open banking och dokumentläsning gör att passet byggs utan manuell inmatning, och att ni får data i samma format varje gång.</p>
+        <div class="big">1</div>
+        <h3>pass med hela relationen</h3>
+        <p>Bolån, sparande, pension och hushåll i samma format, oavsett var kunden har sina pengar i dag.</p>
       </div>
     </div>
   </div>
@@ -526,19 +527,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 <section class="alt" aria-labelledby="demo-h">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 id="demo-h">Se <em>bankens vy</em></h2></div>
-    <div class="demo-grid" data-reveal style="--d:.05s">
+    <div class="demo-grid one" data-reveal style="--d:.05s">
       <a class="demo-card" href="../demo/bank/index.html">
-        <b>Klicka runt direkt</b>
-        <span>Inkorg, passvy med nyckeltal, status och anteckningar, med påhittade kunder. Ingen inloggning, och inget lämnar webbläsaren.</span>
-        <i>Öppna demot →</i>
-      </a>
-      <a class="demo-card" href="https://demo.liguwa.com/bank/">
-        <b>Demomiljö för partnerbanker</b>
-        <span>Samma tjänst som i skarp drift, med påhittade kunder. Era handläggare loggar in med eget BankID när vi har lagt till dem.</span>
-        <i>Logga in med BankID →</i>
+        <b>Klicka runt i demot</b>
+        <span>Inkorg, kundens pass med nyckeltal, status och anteckningar, med påhittade kunder. Ingen inloggning.</span>
+        <i>Testa demot →</i>
       </a>
     </div>
-    <p class="demo-note" data-reveal>Vill ni ha tillgång till demomiljön? Mejla <a href="mailto:hej@liguwa.com?subject=Demomilj%C3%B6%20f%C3%B6r%20banker">hej@liguwa.com</a> med namn på de handläggare som ska testa.</p>
+    <p class="demo-note" data-reveal>Det här är ett exempel på gränssnittet vi erbjuder. Vill ni hellre ha datan direkt i era egna system levererar vi den via API.</p>
   </div>
 </section>
 
@@ -558,18 +554,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         </div>
         <div class="row2">
           <div><label class="fl" for="b-email">E-post</label><input type="email" id="b-email" name="epost" autocomplete="email" placeholder="namn@bank.se" required data-label="din e-post"></div>
-          <div><label class="fl" for="b-role">Roll</label><input type="text" id="b-role" name="roll" autocomplete="organization-title" placeholder="Valfritt"></div>
+          <div><label class="fl" for="b-tel">Telefon</label><input type="tel" id="b-tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="070-123 45 67" required data-label="ditt telefonnummer"></div>
         </div>
-        <div>
-          <span class="fl" id="bi-l">Vad vill ni kunna bjuda på?</span>
-          <div class="seg light" role="group" aria-labelledby="bi-l">
-            <label><input type="checkbox" id="bi-hela" name="intresse" value="hela relationen"><span>Hela relationen</span></label>
-            <label><input type="checkbox" id="bi-bolan" name="intresse" value="bolån"><span>Bolån</span></label>
-            <label><input type="checkbox" id="bi-spar" name="intresse" value="sparande"><span>Sparande</span></label>
-            <label><input type="checkbox" id="bi-pension" name="intresse" value="pension"><span>Pension</span></label>
-            <label><input type="checkbox" id="bi-ftg" name="intresse" value="företag"><span>Företag</span></label>
-          </div>
-        </div>
+        <div><label class="fl" for="b-role">Roll</label><input type="text" id="b-role" name="roll" autocomplete="organization-title" placeholder="Valfritt"></div>
         <label class="consent" for="b-consent"><input type="checkbox" id="b-consent" name="samtycke" value="ja" required><span>Liguwa får spara mina uppgifter för att kontakta mig. <a href="../integritet/index.html">Integritetspolicy</a></span></label>
         <div data-msg class="form-msg" role="alert" hidden></div>
         <button class="btn" type="submit">Boka ett samtal <span class="arr" aria-hidden="true">→</span></button>
@@ -592,7 +579,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p style="margin-top:10px">Stockholm</p>
     </div>
     <div class="cols">
-      <div><b>Produkten</b><a href="../index.html#prototyp">Så fungerar det</a><a href="../demo/index.html">Testa demot</a><a href="../banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
+      <div><b>Produkten</b><a href="../sa-fungerar-det/index.html">Så fungerar det</a><a href="../demo/kund.html">Testa demot</a><a href="../banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
       <div><b>Juridiskt</b><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></div>
       <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a><a href="mailto:dataskydd@liguwa.com" class="mono" style="font-size:13.5px">dataskydd@liguwa.com</a></div>
     </div>

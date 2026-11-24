@@ -89,7 +89,7 @@ function householdBlock(hh, passport) {
           h('h2', { id: 'hh-title', class: 'h4', style: { fontSize: '18px', margin: 0 } }, 'Hushåll'),
           h('p', { class: 'small', style: { margin: '4px 0 0' } }, hh.status === 'invited'
             ? `Inbjudan skickad ${fmt.shortDate(hh.invite?.sentAt)}. Väntar på att din partner loggar in.`
-            : 'Har ni bolånet tillsammans? Koppla ihop ditt pass med din partners.')),
+            : 'Har ni bolånet tillsammans? Koppla ihop ditt pass med din partner.')),
         h('a', { class: 'link-arrow', href: '#/hushall' }, hh.status === 'invited' ? 'Se inbjudan' : 'Koppla partner')));
   }
   const p = hh.partner;
@@ -171,8 +171,8 @@ export default async function passView(container, ctx, { quiet = false } = {}) {
   const firstName = (identity?.name || '').split(' ')[0];
 
   const startPanel = empty ? h('section', { class: 'card start-panel', 'aria-labelledby': 'start-title' },
-    h('h2', { id: 'start-title', class: 'h-section', style: { fontSize: '24px' } }, 'Fyll i grunduppgifterna – tar ca 3–4 minuter'),
-    h('p', null, 'Bolån, bostad, inkomst, hushåll, skulder, investeringar och anmärkningar. Det är det bankerna behöver för att kunna ge dig ett första erbjudande. Investeringarna är frivilliga. Inget delas förrän du själv väljer det.'),
+    h('h2', { id: 'start-title', class: 'h-section', style: { fontSize: '24px' } }, 'Fyll i grunduppgifterna'),
+    h('p', null, 'Tar ca 3–4 minuter. Inget delas förrän du själv väljer det.'),
     h('a', { class: 'btn btn-primary', href: '#/redigera/tier1' }, 'Fyll i grunduppgifterna')) : null;
 
   const missingNote = (!empty && missing.length) ? h('div', { class: 'alert alert-warn' }, icon('info'),
@@ -187,9 +187,8 @@ export default async function passView(container, ctx, { quiet = false } = {}) {
     const secs = sectionsInTier(t.id);
     return h('section', { class: 'tier', 'aria-labelledby': `tier-${t.id}` },
       h('div', { class: 'tier-head' },
-        h('p', { class: 'eyebrow' }, t.kicker),
-        h('h2', { id: `tier-${t.id}`, class: 'h-section' }, t.title),
-        !t.required ? h('p', { class: 'small' }, 'Mer uppgifter ger bankerna bättre underlag för ett erbjudande.') : null),
+        t.required ? h('p', { class: 'eyebrow' }, t.kicker) : null,
+        h('h2', { id: `tier-${t.id}`, class: 'h-section' }, t.title)),
       h('div', { class: 'sections' }, secs.map((s) => (s.fields.some((f) => f.type === 'assets') ? assetSectionCard : sectionCard)(s, {
         tierData: passport[t.id] || {},
         docs: documents,

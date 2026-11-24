@@ -73,7 +73,8 @@ export function sectionCard(section, { tierData = {}, docs = [], derivedRows = [
   const btnLabel = anyFilled ? 'Redigera' : 'Fyll i';
   const editLink = () => h('a', { class: 'link-arrow', href: `#/redigera/${section.id}`, 'aria-label': `${btnLabel}: ${section.title}` }, btnLabel);
   return foldCard({
-    section, titleId, pill: statusPill(st),
+    // Allt utom grunduppgifterna är frivilligt, så tomma sektioner behöver ingen etikett.
+    section, titleId, pill: st.state === 'optional' ? null : statusPill(st),
     // Tomma sektioner får Fyll i direkt i raden, så man inte behöver fälla ut dem först.
     headAction: anyFilled ? null : editLink(),
     body: [

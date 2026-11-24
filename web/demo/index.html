@@ -4,96 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testa demot · Liguwa FinansPass</title>
-<meta name="description" content="Klicka runt i FinansPass med påhittade kunder och banker. Allt körs i din webbläsare och inget skickas någonstans.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<script src="js/theme-init.js"></script>
-<style>
-/* VOICE: lugn och saklig, som liguwa.com
-   IDEA: passet med två sidor – kunden och banken
-   PICTURE: ett passomslag i plommon som visar vad banken ser
-   COLOUR and TYPE: liguwa.com:s egna värden (plommon, bläck, Plus Jakarta Sans)
-   LAYOUT: rubrik och pass överst, två ingångar under, kort förklaring sist */
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg-alt);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip}
-.top{max-width:1080px;margin:0 auto;padding:18px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}.logo b{color:var(--plum)}.logo span{font-weight:500}
-.top a.back{color:var(--ink-soft);font-size:15px}
-.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,40px) max(5vw,16px) clamp(32px,5vw,64px)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
-.lead{font-size:17px;color:var(--ink-soft);max-width:56ch;margin:0}
-.tag{display:inline-block;margin-top:18px;font-size:13px;font-weight:600;color:var(--plum-900);background:var(--plum-100);padding:5px 10px;border-radius:999px}
-.pass{position:relative;max-width:360px;justify-self:center;width:100%;border-radius:22px;background:linear-gradient(155deg,var(--cover) 0%,var(--cover-dk) 100%);box-shadow:var(--shadow-pp);color:#fff;padding:28px;display:grid;gap:18px;overflow:hidden}
-.pass::after{content:"";position:absolute;inset:auto -30% -40% auto;width:80%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08)}
-.pass .t{font-weight:800;font-size:22px;letter-spacing:-.01em}.pass .t span{font-weight:500;opacity:.85}
-.rows{display:grid;gap:10px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:14px}
-.row b{font-variant-numeric:tabular-nums}
-.pass .foot{font-size:12px;opacity:.8;font-family:var(--f-mono)}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
-.door{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;text-decoration:none;color:inherit;transition:transform var(--t),box-shadow var(--t)}
-.door:hover,.door:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-hero);outline:none}
-.door:focus-visible{box-shadow:0 0 0 3px var(--plum)}
-.door h2{font-size:22px;margin:0;letter-spacing:-.01em}
-.door p{margin:0;color:var(--ink-soft);font-size:15px}
-.door .go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--plum)}
-.how{margin-top:clamp(28px,4vw,44px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 24px}
-.how h2{font-size:17px;margin:0 0 8px}.how ul{margin:0;padding-left:20px;color:var(--ink-soft)}.how li{margin:4px 0}
-.small{font-size:13px;color:var(--ink-soft);margin-top:18px}
-.small a,.how a{color:var(--plum)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.pass{max-width:320px}.doors{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
-</style>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=kund.html">
+<link rel="canonical" href="kund.html">
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="../index.html"><b>Liguwa</b> <span>FinansPass</span></a>
-  <a class="back" href="../index.html">← liguwa.com</a>
-</header>
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Testa FinansPass</h1>
-      <p class="lead">Klicka runt i samma tjänst som vi bygger, med påhittade kunder och banker. Se passet som kund, och se vad banken får när kunden väljer att dela.</p>
-      <span class="tag">Demo · påhittad data · inget skickas någonstans</span>
-    </div>
-    <div class="pass" aria-hidden="true">
-      <div class="t">FinansPass <span>· pass nr 63512</span></div>
-      <div class="rows">
-        <div class="row"><span>Bolån</span><b>2 900 000 kr</b></div>
-        <div class="row"><span>Belåningsgrad</span><b>69 %</b></div>
-        <div class="row"><span>Delat med</span><b>2 banker</b></div>
-        <div class="row"><span>Vill bli kontaktad</span><b>Ja</b></div>
-      </div>
-      <div class="foot">Verifierad med BankID</div>
-    </div>
-  </div>
-
-  <nav class="doors" aria-label="Välj vy">
-    <a class="door" href="kund.html">
-      <h2>Som kund</h2>
-      <p>Logga in med ett simulerat BankID, fyll i ditt pass, ladda upp underlag och välj vilka banker som får se det.</p>
-      <span class="go">Öppna kundens vy →</span>
-    </a>
-    <a class="door" href="bank/index.html">
-      <h2>Som bank</h2>
-      <p>Du är inloggad som handläggare på en påhittad bank. Inkorg med kunder som vill bli kontaktade, hela passet med nyckeltal, status och anteckningar.</p>
-      <span class="go">Öppna bankens vy →</span>
-    </a>
-  </nav>
-
-  <section class="how" aria-labelledby="how-h">
-    <h2 id="how-h">Bra att veta</h2>
-    <ul>
-      <li>Allt körs i din webbläsare. Det du fyller i sparas bara här och skickas ingenstans.</li>
-      <li>Alla personer, personnummer och banker är påhittade.</li>
-      <li>Kunden ser inga betyg eller jämförelser, och banken får inga omdömen från oss. Banken räknar själv på kundens uppgifter.</li>
-      <li>Export och dokumentvisning på banksidan finns i den riktiga tjänsten men inte i demon.</li>
-    </ul>
-  </section>
-  <p class="small">Är du från en bank och vill testa med er egen inloggning? Mejla <a href="mailto:hej@liguwa.com?subject=Demo%20f%C3%B6r%20banker">hej@liguwa.com</a>. · <a href="../integritet/index.html">Integritetspolicy</a> · <a href="../villkor/index.html">Villkor</a> · <a href="../kakor/index.html">Kakor</a></p>
-</main>
+<p><a href="kund.html">Till demot</a></p>
 </body>
 </html>

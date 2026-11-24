@@ -119,7 +119,7 @@ export function assetSectionCard(section, { tierData = {}, docs = [], derivedRow
   const pill = count
     ? h('span', { class: 'status status-ok' }, fmt.plural(count, main.asset.noun, main.asset.nounPl))
     : answeredNo ? h('span', { class: 'status status-ok' }, `Inga ${main.asset.nounPl}`)
-      : statusPill(sectionStatus(section, vals));
+      : (sectionStatus(section, vals).state === 'optional' ? null : statusPill(sectionStatus(section, vals)));
 
   const otherRows = section.fields.filter((f) => f.type !== 'assets' && tierData[f.key]).map((f) => fieldRow({
     def: f, field: tierData[f.key], docs: docs.filter((d) => d.fieldPath === `${section.tier}.${f.key}`), onDoc, ctx,
