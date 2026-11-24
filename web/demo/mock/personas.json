@@ -1,0 +1,458 @@
+{
+  "_info": "Påhittade testpersoner för fas 0A. Personnumren följer Skatteverkets testserie (födelsenummer 980–999) och har korrekt kontrollsiffra. Telefonnumren ligger i PTS serie för fiktiva nummer (070-174 06 05–99).",
+  "newUser": {
+    "identity": {
+      "name": "Alex Berg",
+      "personnummer": "19870304-9851",
+      "birthDate": "1987-03-04"
+    },
+    "contact": {
+      "email": "",
+      "phone": ""
+    }
+  },
+  "personas": [
+    {
+      "id": "familjen",
+      "label": "Familjen",
+      "summary": "Radhus i Lund, bolån 2,9 mkr i två lånedelar, två vuxna och två barn, gemensamt fondkonto. Partnern kan simuleras.",
+      "updatedDaysAgo": 4,
+      "identity": {
+        "name": "Sara Ek",
+        "personnummer": "19850412-9829",
+        "birthDate": "1985-04-12"
+      },
+      "contact": {
+        "email": "sara.ek@example.com",
+        "phone": "070-174 06 05"
+      },
+      "passport": {
+        "tier1": {
+          "mortgage.parts": [
+            {
+              "id": "lp_fam_1",
+              "amount": 1450000,
+              "rate": 3.84,
+              "bank": "Swedbank",
+              "binding": "rorlig",
+              "endDate": "2027-02-15",
+              "amortization": 2400,
+              "ownership": "joint",
+              "share": 50
+            },
+            {
+              "id": "lp_fam_2",
+              "amount": 1450000,
+              "rate": 3.29,
+              "bank": "Swedbank",
+              "binding": "3",
+              "endDate": "2029-09-30",
+              "amortization": 2400,
+              "ownership": "joint",
+              "share": 50
+            }
+          ],
+          "home.type": "radhus",
+          "home.city": "Lund",
+          "home.value": 4200000,
+          "income.ownGrossYearly": 540000,
+          "employment.type": "tillsvidare",
+          "household.adults": 2,
+          "household.children": 2,
+          "debts": [
+            {
+              "type": "blanco",
+              "lender": "Ikano Bank",
+              "balance": 85000,
+              "monthly": 1850,
+              "limit": null
+            }
+          ],
+          "flags.paymentRemarks": false,
+          "flags.kronofogden": false,
+          "home.postalCode": "224 67",
+          "home.monthlyCost": 3200,
+          "investments": [
+            {
+              "id": "inv_fam_1",
+              "kind": "fondkonto",
+              "provider": "Swedbank",
+              "value": 85000,
+              "monthlySaving": 1000,
+              "holdings": [
+                "fonder"
+              ],
+              "fundFeePct": null,
+              "ownership": "joint",
+              "share": 50,
+              "documentId": null
+            }
+          ]
+        },
+        "tier2": {
+          "mainBank": "Swedbank",
+          "intent.what": [
+            "bolan"
+          ],
+          "intent.when": "vid_villkor"
+        },
+        "tier3": {}
+      },
+      "documents": [
+        {
+          "fieldPath": "tier1.mortgage.parts",
+          "fileName": "Årsbesked_bolån_2025.pdf",
+          "mime": "application/pdf",
+          "size": 184320
+        }
+      ],
+      "partner": {
+        "name": "Jonas Ek",
+        "relation": "gift",
+        "invitedVia": "jonas.ek@example.com",
+        "sharedSections": [
+          "bolan",
+          "inkomst",
+          "hushall",
+          "skulder",
+          "anmarkningar",
+          "investeringar"
+        ],
+        "passport": {
+          "tier1": {
+            "mortgage.parts": [
+              {
+                "id": "lp_fam_1",
+                "amount": 1450000,
+                "rate": 3.84,
+                "bank": "Swedbank",
+                "binding": "rorlig",
+                "endDate": "2027-02-15",
+                "amortization": 2400,
+                "ownership": "joint",
+                "share": 50
+              },
+              {
+                "id": "lp_fam_2",
+                "amount": 1450000,
+                "rate": 3.29,
+                "bank": "Swedbank",
+                "binding": "3",
+                "endDate": "2029-09-30",
+                "amortization": 2400,
+                "ownership": "joint",
+                "share": 50
+              }
+            ],
+            "home.type": "radhus",
+            "home.city": "Lund",
+            "home.value": 4200000,
+            "income.ownGrossYearly": 495000,
+            "employment.type": "tillsvidare",
+            "household.adults": 2,
+            "household.children": 2,
+            "debts": [],
+            "flags.paymentRemarks": false,
+            "flags.kronofogden": false,
+            "investments": [
+              {
+                "id": "inv_fam_1",
+                "kind": "fondkonto",
+                "provider": "Swedbank",
+                "value": 85000,
+                "monthlySaving": 1000,
+                "holdings": [
+                  "fonder"
+                ],
+                "fundFeePct": null,
+                "ownership": "joint",
+                "share": 50,
+                "documentId": null
+              },
+              {
+                "id": "inv_fam_2",
+                "kind": "isk",
+                "provider": "Nordnet",
+                "value": 142000,
+                "monthlySaving": 500,
+                "holdings": [
+                  "aktier"
+                ],
+                "fundFeePct": null,
+                "ownership": "self",
+                "share": 100,
+                "documentId": null
+              }
+            ]
+          },
+          "tier2": {}
+        }
+      }
+    },
+    {
+      "id": "forstagangskoparen",
+      "label": "Förstagångsköparen",
+      "summary": "Bostadsrätt i Malmö, bolån 2,0 mkr, singel med CSN-lån. Bara grunduppgifterna är ifyllda.",
+      "updatedDaysAgo": 1,
+      "identity": {
+        "name": "Elias Nordin",
+        "personnummer": "19930823-9830",
+        "birthDate": "1993-08-23"
+      },
+      "contact": {
+        "email": "elias.nordin@example.com",
+        "phone": "070-174 06 12"
+      },
+      "passport": {
+        "tier1": {
+          "mortgage.parts": [
+            {
+              "id": "lp_fgk_1",
+              "amount": 2000000,
+              "rate": 4.05,
+              "bank": "Länsförsäkringar Bank",
+              "binding": "rorlig",
+              "endDate": "2027-01-28",
+              "amortization": 5000,
+              "ownership": "self",
+              "share": 100
+            }
+          ],
+          "home.type": "bostadsratt",
+          "home.city": "Malmö",
+          "home.value": 2400000,
+          "income.ownGrossYearly": 455000,
+          "employment.type": "tillsvidare",
+          "household.adults": 1,
+          "household.children": 0,
+          "debts": [
+            {
+              "type": "csn",
+              "lender": "CSN",
+              "balance": 212000,
+              "monthly": 1290,
+              "limit": null
+            }
+          ],
+          "flags.paymentRemarks": false,
+          "flags.kronofogden": false
+        },
+        "tier2": {},
+        "tier3": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "spararen",
+      "label": "Spararen",
+      "summary": "Villa i Stockholm, bolån 3,1 mkr, ISK 1,2 mkr och KF 600 000 kr, tjänstepension. Allt ifyllt, med dokument.",
+      "updatedDaysAgo": 9,
+      "identity": {
+        "name": "Margareta Holm",
+        "personnummer": "19620117-9840",
+        "birthDate": "1962-01-17"
+      },
+      "contact": {
+        "email": "margareta.holm@example.com",
+        "phone": "070-174 06 27"
+      },
+      "passport": {
+        "tier1": {
+          "mortgage.parts": [
+            {
+              "id": "lp_spa_1",
+              "amount": 2000000,
+              "rate": 2.95,
+              "bank": "SEB",
+              "binding": "5",
+              "endDate": "2029-03-31",
+              "amortization": 0,
+              "ownership": "self",
+              "share": 100,
+              "discount": 0.85
+            },
+            {
+              "id": "lp_spa_2",
+              "amount": 1100000,
+              "rate": 3.79,
+              "bank": "SEB",
+              "binding": "rorlig",
+              "endDate": "2027-01-28",
+              "amortization": 0,
+              "ownership": "self",
+              "share": 100,
+              "discount": 0.6
+            }
+          ],
+          "home.type": "villa",
+          "home.city": "Stockholm",
+          "home.value": 9500000,
+          "income.ownGrossYearly": 1080000,
+          "employment.type": "tillsvidare",
+          "household.adults": 2,
+          "household.children": 0,
+          "debts": [],
+          "flags.paymentRemarks": false,
+          "flags.kronofogden": false,
+          "home.postalCode": "181 43",
+          "home.monthlyCost": 4800,
+          "income.other": [
+            {
+              "type": "kapital",
+              "monthly": 2500
+            }
+          ],
+          "debts.guarantees": false,
+          "investments": [
+            {
+              "id": "inv_spa_1",
+              "kind": "isk",
+              "provider": "Avanza",
+              "value": 1200000,
+              "monthlySaving": 3000,
+              "holdings": [
+                "fonder",
+                "aktier"
+              ],
+              "fundFeePct": 0.45,
+              "ownership": "self",
+              "share": 100,
+              "documentId": null
+            },
+            {
+              "id": "inv_spa_2",
+              "kind": "kf",
+              "provider": "SEB",
+              "value": 600000,
+              "monthlySaving": null,
+              "holdings": [
+                "fonder"
+              ],
+              "fundFeePct": null,
+              "ownership": "self",
+              "share": 100,
+              "documentId": null
+            }
+          ]
+        },
+        "tier2": {
+          "savings.liquid": [
+            {
+              "id": "sav_spa_1",
+              "kind": "sparkonto",
+              "provider": "SEB",
+              "value": 340000,
+              "ownership": "self",
+              "share": 100,
+              "documentId": null
+            }
+          ],
+          "savings.monthly": 2000,
+          "pension.occupational": [
+            {
+              "id": "pen_spa_1",
+              "kind": "tjanste",
+              "provider": "Alecta",
+              "value": 2650000,
+              "movable": "ja",
+              "fee": 0.25,
+              "documentId": null
+            },
+            {
+              "id": "pen_spa_2",
+              "kind": "tjanste",
+              "provider": "AMF",
+              "value": 940000,
+              "movable": "nej",
+              "fee": null,
+              "documentId": null
+            }
+          ],
+          "pension.private": 310000,
+          "home.energyClass": "C",
+          "mainBank": "SEB",
+          "currentPackage": "Premium hos SEB",
+          "intent.what": [
+            "bolan",
+            "sparande"
+          ],
+          "intent.when": "inom_3"
+        },
+        "tier3": {
+          "fees.fundYearly": 7200,
+          "fees.brokerageYearly": 1500,
+          "cards": [
+            {
+              "name": "Kreditkort",
+              "annualFee": 495
+            },
+            {
+              "name": "Betalkort",
+              "annualFee": 0
+            }
+          ],
+          "insurance": [
+            {
+              "type": "villa",
+              "company": "Folksam",
+              "monthly": 689
+            },
+            {
+              "type": "liv",
+              "company": "Skandia",
+              "monthly": 210
+            }
+          ],
+          "carLoan": [],
+          "ownCompany": false,
+          "travel.foreignCardShare": 18,
+          "employer.industry": "offentlig",
+          "otherAssets": [
+            {
+              "id": "oth_spa_1",
+              "kind": "fastighet",
+              "name": "Visby",
+              "value": 3400000,
+              "loan": 0,
+              "rentIncome": null,
+              "documentId": null
+            }
+          ],
+          "education": "hogskola"
+        }
+      },
+      "documents": [
+        {
+          "fieldPath": "tier1.mortgage.parts",
+          "fileName": "Årsbesked_bolån_SEB_2025.pdf",
+          "mime": "application/pdf",
+          "size": 211456
+        },
+        {
+          "fieldPath": "tier1.income.ownGrossYearly",
+          "fileName": "Inkomstdeklaration_2025.pdf",
+          "mime": "application/pdf",
+          "size": 342016
+        },
+        {
+          "fieldPath": "tier1.flags.kronofogden",
+          "fileName": "Kronofogden_inga_skulder.png",
+          "mime": "image/png",
+          "size": 96210
+        },
+        {
+          "fieldPath": "tier2.pension.occupational",
+          "fileName": "minpension_utdrag_2026.pdf",
+          "mime": "application/pdf",
+          "size": 158720
+        },
+        {
+          "fieldPath": "tier2.home.energyClass",
+          "fileName": "Energideklaration_villa.pdf",
+          "mime": "application/pdf",
+          "size": 512000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--f-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+img, svg { display:block; max-width:100%; }
+button, input, select, textarea { font:inherit; color:inherit; }
+a { color:var(--plum-700); text-decoration-thickness:1px; text-underline-offset:3px; }
+:root[data-theme="dark"] a, a:hover { color:var(--plum); }
+p { margin:0 0 1em; color:var(--ink-soft); }
+.mono, code { font-family:var(--f-mono); font-feature-settings:"tnum" 1; }
+
+h1, h2, h3, h4 { font-family:var(--f-display); color:var(--ink); margin:0 0 .4em; line-height:1.08; font-weight:800; }
+h1 { font-size:34px; letter-spacing:-0.04em; }
+h2 { font-size:26px; letter-spacing:-0.035em; }
+h3 { font-size:20px; letter-spacing:-0.02em; line-height:1.2; }
+h4 { font-size:16px; letter-spacing:-0.01em; font-weight:700; line-height:1.3; }
+@media (min-width:960px) {
+  h1 { font-size:56px; }
+  h2 { font-size:40px; }
+  h3 { font-size:24px; }
+}
+.h-section { font-size:24px; letter-spacing:-0.035em; }
+@media (min-width:960px) { .h-section { font-size:34px; } }
+.eyebrow { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--plum-700); margin:0 0 8px; }
+:root[data-theme="dark"] .eyebrow { color:var(--plum); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow { color:var(--plum); } }
+.lead { font-size:17px; color:var(--ink-soft); max-width:62ch; }
+.muted { color:var(--ink-soft); }
+.small { font-size:14px; }
+.tiny { font-size:12.5px; }
+
+:focus-visible { outline:3px solid var(--plum); outline-offset:2px; border-radius:6px; }
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip-link { position:absolute; left:12px; top:-60px; z-index:100; background:var(--btn); color:var(--btn-ink); padding:10px 16px; border-radius:var(--r-btn); }
+.skip-link:focus { top:12px; color:var(--btn-ink); }
+
+/* ---------- App-skal ---------- */
+.test-banner {
+  position:sticky; top:0; z-index:40;
+  background:var(--plum-100); color:var(--plum-900);
+  font-size:13px; font-weight:600; text-align:center; padding:6px 16px;
+  border-bottom:1px solid var(--line);
+}
+.test-banner span { font-weight:500; opacity:.85; }
+
+.shell { min-height:100vh; }
+.topbar {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  height:60px; padding:0 16px; border-bottom:1px solid var(--line); background:var(--bg);
+  position:sticky; top:0; z-index:30;
+}
+.has-banner .topbar { top:32px; }
+.logo { display:inline-flex; align-items:baseline; gap:6px; font-size:20px; letter-spacing:-0.03em; text-decoration:none; color:var(--ink); }
+.logo b { font-weight:800; color:var(--plum); }
+.logo span { font-weight:500; color:var(--ink); }
+
+.sidebar { display:none; }
+.main { padding:20px 16px 110px; max-width:var(--wrap); margin:0 auto; }
+.main:focus { outline:none; }
+
+.bottomnav {
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  display:grid; grid-template-columns:repeat(6,1fr);
+  background:var(--surface); border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.bottomnav a {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:6px 2px; border-radius:10px; text-decoration:none;
+  color:var(--ink-soft); font-size:10.5px; font-weight:600; letter-spacing:-0.01em;
+}
+.bottomnav a svg { width:22px; height:22px; }
+.bottomnav a[aria-current="page"] { color:var(--plum-700); background:var(--plum-50); }
+:root[data-theme="dark"] .bottomnav a[aria-current="page"] { color:var(--plum); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bottomnav a[aria-current="page"] { color:var(--plum); } }
+
+@media (min-width:960px) {
+  .topbar { display:none; }
+  .bottomnav { display:none; }
+  .shell { display:grid; grid-template-columns:260px 1fr; }
+  .sidebar {
+    display:flex; flex-direction:column; gap:28px;
+    position:sticky; top:0; height:100vh; padding:28px 18px;
+    border-right:1px solid var(--line); background:var(--bg);
+  }
+  .has-banner .sidebar { top:32px; height:calc(100vh - 32px); }
+  .sidebar nav ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .sidebar nav a {
+    display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px;
+    text-decoration:none; color:var(--ink-soft); font-weight:600; font-size:15px;
+    transition:background var(--t), color var(--t);
+  }
+  .sidebar nav a svg { width:20px; height:20px; flex:none; }
+  .sidebar nav a:hover { background:var(--bg-alt); color:var(--ink); }
+  .sidebar nav a[aria-current="page"] { background:var(--plum-50); color:var(--plum-700); }
+  :root[data-theme="dark"] .sidebar nav a[aria-current="page"] { color:var(--plum); }
+  .sidebar-foot { margin-top:auto; display:flex; flex-direction:column; gap:10px; font-size:14px; }
+  .sidebar-user { padding:12px; border:1px solid var(--line); border-radius:12px; }
+  .sidebar-user b { display:block; font-size:14px; }
+  /* Huvudytan centreras i kolumnen till höger om menyn, så att det inte blir tomt till höger på breda skärmar. */
+  .main { padding:40px clamp(32px, 3.5vw, 64px) 80px; margin:0 auto; max-width:calc(var(--wrap) + 96px); width:100%; }
+  /* Mitt pass är en översikt och får använda mer av bredden. */
+  .main[data-view="pass"] { max-width:1560px; }
+  .main[data-view="pass"] > .stack-lg > .grid-2 { grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+@media (min-width:960px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sidebar nav a[aria-current="page"] { color:var(--plum); }
+}
+
+.page-head { margin-bottom:24px; }
+.page-head .lead { margin-bottom:0; }
+.stack > * + * { margin-top:16px; }
+.stack-lg > * + * { margin-top:28px; }
+.row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.row-between { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.grid-2 { display:grid; gap:16px; }
+@media (min-width:760px) { .grid-2 { grid-template-columns:1fr 1fr; } }
+
+.view-enter { animation:viewIn 220ms ease-out; }
+@keyframes viewIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }

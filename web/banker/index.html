@@ -367,6 +367,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .seg span{min-height:38px;padding:0 13px;font-size:13.5px}
   .form2 .btn{min-height:52px}
 }
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.demo-card{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.demo-card:hover,.demo-card:focus-visible{transform:translateY(-3px);box-shadow:0 30px 60px -36px rgba(20,32,26,.45)}
+.demo-card b{font-size:20px;letter-spacing:-.01em}.demo-card span{color:var(--ink-soft);font-size:15.5px}.demo-card i{font-style:normal;font-weight:700;color:var(--plum);margin-top:auto;padding-top:8px}
+.demo-note{margin-top:18px;font-size:15px;color:var(--ink-soft)}
+@media(max-width:760px){.demo-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.demo-card{transition:none}.demo-card:hover{transform:none}}
 </style>
 
 <header class="site-head" id="head">
@@ -375,6 +382,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <a class="lockup" href="../index.html" aria-label="Liguwa FinansPass, till startsidan"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
     <nav class="nav" aria-label="Huvudmeny">
       <a href="../index.html#prototyp">Så fungerar det</a>
+      <a href="https://app.liguwa.com">Logga in</a>
       <a href="index.html" aria-current="page">För banker</a>
       <a class="btn" href="../testa/index.html"><span>Testa <span class="cta-long">med </span>dina siffror</span></a>
     </nav>
@@ -383,6 +391,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <a href="../index.html">Startsidan <span>→</span></a>
     <a href="../index.html#prototyp">Så fungerar det <span>→</span></a>
     <a href="../testa/index.html">Testa med dina siffror <span>→</span></a>
+    <a href="../demo/index.html">Testa demot <span>→</span></a>
+    <a href="https://app.liguwa.com">Logga in <span>→</span></a>
     <a href="#samtal">Boka ett samtal <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
   </nav>
@@ -397,7 +407,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p class="lede">Kundförvärv hör till bankens dyraste processer.<span class="m-hide"> FinansPass ger er hushåll som själva har valt att vara öppna för ett erbjudande, med verifierad data om hela deras ekonomi.</span><span class="m-only"> FinansPass ger er hushåll som själva vill ha ett bud.</span></p>
       <div class="cta">
         <a class="btn" href="#samtal">Boka ett samtal <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href="../app/index.html">Se kundens vy</a>
+        <a class="link" href="../demo/bank/index.html">Se bankens vy i demot</a>
       </div>
     </div>
     <div class="bv" data-reveal style="--d:.12s" role="img" aria-label="Exempel på hur en bank ser ett anonymt pass">
@@ -511,11 +521,31 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   </div>
 </section>
 
+<!-- ============ Demo för banker ============ -->
+<section class="alt" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="demo-h">Se <em>bankens vy</em></h2></div>
+    <div class="demo-grid" data-reveal style="--d:.05s">
+      <a class="demo-card" href="../demo/bank/index.html">
+        <b>Klicka runt direkt</b>
+        <span>Inkorg, passvy med nyckeltal, status och anteckningar, med påhittade kunder. Ingen inloggning, och inget lämnar webbläsaren.</span>
+        <i>Öppna demot →</i>
+      </a>
+      <a class="demo-card" href="https://demo.liguwa.com/bank/">
+        <b>Demomiljö för partnerbanker</b>
+        <span>Samma tjänst som i skarp drift, med påhittade kunder. Era handläggare loggar in med eget BankID när vi har lagt till dem.</span>
+        <i>Logga in med BankID →</i>
+      </a>
+    </div>
+    <p class="demo-note" data-reveal>Vill ni ha tillgång till demomiljön? Mejla <a href="mailto:hej@liguwa.com?subject=Demomilj%C3%B6%20f%C3%B6r%20banker">hej@liguwa.com</a> med namn på de handläggare som ska testa.</p>
+  </div>
+</section>
+
 <section id="samtal" aria-labelledby="samtal-h">
   <div class="wrap join">
     <div data-reveal>
       <h2 id="samtal-h">Vi vill prata <em>med er.</em></h2>
-      <p class="lead">Boka 30 minuter så visar vi prototypen och bankens vy<span class="m-hide">, och hör vad ni behöver för att kunna lämna ett bud</span>. Eller mejla <a href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
+      <p class="lead">Boka 30 minuter så visar vi tjänsten och bankens vy<span class="m-hide">, och hör vad ni behöver för att kunna lämna ett bud</span>. Eller mejla <a href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
     </div>
     <form class="form2" name="banksamtal" method="POST" action="../tack/index.html" data-netlify="true" netlify-honeypot="bot-field" novalidate data-reveal style="--d:.1s">
       <input type="hidden" name="form-name" value="banksamtal">
@@ -561,13 +591,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p style="margin-top:10px">Stockholm</p>
     </div>
     <div class="cols">
-      <div><b>Produkten</b><a href="../testa/index.html">Testa med dina siffror</a><a href="../index.html#prototyp">Så fungerar det</a><a href="index.html">För banker</a></div>
-      <div><b>Liguwa</b><a href="../integritet/index.html">Integritet</a></div>
-      <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a></div>
+      <div><b>Produkten</b><a href="../testa/index.html">Testa med dina siffror</a><a href="../demo/index.html">Testa demot</a><a href="../banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
+      <div><b>Juridiskt</b><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></div>
+      <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a><a href="mailto:dataskydd@liguwa.com" class="mono" style="font-size:13.5px">dataskydd@liguwa.com</a></div>
     </div>
   </div>
   <div class="wrap">
-    <p class="fine">FinansPass är under utveckling och erbjuder ännu inga finansiella tjänster. Banker, bud och belopp på sidan är exempel. © 2026 Liguwa.</p>
+    <p class="fine">Liguwa AB · org.nr 559608-4482 · Stockholm. FinansPass är under utveckling. Liguwa är inte en bank, ger ingen finansiell rådgivning och förmedlar inga lån. Banker, bud och belopp på sidan är exempel. © 2026 Liguwa AB.</p>
   </div>
 </footer>
 

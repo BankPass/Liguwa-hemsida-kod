@@ -1,0 +1,44 @@
+/* Designvärden hämtade från liguwa.com */
+:root {
+  --bg:#FFFFFF; --bg-alt:#F6F4F3; --surface:#FFFFFF; --paper:#FBF8F5; --paper-ink:#14201A;
+  --ink:#14201A; --ink-soft:#4B5550; --line:#E6E2E0; --charcoal:#2E2A28;
+  --btn:#14201A; --btn-ink:#FFFFFF; --ok:#2F6B4F;
+  --plum:#A0466C; --plum-700:#7A3150; --plum-900:#4A1C30; --plum-100:#F2E1E9; --plum-50:#FAF3F6;
+  --cover:#A0466C; --cover-dk:#7E3455; --foil:#F6DCE7;
+  --danger:#A3283B; --danger-50:#FCEFF1; --warn:#8A5A00; --warn-50:#FFF6E0;
+  --f-body:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display:var(--f-body);
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --wrap:1180px;
+  --r-card:18px; --r-field:12px; --r-btn:10px;
+  --shadow-hero:0 40px 80px -36px rgba(20,32,26,.45);
+  --shadow-pp:0 30px 60px -28px rgba(20,32,26,.45), 0 2px 6px rgba(20,32,26,.12);
+  --t:180ms;
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plum:#E8A9C2; --plum-700:#F4CCDB; --plum-900:#F8DCE8; --plum-100:#3A2230; --plum-50:#221A1E;
+    --ink:#EEF1EF; --ink-soft:#A9B2AD; --charcoal:#1C2420;
+    --bg:#111814; --bg-alt:#161E1A; --surface:#1B231F; --line:#2B3530;
+    --btn:#EEF1EF; --btn-ink:#111814; --ok:#7CC4A0;
+    --danger:#FF9AA8; --danger-50:#2E1A1E; --warn:#F2C46B; --warn-50:#2A2416;
+    --shadow-hero:0 40px 80px -36px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --plum:#E8A9C2; --plum-700:#F4CCDB; --plum-900:#F8DCE8; --plum-100:#3A2230; --plum-50:#221A1E;
+  --ink:#EEF1EF; --ink-soft:#A9B2AD; --charcoal:#1C2420;
+  --bg:#111814; --bg-alt:#161E1A; --surface:#1B231F; --line:#2B3530;
+  --btn:#EEF1EF; --btn-ink:#111814; --ok:#7CC4A0;
+  --danger:#FF9AA8; --danger-50:#2E1A1E; --warn:#F2C46B; --warn-50:#2A2416;
+  --shadow-hero:0 40px 80px -36px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t:0ms; }
+  *, *::before, *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}

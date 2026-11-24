@@ -621,6 +621,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <nav class="nav" aria-label="Huvudmeny">
       <a href="#prototyp">Så fungerar det</a>
       <a href="banker/index.html">För banker</a>
+      <a href="https://app.liguwa.com">Logga in</a>
       <a class="btn" href="testa/index.html"><span>Testa <span class="cta-long">med </span>dina siffror</span></a>
     </nav>
   </div>
@@ -628,7 +629,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <a href="#prototyp">Så fungerar det <span>→</span></a>
     <a href="testa/index.html">Testa med dina siffror <span>→</span></a>
     <a href="banker/index.html">För banker <span>→</span></a>
+    <a href="demo/index.html">Testa demot <span>→</span></a>
     <a href="#anmal">Få bud när vi öppnar <span>→</span></a>
+    <a href="https://app.liguwa.com">Logga in <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
   </nav>
 </header>
@@ -883,31 +886,21 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap">
     <div class="proto-head" data-reveal>
       
-      <h2 id="proto-h">Så här kommer FinansPass att <em>fungera.</em></h2>
-      <p>Välj någon som liknar dig och se deras pass och bankernas bud. Eller klicka igenom hela kundresan från BankID.</p>
-    </div>
-    <div class="personas" role="group" aria-label="Välj en profil" data-reveal style="--d:.05s">
-      <div class="pers-row">
-        <button type="button" class="pers" data-p="BP-045"><b>Resenären</b><span>27 % av kortköpen utomlands</span></button>
-        <button type="button" class="pers" data-p="BP-001"><b>Familjen</b><span>Radhus, ett barn, dyrt privatlån</span></button>
-        <button type="button" class="pers" data-p="BP-042"><b>Företagaren</b><span>Eget aktiebolag, hyr</span></button>
-        <button type="button" class="pers" data-p="BP-006"><b>Spararen</b><span>2,3 mkr i fritt kapital</span></button>
-        <button type="button" class="pers" data-p="BP-010"><b>Första jobbet</b><span>24 år, hyr i Uppsala</span></button>
-        <button type="button" class="pers on" data-p=""><b>Hela kundresan</b><span>Börja med BankID</span></button>
-      </div>
+      <h2 id="proto-h">Så här fungerar <em>FinansPass.</em></h2>
+      <p>Klicka runt i tjänsten vi bygger, med påhittade uppgifter. Välj en testperson eller börja med ett tomt pass, och se sedan vad banken får när du delar.</p>
     </div>
     <ol class="proto-steps" data-reveal style="--d:.1s">
-      <li><b>Logga in med BankID</b>Med ditt samtycke hämtar vi uppgifter om din ekonomi.</li>
-      <li><b>Anslut resten</b>Bank, fonder, pension och försäkring, eller ladda upp ett dokument.</li>
-      <li><b>Se värdet</b>Öppna menyn och välj Uppskattat värde.</li>
-      <li><b>Ta in bud</b>Välj banker under Erbjudanden och jämför.</li>
+      <li><b>Logga in med BankID</b>Du behöver aldrig skriva in ditt personnummer.</li>
+      <li><b>Fyll i ditt pass</b>Bolån, bostad, inkomst och det du själv vill lägga till. Bifoga underlag om du vill.</li>
+      <li><b>Välj banker och dela</b>Du ser exakt vad varje bank får och kan återkalla när som helst.</li>
+      <li><b>Banken hör av sig</b>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande.</li>
     </ol>
-    <div class="phone" id="phone" data-reveal style="--d:.15s"><iframe id="protoFrame" src="app/index.html" title="Så fungerar FinansPass" loading="lazy"></iframe></div>
+    <div class="phone" id="phone" data-reveal style="--d:.15s"><iframe id="protoFrame" src="demo/kund.html" title="Demo av FinansPass med påhittade uppgifter" loading="lazy"></iframe></div>
     <div class="proto-next" data-reveal>
-      <p><b>Vill du se din egen?</b> Prova med dina riktiga siffror, anonymt.</p>
-      <a class="btn" href="testa/index.html">Testa med dina siffror <span class="arr" aria-hidden="true">→</span></a>
+      <p><b>Vill du se bankens sida?</b> Välj en påhittad handläggare och öppna kundernas pass.</p>
+      <a class="btn" href="demo/bank/index.html">Se bankens vy <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <p class="proto-full"><a class="link" id="protoFull" href="app/index.html">Öppna i helskärm →</a></p>
+    <p class="proto-full"><a class="link" id="protoFull" href="demo/index.html">Öppna demot i helskärm →</a></p>
   </div>
 </section>
 
@@ -978,13 +971,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p style="margin-top:10px">Stockholm</p>
     </div>
     <div class="cols">
-      <div><b>Produkten</b><a href="testa/index.html">Testa med dina siffror</a><a href="#prototyp">Så fungerar det</a><a href="banker/index.html">För banker</a></div>
-      <div><b>Liguwa</b><a href="integritet/index.html">Integritet</a></div>
-      <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a></div>
+      <div><b>Produkten</b><a href="testa/index.html">Testa med dina siffror</a><a href="demo/index.html">Testa demot</a><a href="banker/index.html">För banker</a><a href="https://app.liguwa.com">Logga in</a></div>
+      <div><b>Juridiskt</b><a href="integritet/index.html">Integritetspolicy</a><a href="villkor/index.html">Villkor</a><a href="kakor/index.html">Kakor</a></div>
+      <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a><a href="mailto:dataskydd@liguwa.com" class="mono" style="font-size:13.5px">dataskydd@liguwa.com</a></div>
     </div>
   </div>
   <div class="wrap">
-    <p class="fine">FinansPass är under utveckling och erbjuder ännu inga finansiella tjänster. Banker, bud och belopp på sidan är exempel. © 2026 Liguwa.</p>
+    <p class="fine">Liguwa AB · org.nr 559608-4482 · Stockholm. FinansPass är under utveckling. Liguwa är inte en bank, ger ingen finansiell rådgivning och förmedlar inga lån. Banker, bud och belopp på sidan är exempel. © 2026 Liguwa AB.</p>
   </div>
 </footer>
 
@@ -1230,19 +1223,6 @@ var LG = (function(){
   LG.onScroll(renderIdent);
 })();
 
-/* Personaväljaren styr prototypen */
-(function(){
-  var fr=document.getElementById('protoFrame'), full=document.getElementById('protoFull');
-  document.querySelectorAll('.pers').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.pers').forEach(function(x){ x.classList.toggle('on', x===b); });
-      var id=b.getAttribute('data-p'), url='app/index.html'+(id?'#'+id:'');
-      if(!id){ fr.src='about:blank'; setTimeout(function(){ fr.src='app/index.html'; },30); } else { fr.src=url; }
-      full.href=url;
-      if (window.innerWidth <= 860){ var ph=document.getElementById('phone'); if (ph) ph.scrollIntoView({behavior: LG.reduce ? 'auto' : 'smooth', block:'start'}); }
-    });
-  });
-})();
 
 /* Mobilmenyn */
 (function(){
