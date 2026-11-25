@@ -101,16 +101,6 @@ section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
 .js [data-reveal].in{opacity:1;transform:none}
 
 /* För banker */
-.cmp-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
-.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:16px}
-.cmp th,.cmp td{text-align:left;padding:18px 24px;border-top:1px solid var(--line);vertical-align:top}
-.cmp thead th{border-top:0;font-size:15px;font-weight:700;color:var(--ink)}
-.cmp thead th:last-child{color:var(--plum)}
-.cmp tbody th{font-weight:600;width:18%}
-.cmp td{color:var(--ink-soft);width:41%}
-.tiers{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tier{padding:28px;border-radius:22px;background:var(--surface);border:1px solid var(--line);min-width:0}
-.tier .t{font-family:var(--f-mono);font-size:13px;color:var(--plum)}
 .tier h3{font-size:20px;font-weight:700;margin:10px 0 8px;letter-spacing:-0.01em}
 .tier p{font-size:15.5px;color:var(--ink-soft)}
 .asks{margin-top:64px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
@@ -123,13 +113,6 @@ section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
 @media (max-width:900px){ .tiers{grid-template-columns:1fr} .asks{grid-template-columns:1fr;gap:28px} }
 
 /* Varför nu */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.why > div{padding:36px 32px 8px 0;min-width:0;display:flex;flex-direction:column;gap:12px}
-.why > div + div{padding-left:32px;border-left:1px solid var(--line)}
-.why .big{font-family:var(--f-display);font-weight:800;font-size:clamp(52px,6vw,80px);letter-spacing:-0.045em;color:var(--plum);line-height:.95;font-variant-numeric:tabular-nums}
-.why h3{font-size:19px;font-weight:700;letter-spacing:-0.01em}
-.why p{font-size:15.5px;color:var(--ink-soft)}
-.why .src{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
 @media (max-width:860px){ .why{grid-template-columns:1fr} .why > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)} .why > div{padding-bottom:32px} }
 
 /* Anmälan */
@@ -229,11 +212,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 .bv-foot{margin-top:16px;font-size:12px;color:#B8B1AC}
 
 /* CAC */
-.big-q{font-size:clamp(30px,4.2vw,52px);font-weight:800;letter-spacing:-0.035em;line-height:1.1;max-width:24ch;text-wrap:balance}
-.big-q span{color:var(--plum)}
-.cac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
-.cac p{font-size:18px;color:var(--ink-soft)}
-.cac p + p{margin-top:16px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .vs > div{padding:24px;border-radius:18px;min-width:0}
 .vs h4{margin:0 0 12px;font-size:14px;font-weight:600}
@@ -320,8 +298,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .bv h4{margin:12px 0 8px}
   .bv-sig div{padding:8px 10px;font-size:13px}
 
-  .big-q{font-size:clamp(28px,8vw,36px)}
-  .cac{margin-top:24px;gap:0}
   .vs{grid-template-columns:1fr 1fr;gap:10px}
   .vs > div{padding:14px 14px 8px;border-radius:16px}
   .vs h4{margin-bottom:6px;font-size:13px}
@@ -338,25 +314,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .sg b{font-size:13.5px;line-height:1.3}
   .sg .ar{transform:rotate(90deg);justify-self:start;font-size:15px;line-height:1}
 
-  .cmp-wrap{border:0;border-radius:0;background:transparent;overflow:visible}
-  .cmp{min-width:0;font-size:13.5px}
-  .cmp thead,.cmp tbody{display:block}
-  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
-  .cmp thead th:first-child{display:none}
-  .cmp thead th{padding:0 0 8px;font-size:14px}
-  .cmp tbody th{grid-column:1/-1;width:auto;padding:12px 0 3px;font-family:var(--f-mono);font-size:11.5px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--plum)}
-  .cmp td{width:auto;padding:0 0 10px;border-top:0;line-height:1.4}
-  .tiers{margin-top:0;gap:10px;min-height:100vh;min-height:100svh;align-content:center;padding-block:88px 28px;scroll-snap-align:start}
-  .tiers-h{font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-0.03em;margin:0 0 6px}
-  .tier{padding:16px 18px;border-radius:16px}
   .tier h3{font-size:17px;margin:6px 0 4px}
   .tier p{font-size:14px;line-height:1.45}
 
-  .why > div{padding:14px 0 12px;gap:4px}
-  .why .big{font-size:44px}
-  .why h3{font-size:16px}
-  .why p{display:none}
-  .why .src{font-size:11.5px}
 
   .join{gap:16px}
   .join h2{font-size:clamp(34px,9.6vw,44px)}
@@ -369,14 +329,21 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .seg span{min-height:38px;padding:0 13px;font-size:13.5px}
   .form2 .btn{min-height:52px}
 }
-.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
-.demo-grid.one{grid-template-columns:minmax(0,560px)}
-.demo-card{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}
-.demo-card:hover,.demo-card:focus-visible{transform:translateY(-3px);box-shadow:0 30px 60px -36px rgba(20,32,26,.45)}
-.demo-card b{font-size:20px;letter-spacing:-.01em}.demo-card span{color:var(--ink-soft);font-size:15.5px}.demo-card i{font-style:normal;font-weight:700;color:var(--plum);margin-top:auto;padding-top:8px}
-.demo-note{margin-top:18px;font-size:15px;color:var(--ink-soft)}
-@media(max-width:760px){.demo-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.demo-card{transition:none}.demo-card:hover{transform:none}}
+
+/* Förenklad banksida */
+.sig-h{margin:56px 0 16px;font-size:15px;font-weight:600;color:var(--plum)}
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gets > div{padding:28px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.gets > div.us{border-color:var(--plum)}
+.gets h3{font-size:20px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px}
+.gets .us h3{color:var(--plum)}
+.gets ul{list-style:none;margin:0;padding:0}
+.gets li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink-soft)}
+.gets li:first-child{border-top:0}
+.demo-band{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.demo-band h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-0.035em}
+.demo-band p{margin-top:12px;font-size:17px;color:var(--ink-soft);max-width:56ch}
+@media (max-width:760px){ .gets{grid-template-columns:1fr} .sig-h{margin-top:40px} }
 </style>
 
 <header class="site-head" id="head">
@@ -384,16 +351,16 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Meny"><span></span><span></span></button>
     <a class="lockup" href="../index.html" aria-label="Liguwa FinansPass, till startsidan"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a>
     <nav class="nav" aria-label="Huvudmeny">
-      <a href="#how">Så fungerar det</a>
+      <a href="../sa-fungerar-det/index.html">Så fungerar det</a>
+      <a href="index.html" aria-current="page">För banker</a>
       <a href="../demo/bank/index.html">Testa demot</a>
-      <a href="https://app.liguwa.com/bank/">Logga in</a>
-      <a class="btn" href="#samtal"><span>Boka<span class="cta-long"> ett</span> samtal</span></a>
+      <a class="btn" href="https://app.liguwa.com/bank/"><span>Logga in</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
-    <a href="#how">Så fungerar det <span>→</span></a>
+    <a href="../sa-fungerar-det/index.html">Så fungerar det <span>→</span></a>
+    <a href="index.html" aria-current="page">För banker <span>→</span></a>
     <a href="../demo/bank/index.html">Testa demot <span>→</span></a>
-    <a href="#samtal">Boka ett samtal <span>→</span></a>
     <a href="https://app.liguwa.com/bank/">Logga in <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
     <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
@@ -406,10 +373,10 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap">
     <div data-reveal>
       <h1 id="b-h"><span>Vinn hela kundrelationen.</span> Inte bara räntan.</h1>
-      <p class="lede">Kundförvärv hör till bankens dyraste processer.<span class="m-hide"> FinansPass ger er hushåll som själva har valt att vara öppna för ett erbjudande, med verifierad data om hela deras ekonomi.</span><span class="m-only"> FinansPass ger er hushåll som själva vill ha ett erbjudande.</span></p>
+      <p class="lede">En pool av hushåll som själva vill ha ett erbjudande, med verifierad data om hela deras ekonomi. Kundförvärvet är redan gjort.</p>
       <div class="cta">
         <a class="btn" href="#samtal">Boka ett samtal <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href="../demo/bank/index.html">Testa demot</a>
+        <a class="link" href="../demo/bank/index.html">Testa bankens demo</a>
       </div>
     </div>
     <div class="bv" data-reveal style="--d:.12s" role="img" aria-label="Exempel på ett pass som en kund har delat med banken">
@@ -430,111 +397,51 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   </div>
 </section>
 
-<section class="alt" aria-labelledby="cac-h">
+<section class="alt" aria-labelledby="vs-h">
   <div class="wrap">
-    <p class="big-q" id="cac-h" data-reveal>Tänk er en pool av kunder där <span>kundförvärvet redan är gjort.</span></p>
-    <div class="cac">
-      <div class="m-hide" data-reveal>
-        <p>Det tar år att lära känna en kund, och det mesta av kundens ekonomi ligger hos andra banker. Det ser ni aldrig.</p>
-        <p>I FinansPass får ni hela bilden från dag ett: verifierad data om hur kunden sparar, lånar och lever, från en kund som själv vill ha ett bud.</p>
-      </div>
-      <div class="vs" data-reveal style="--d:.1s">
-        <div class="old"><h4>Utan FinansPass</h4><ul><li>Dyra kampanjer för att nå kunden</li><li>Data som tar år att samla</li><li>Bara det kunden har hos er</li><li>Samma paket för alla</li></ul></div>
-        <div class="new"><h4>Med FinansPass</h4><ul><li>Kunden kommer till er</li><li>Hela bilden från dag ett</li><li>Även det som ligger hos andra</li><li>Bud byggt för just kunden</li></ul></div>
-      </div>
+    <div class="sec-head" data-reveal><h2 id="vs-h">Skillnaden <em>för er</em></h2></div>
+    <div class="vs" data-reveal>
+      <div class="old"><h4>Utan FinansPass</h4><ul><li>Dyra kampanjer för att nå kunden</li><li>Data som tar år att samla</li><li>Bara det kunden har hos er</li><li>Samma paket för alla</li></ul></div>
+      <div class="new"><h4>Med FinansPass</h4><ul><li>Kunden kommer till er</li><li>Hela bilden från dag ett</li><li>Även det som ligger hos andra</li><li>Erbjudande byggt för just kunden</li></ul></div>
     </div>
   </div>
 </section>
 
 <section id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="how-h">Så fungerar det <em>för er</em></h2></div>
+    <div class="sec-head" data-reveal><h2 id="how-h">Så fungerar det <em>för banker</em></h2></div>
     <div class="how">
-      <div data-reveal><span class="n">1</span><h3>Kunden skapar sitt pass</h3><p>Med BankID, gärna tillsammans med hushållet, och med underlag som styrker uppgifterna.</p></div>
-      <div data-reveal style="--d:.1s"><span class="n">2</span><h3>Kunden delar med er</h3><p>Passet hamnar i er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag.</p></div>
-      <div data-reveal style="--d:.2s"><span class="n">3</span><h3>Ni hör av er med ett erbjudande</h3><p>Ni räknar själva med era egna modeller. Snart kan ni också lägga bud direkt i FinansPass.</p></div>
+      <div data-reveal><span class="n">1</span><h3>Kunden bygger sitt pass</h3><p>Med BankID och sina egna uppgifter, gärna tillsammans med hushållet och med underlag som styrker dem.</p></div>
+      <div data-reveal style="--d:.1s"><span class="n">2</span><h3>Kunden delar med er</h3><p>Passet kommer till er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag. Ni ser signalerna direkt.</p></div>
+      <div data-reveal style="--d:.2s"><span class="n">3</span><h3>Ni gör ett erbjudande</h3><p>Ni räknar med era egna modeller och hör av er till kunden. Snart lägger ni bud direkt i FinansPass.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="alt" aria-labelledby="sig-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 id="sig-h"><em>Signaler</em> ni kan agera på</h2>
-      <p class="m-hide">Passet visar mer än saldon. Beteendet i datan, hushållet och ett eventuellt eget bolag gör det möjligt att erbjuda rätt sak vid rätt tidpunkt.</p>
-    </div>
+    <p class="sig-h" data-reveal>Signaler ni ser i steg 2, till exempel</p>
     <div class="sigs">
-      <div class="sg" data-reveal><div><span>I passet</span><b>27 % av kortköpen i utländsk valuta</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Resekort utan valutapåslag</b></div></div>
-      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Lånedel får ny ränta om 47 dagar</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Bolånebud på villkorsdagen</b></div></div>
-      <div class="sg" data-reveal><div><span>I passet</span><b>1,8 mkr i likvida och investerade medel</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Förvaltning och rådgivning</b></div></div>
-      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Två barn hemma</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Barnsparande och försäkring i paket</b></div></div>
-      <div class="sg" data-reveal><div><span>I passet</span><b>Hushållspass med två inkomster</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Bolån och sparande för hela hushållet</b></div></div>
-      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Inkomst från eget aktiebolag</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt bud</span><b>Företagspaket med samma rådgivare</b></div></div>
+      <div class="sg" data-reveal><div><span>I passet</span><b>27 % av kortköpen i utländsk valuta</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Resekort utan valutapåslag</b></div></div>
+      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Lånedel får ny ränta om 47 dagar</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Bolån på villkorsdagen</b></div></div>
+      <div class="sg" data-reveal><div><span>I passet</span><b>Två inkomster och två barn</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Paket för hela hushållet</b></div></div>
+      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Inkomst från eget aktiebolag</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Företagspaket med samma rådgivare</b></div></div>
     </div>
   </div>
 </section>
 
-<section aria-labelledby="cmp-h">
+<section class="alt" aria-labelledby="gets-h">
   <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="cmp-h">Vad kunden och <em>banken får</em></h2></div>
-    <div class="cmp-wrap" data-reveal>
-      <table class="cmp">
-        <thead><tr><th scope="col"></th><th scope="col">Kunden får</th><th scope="col">Banken får</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Kärnvärde</th><td>Hela relationen samlad, och ett erbjudande byggt för den</td><td>Verifierade kunder som är öppna för ett erbjudande</td></tr>
-          <tr><th scope="row">Innehåll</th><td>Hela relationen samlad på ett ställe, med BankID</td><td>Standardiserad rådata, samma format oavsett nuvarande bank</td></tr>
-          <tr><th scope="row">Timing</th><td>Påminnelse när det går att flytta utan kostnad</td><td>Vet när kunden kan byta, till exempel inför villkorsändringsdagen</td></tr>
-          <tr><th scope="row">Insats</th><td>Fyller i en gång, med underlag om man vill</td><td>Tillräckligt underlag för ett indikativt erbjudande utan manuell handläggning</td></tr>
-          <tr><th scope="row">Kontroll</th><td>Väljer vad som delas, med vem, och kan återkalla</td><td>Gör sin egen värdering med sina egna kreditmodeller</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tiers">
-      <h3 class="tiers-h m-only">Datan i tre nivåer</h3>
-      <div class="tier" data-reveal><span class="t">Tier 1</span><h3>Underlag för ett indikativt bud</h3><p>Identitet och inkomst, bolån och bostad med bindningstider och villkorsändringsdagar, sparande, övriga skulder och hushållets storlek.</p></div>
-      <div class="tier" data-reveal style="--d:.1s"><span class="t">Tier 2</span><h3>Det som lyfter erbjudandet</h3><p>Pensionskapital och flytträtt, kort och konsumtionskrediter, månadssparande, huvudbank och nuvarande paketrabatter.</p></div>
-      <div class="tier" data-reveal style="--d:.2s"><span class="t">Tier 3</span><h3>Djup och rådgivning</h3><p>12–24 månaders kassaflödeshistorik, övriga tillgångar och skulder, försäkringar och transaktionsmönster.</p></div>
+    <div class="sec-head" data-reveal><h2 id="gets-h">Vad kunden får, <em>vad ni får</em></h2></div>
+    <div class="gets">
+      <div data-reveal><h3>Kunden</h3><ul><li>Hela relationen samlad på ett ställe</li><li>Ett erbjudande byggt för just dem, inte ett standardpaket</li><li>Kontroll över vem som ser vad, och möjlighet att återkalla</li></ul></div>
+      <div class="us" data-reveal style="--d:.08s"><h3>Banken</h3><ul><li>Verifierade kunder som själva vill ha ett erbjudande</li><li>Hela bilden från dag ett, även det som ligger hos andra banker</li><li>Ni gör er egen bedömning med era egna modeller</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="alt" aria-labelledby="why-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="why-h">Kunderna kan flytta. Verktyget saknas.</h2></div>
-    <div class="why">
-      <div data-reveal>
-        <div class="big"><span data-count="75" data-dec="0">75</span>&nbsp;%</div>
-        <h3>av hushållens bolån har rörlig ränta</h3>
-        <p>Över tre fjärdedelar kan byta utan brytkostnad, men saknar ett skäl och ett verktyg att göra det.</p>
-        <div class="src">SCB, januari 2026</div>
-      </div>
-      <div data-reveal style="--d:.1s">
-        <div class="big"><span data-count="0.47" data-dec="2">0,47</span>&nbsp;%</div>
-        <h3>snittränta på nya insättningar, mot 2,87 % på nya bolån</h3>
-        <p>Bolåneräntorna skiljer lite mellan storbankerna. Mycket av relationens värde ligger i sparande, pension och avgifter.</p>
-        <div class="src">Affärslivet, SCB-data, juni 2026</div>
-      </div>
-      <div data-reveal style="--d:.2s">
-        <div class="big">1</div>
-        <h3>pass med hela relationen</h3>
-        <p>Bolån, sparande, pension och hushåll i samma format, oavsett var kunden har sina pengar i dag.</p>
-      </div>
+<section aria-labelledby="demo-h">
+  <div class="wrap demo-band" data-reveal>
+    <div>
+      <h2 id="demo-h">Se <em>bankens vy</em></h2>
+      <p>Inkorg, kundens pass med nyckeltal, status och anteckningar, med påhittade kunder. Det här är ett exempel på gränssnittet. Vill ni hellre ha datan direkt i era egna system levererar vi den via API.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ Demo för banker ============ -->
-<section class="alt" aria-labelledby="demo-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="demo-h">Se <em>bankens vy</em></h2></div>
-    <div class="demo-grid one" data-reveal style="--d:.05s">
-      <a class="demo-card" href="../demo/bank/index.html">
-        <b>Klicka runt i demot</b>
-        <span>Inkorg, kundens pass med nyckeltal, status och anteckningar, med påhittade kunder. Ingen inloggning.</span>
-        <i>Testa demot →</i>
-      </a>
-    </div>
-    <p class="demo-note" data-reveal>Det här är ett exempel på gränssnittet vi erbjuder. Vill ni hellre ha datan direkt i era egna system levererar vi den via API.</p>
+    <a class="btn" href="../demo/bank/index.html">Testa bankens demo <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
