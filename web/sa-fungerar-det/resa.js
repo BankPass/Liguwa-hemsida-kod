@@ -1,19 +1,25 @@
 /* Kundresan på Så fungerar det.
-   - Dator: telefonen står still och byter skärm efter det steg som är mitt i fönstret.
-   - Mobil: varje skärm flyttas in i en egen telefon under sitt steg och spelas upp när den syns.
-   - Varje skärm har tre tidssteg (t1, t2, t3) som CSS:en använder. Med minskad rörelse visas slutläget direkt. */
+   Sektionen är sex skärmhöjder lång och innehållet står still medan man scrollar. Hur långt man har
+   scrollat avgör vilket steg som visas, så varje steg ligger kvar ungefär en skärmhöjd innan nästa kommer.
+   Varje skärm i telefonen har tre tidssteg (t1, t2, t3) som CSS:en använder. Med minskad rörelse
+   visas slutläget direkt. */
 (function () {
   'use strict';
+  var track = document.querySelector('.jr-track');
+  var pin = document.querySelector('.jr-pin');
+  var stage = document.querySelector('.jr-stage');
+  if (!track || !pin || !stage) return;
+
+  var phone = stage.querySelector('.phone');
   var steps = Array.prototype.slice.call(document.querySelectorAll('.jr-step'));
-  var phone = document.querySelector('.jr-stage .phone');
-  if (!steps.length || !phone) return;
-
+  var items = Array.prototype.slice.call(document.querySelectorAll('.jr-list li'));
   var screens = Array.prototype.slice.call(phone.querySelectorAll('.screen'));
+  var head = document.querySelector('.site-head');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var narrow = window.matchMedia('(max-width: 900px)');
-  var timers = new WeakMap();
+  var timers = [];
+  var current = 0;
 
-  // QR-koden ritas en gång: ett fast mönster med de tre hörnrutorna, inte en riktig kod.
+  // QR-koden: ett fast mönster med de tre hörnrutorna, ingen riktig kod.
   (function drawQr() {
     var svg = phone.querySelector('.qr-code');
     if (!svg) return;
@@ -33,16 +39,8 @@
     svg.innerHTML = out + finder(0, 0) + finder(14, 0) + finder(0, 14);
   })();
 
-  function clearTimers(screen) {
-    (timers.get(screen) || []).forEach(clearTimeout);
-    timers.set(screen, []);
-  }
-
-  function later(screen, ms, fn) {
-    var list = timers.get(screen) || [];
-    list.push(setTimeout(fn, ms));
-    timers.set(screen, list);
-  }
+  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
   // Skriver in värdena i fälten ett i taget, som om någon fyllde i dem.
   function typeFields(screen) {
@@ -52,95 +50,78 @@
       fields.forEach(function (b) { b.textContent = b.getAttribute('data-type'); });
       return;
     }
-    var t = 300;
+    var t = 250;
     fields.forEach(function (b) {
       var text = b.getAttribute('data-type');
-      later(screen, t, function () { b.classList.add('typing'); });
+      later(t, function () { b.classList.add('typing'); });
       for (var i = 1; i <= text.length; i++) {
-        (function (k) { later(screen, t + k * 55, function () { b.textContent = text.slice(0, k); }); })(i);
+        (function (k) { later(t + k * 45, function () { b.textContent = text.slice(0, k); }); })(i);
       }
-      t += text.length * 55 + 250;
-      later(screen, t, function () { b.classList.remove('typing'); });
+      t += text.length * 45 + 200;
+      later(t, function () { b.classList.remove('typing'); });
     });
   }
 
-  function play(screen) {
-    clearTimers(screen);
-    screen.classList.remove('t1', 't2', 't3');
-    screen.classList.add('is-on');
-    if (screen.classList.contains('s2')) typeFields(screen);
-    if (reduce.matches) { screen.classList.add('t1', 't2', 't3'); return; }
-    later(screen, 800, function () { screen.classList.add('t1'); });
-    later(screen, 1500, function () { screen.classList.add('t2'); });
-    later(screen, 2300, function () { screen.classList.add('t3'); });
-  }
-
-  function stop(screen) {
-    clearTimers(screen);
-    screen.classList.remove('is-on', 't1', 't2', 't3');
-  }
-
-  // ---- Dator: en telefon som byter skärm ----
-  var current = 0;
   function show(n) {
     if (n === current) return;
     current = n;
+    clearTimers();
     steps.forEach(function (s) { s.classList.toggle('is-on', Number(s.getAttribute('data-step')) === n); });
+    items.forEach(function (li) {
+      var i = Number(li.getAttribute('data-i'));
+      li.classList.toggle('is-on', i === n);
+      li.classList.toggle('is-done', i < n);
+    });
     screens.forEach(function (sc) {
-      if (Number(sc.getAttribute('data-screen')) === n) play(sc); else stop(sc);
+      var on = Number(sc.getAttribute('data-screen')) === n;
+      sc.classList.remove('t1', 't2', 't3');
+      sc.classList.toggle('is-on', on);
+      if (!on) return;
+      if (sc.classList.contains('s2')) typeFields(sc);
+      if (reduce.matches) { sc.classList.add('t1', 't2', 't3'); return; }
+      later(700, function () { sc.classList.add('t1'); });
+      later(1300, function () { sc.classList.add('t2'); });
+      later(2000, function () { sc.classList.add('t3'); });
     });
   }
 
-  var deskObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) show(Number(e.target.getAttribute('data-step')));
-    });
-  }, { rootMargin: '-45% 0px -45% 0px' });
+  // Telefonen krymps så att den alltid får plats i fönstret bredvid eller under texten.
+  function fit() {
+    var h = head ? head.offsetHeight : 68;
+    document.documentElement.style.setProperty('--head', h + 'px');
+    var pinH = window.innerHeight - h;
+    var narrow = window.matchMedia('(max-width: 900px)').matches;
+    // Mobil: telefonen står under texten och får det som är kvar ner till fönstrets kant.
+    var room = narrow
+      ? pin.getBoundingClientRect().top + pin.offsetHeight - stage.getBoundingClientRect().top - 36
+      : pinH - 48;
+    var k = Math.max(0.5, Math.min(1, room / 612));
+    stage.style.setProperty('--k', k.toFixed(3));
+  }
 
-  // ---- Mobil: en telefon per steg ----
-  var mobileObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var sc = e.target.querySelector('.screen');
-      if (!sc) return;
-      if (e.isIntersecting) { if (!sc.classList.contains('is-on')) play(sc); } else stop(sc);
-    });
-  }, { threshold: 0.45 });
-
-  var bar = phone.querySelector('.ph-bar');
-
-  function toMobile() {
-    deskObserver.disconnect();
-    steps.forEach(function (step) {
-      var n = step.getAttribute('data-step');
-      var sc = phone.querySelector('.screen[data-screen="' + n + '"]');
-      var shot = step.querySelector('.shot');
-      if (!shot) {
-        shot = document.createElement('div');
-        shot.className = 'shot';
-        shot.setAttribute('aria-hidden', 'true');
-        var p = document.createElement('div');
-        p.className = 'phone';
-        p.appendChild(bar.cloneNode(true));
-        shot.appendChild(p);
-        step.appendChild(shot);
-      }
-      if (sc) { stop(sc); shot.querySelector('.phone').appendChild(sc); }
-      mobileObserver.observe(shot);
+  // Vilket steg: andelen av sektionen man har scrollat förbi, uppdelad i sex lika delar.
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var r = track.getBoundingClientRect();
+      var h = head ? head.offsetHeight : 0;
+      var total = track.offsetHeight - (window.innerHeight - h);
+      var done = Math.min(Math.max(h - r.top, 0), total);
+      var n = Math.min(6, Math.floor((done / total) * 6) + 1);
+      show(n);
     });
   }
 
-  function toDesktop() {
-    mobileObserver.disconnect();
-    steps.forEach(function (step) {
-      var sc = step.querySelector('.shot .screen');
-      if (sc) { stop(sc); phone.appendChild(sc); }
-    });
-    current = 0;
-    steps.forEach(function (s) { deskObserver.observe(s); });
-  }
-
-  function layout() { if (narrow.matches) toMobile(); else toDesktop(); }
-  layout();
-  if (narrow.addEventListener) narrow.addEventListener('change', layout);
-  else if (narrow.addListener) narrow.addListener(layout);
+  steps.forEach(function (s) { s.classList.remove('is-on'); });
+  screens.forEach(function (s) { s.classList.remove('is-on'); });
+  fit();
+  onScroll();
+  // Typsnitten kan ändra textens höjd, så räkna om när de har laddats.
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { fit(); onScroll(); });
 })();

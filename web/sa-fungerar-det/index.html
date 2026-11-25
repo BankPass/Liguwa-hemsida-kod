@@ -597,120 +597,134 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap">
     <h1 id="hiw-h" data-reveal>Så fungerar <em>FinansPass.</em></h1>
     <p data-reveal style="--d:.08s">Sex steg från BankID till ett erbjudande från banken. Scrolla, så visar vi hur det ser ut.</p>
-    <ol class="overview" data-reveal style="--d:.16s">
-      <li><a href="#steg-1"><span>1</span>Logga in</a></li>
-      <li><a href="#steg-2"><span>2</span>Fyll i ditt pass</a></li>
-      <li><a href="#steg-3"><span>3</span>Verifiera om du vill</a></li>
-      <li><a href="#steg-4"><span>4</span>Välj banker och dela</a></li>
-      <li><a href="#steg-5"><span>5</span>Banken hör av sig</a></li>
-      <li><a href="#steg-6"><span>6</span>Bankerna lägger bud</a></li>
-    </ol>
   </div>
 </section>
 
 <section class="journey" aria-label="Kundresan steg för steg">
-  <div class="wrap jr">
-    <div class="jr-steps">
-      <article class="jr-step" id="steg-1" data-step="1">
-        <span class="k">Steg 1</span>
-        <h2>Logga in med BankID</h2>
-        <p>Skanna koden med BankID-appen. Passet är kopplat till dig, och du behöver aldrig skriva in ditt personnummer.</p>
-      </article>
-      <article class="jr-step" id="steg-2" data-step="2">
-        <span class="k">Steg 2</span>
-        <h2>Fyll i ditt pass</h2>
-        <p>Bolån, bostad, inkomst, hushåll och skulder. Det tar ungefär fyra minuter. Sparande, pension och annat lägger du till när du vill.</p>
-      </article>
-      <article class="jr-step" id="steg-3" data-step="3">
-        <span class="k">Steg 3</span>
-        <h2>Verifiera om du vill</h2>
-        <p>Ladda upp till exempel årsbeskedet för bolånet. Då vet banken att siffrorna stämmer från början. Det minskar bankens risk och arbete, vilket kan ge dig ett bättre erbjudande.</p>
-      </article>
-      <article class="jr-step" id="steg-4" data-step="4">
-        <span class="k">Steg 4</span>
-        <h2>Välj banker och dela</h2>
-        <p>Banken du väljer får ditt pass och dina kontaktuppgifter, så att den kan höra av sig. Du ser exakt vad den får innan du delar, och du kan återkalla när som helst.</p>
-      </article>
-      <article class="jr-step" id="steg-5" data-step="5">
-        <span class="k">Steg 5</span>
-        <h2>Banken hör av sig</h2>
-        <p>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande. Du ser när den har öppnat passet, och du bestämmer om du vill gå vidare.</p>
-      </article>
-      <article class="jr-step" id="steg-6" data-step="6">
-        <span class="k">Steg 6</span>
-        <h2>Bankerna lägger bud</h2>
-        <p>Vi bygger nu plattformen där bankerna kan lägga bud på ditt pass, på hela relationen eller på en del av den. Du kan bygga ditt pass redan nu.</p>
-      </article>
-    </div>
-
-    <div class="jr-stage" aria-hidden="true">
-      <div class="phone">
-        <div class="ph-bar"><span>9:41</span><span class="ph-brand"><b>Liguwa</b> FinansPass</span><span class="ph-dots"></span></div>
-
-        <!-- 1. Logga in -->
-        <div class="screen s1 is-on" data-screen="1">
-          <p class="sc-t">Logga in</p>
-          <p class="sc-s">Öppna BankID-appen och skanna koden.</p>
-          <div class="qr"><svg viewBox="0 0 21 21" class="qr-code"></svg><div class="qr-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-          <p class="sc-wait"><span class="spin"></span>Väntar på BankID</p>
-          <p class="sc-done">Inloggad som Alex</p>
-          <div class="sc-btn ghost">BankID på den här enheten</div>
-        </div>
-
-        <!-- 2. Fyll i ditt pass -->
-        <div class="screen s2" data-screen="2">
-          <div class="prog"><i></i></div>
-          <p class="sc-k">Steg 1 av 7</p>
-          <p class="sc-t">Bolån</p>
-          <div class="fld"><span>Lånebelopp</span><b data-type="3 450 000 kr"></b></div>
-          <div class="fld"><span>Ränta</span><b data-type="3,84 %"></b></div>
-          <div class="fld"><span>Bindningstid</span><b data-type="3 månader"></b></div>
-          <div class="fld"><span>Amortering per månad</span><b data-type="5 750 kr"></b></div>
-          <div class="sc-btn">Nästa</div>
-        </div>
-
-        <!-- 3. Verifiera -->
-        <div class="screen s3" data-screen="3">
-          <p class="sc-k">Valfritt</p>
-          <p class="sc-t">Verifiera uppgifterna</p>
-          <p class="sc-s">Med underlag vet banken att siffrorna stämmer.</p>
-          <div class="doc">
-            <div class="doc-ic">PDF</div>
-            <div class="doc-b"><b>Årsbesked bolån 2025.pdf</b><span class="bar"><i></i></span></div>
+  <div class="jr-track">
+    <div class="jr-pin">
+      <div class="wrap jr-grid">
+        <div class="jr-text">
+          <ol class="jr-list" aria-hidden="true">
+            <li data-i="1"><span>1</span>Logga in</li>
+            <li data-i="2"><span>2</span>Fyll i ditt pass</li>
+            <li data-i="3"><span>3</span>Verifiera om du vill</li>
+            <li data-i="4"><span>4</span>Välj banker och dela</li>
+            <li data-i="5"><span>5</span>Banken hör av sig</li>
+            <li data-i="6"><span>6</span>Bankerna lägger bud</li>
+          </ol>
+          <div class="jr-copy">
+            <article class="jr-step" data-step="1">
+              <span class="k">Steg 1 av 6</span>
+              <h2>Logga in med BankID</h2>
+              <p>Skanna koden med BankID-appen. Passet är kopplat till dig, och du behöver aldrig skriva in ditt personnummer.</p>
+            </article>
+            <article class="jr-step" data-step="2">
+              <span class="k">Steg 2 av 6</span>
+              <h2>Fyll i ditt pass</h2>
+              <p>Bolån, bostad, inkomst, hushåll och skulder. Det tar ungefär fyra minuter. Sparande, pension och annat lägger du till när du vill.</p>
+            </article>
+            <article class="jr-step" data-step="3">
+              <span class="k">Steg 3 av 6</span>
+              <h2>Verifiera om du vill</h2>
+              <p>Ladda upp till exempel årsbeskedet för bolånet. Då vet banken att siffrorna stämmer från början, vilket minskar bankens risk och kan ge dig ett bättre erbjudande.</p>
+            </article>
+            <article class="jr-step" data-step="4">
+              <span class="k">Steg 4 av 6</span>
+              <h2>Välj banker och dela</h2>
+              <p>Banken du väljer får ditt pass och dina kontaktuppgifter. Du ser exakt vad den får innan du delar, och du kan återkalla när som helst.</p>
+            </article>
+            <article class="jr-step" data-step="5">
+              <span class="k">Steg 5 av 6</span>
+              <h2>Banken hör av sig</h2>
+              <p>Banken räknar själv på dina uppgifter och skickar ett erbjudande direkt till dig. Du ser när den har öppnat passet, och du bestämmer om du vill gå vidare.</p>
+            </article>
+            <article class="jr-step" data-step="6">
+              <span class="k">Steg 6 av 6</span>
+              <h2>Bankerna lägger bud</h2>
+              <p>Vi bygger nu plattformen där bankerna lägger bud på ditt pass, på hela relationen eller på delar av den. Du kan bygga ditt pass redan nu.</p>
+            </article>
           </div>
-          <div class="ver"><span class="ok-dot"></span>Bolån verifierat med underlag</div>
-          <div class="fld small"><span>Lånebelopp</span><b>3 450 000 kr <em>Underlag</em></b></div>
-          <div class="fld small"><span>Ränta</span><b>3,84 % <em>Underlag</em></b></div>
         </div>
 
-        <!-- 4. Välj banker och dela -->
-        <div class="screen s4" data-screen="4">
-          <p class="sc-t">Dela ditt pass</p>
-          <p class="sc-s">Välj vilka banker som får se det.</p>
-          <div class="bank-row r1"><span class="bk" style="--c:#2F6B4F">SS</span><b>Stenåsa Sparbank</b><span class="tg"></span></div>
-          <div class="bank-row r2"><span class="bk" style="--c:#3A5A8C">BB</span><b>Björkhamn Bank</b><span class="tg"></span></div>
-          <div class="consent">Banken får ditt pass och dina kontaktuppgifter. Du kan återkalla när som helst.</div>
-          <div class="sc-btn share"><span class="lbl-a">Dela med 2 banker</span><span class="lbl-b">Delat ✓</span></div>
-        </div>
+        <div class="jr-stage" aria-hidden="true">
+          <div class="phone">
+            <div class="ph-bar"><span>9:41</span><span class="ph-brand"><b>Liguwa</b> FinansPass</span><span class="ph-dots"></span></div>
 
-        <!-- 5. Banken hör av sig -->
-        <div class="screen s5" data-screen="5">
-          <p class="sc-t">Mina delningar</p>
-          <div class="share-st"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span class="seen">Öppnade ditt pass 10:42</span></div></div>
-          <div class="msg">
-            <p class="msg-h">Stenåsa Sparbank</p>
-            <p>Hej Alex! Vi har räknat på ditt pass och vill ge dig ett erbjudande på bolånet. Passar det att vi ringer i morgon förmiddag?</p>
+            <div class="screen s1 is-on" data-screen="1">
+              <p class="sc-t">Logga in</p>
+              <p class="sc-s">Öppna BankID-appen och skanna koden.</p>
+              <div class="qr"><svg viewBox="0 0 21 21" class="qr-code"></svg><div class="qr-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+              <p class="sc-wait"><span class="spin"></span>Väntar på BankID</p>
+              <p class="sc-done">Inloggad som Alex</p>
+              <div class="sc-btn ghost">BankID på den här enheten</div>
+            </div>
+
+            <div class="screen s2" data-screen="2">
+              <div class="prog"><i></i></div>
+              <p class="sc-k">Steg 1 av 7</p>
+              <p class="sc-t">Bolån</p>
+              <div class="fld"><span>Lånebelopp</span><b data-type="3 450 000 kr"></b></div>
+              <div class="fld"><span>Ränta</span><b data-type="3,84 %"></b></div>
+              <div class="fld"><span>Bindningstid</span><b data-type="3 månader"></b></div>
+              <div class="fld"><span>Amortering per månad</span><b data-type="5 750 kr"></b></div>
+              <div class="sc-btn">Nästa</div>
+            </div>
+
+            <div class="screen s3" data-screen="3">
+              <p class="sc-k">Valfritt</p>
+              <p class="sc-t">Verifiera uppgifterna</p>
+              <p class="sc-s">Med underlag vet banken att siffrorna stämmer.</p>
+              <div class="doc">
+                <div class="doc-ic">PDF</div>
+                <div class="doc-b"><b>Årsbesked bolån 2025.pdf</b><span class="bar"><i></i></span></div>
+              </div>
+              <div class="ver"><span class="ok-dot"></span>Bolån verifierat med underlag</div>
+              <div class="fld small"><span>Lånebelopp</span><b>3 450 000 kr <em>Underlag</em></b></div>
+              <div class="fld small"><span>Ränta</span><b>3,84 % <em>Underlag</em></b></div>
+            </div>
+
+            <div class="screen s4" data-screen="4">
+              <p class="sc-t">Dela ditt pass</p>
+              <p class="sc-s">Välj vilka banker som får se det.</p>
+              <div class="bank-row r1"><span class="bk" style="--c:#2F6B4F">SS</span><b>Stenåsa Sparbank</b><span class="tg"></span></div>
+              <div class="bank-row r2"><span class="bk" style="--c:#3A5A8C">BB</span><b>Björkhamn Bank</b><span class="tg"></span></div>
+              <div class="consent">Banken får ditt pass och dina kontaktuppgifter. Du kan återkalla när som helst.</div>
+              <div class="sc-btn share"><span class="lbl-a">Dela med 2 banker</span><span class="lbl-b">Delat ✓</span></div>
+            </div>
+
+            <div class="screen s5" data-screen="5">
+              <div class="share-st"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span class="seen">Öppnade ditt pass 10:42</span></div></div>
+              <div class="mail">
+                <p class="mail-from"><b>Stenåsa Sparbank</b><span>11:05</span></p>
+                <p class="mail-subj">Erbjudande på ditt bolån</p>
+                <p>Hej Alex! Tack för att du delade ditt FinansPass. Utifrån dina uppgifter kan vi erbjuda:</p>
+                <div class="offer">
+                  <div><span>Bolån</span><b>3 450 000 kr</b></div>
+                  <div><span>Ränta, 3 mån</span><b>3,32 %</b></div>
+                  <div><span>Gäller till</span><b>15 december</b></div>
+                </div>
+                <p class="mail-sign">Anna Lund, privatrådgivare</p>
+              </div>
+            </div>
+
+            <div class="screen s6" data-screen="6">
+              <p class="sc-t">Bud på ditt pass</p>
+              <p class="sc-s">Exempel</p>
+              <div class="bid b1">
+                <div class="bid-h"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span>Hela relationen</span></div></div>
+                <div class="bid-r"><span>Bolån, 3 mån</span><b>3,29 %</b></div>
+                <div class="bid-r"><span>Sparkonto</span><b>2,40 %</b></div>
+                <div class="bid-r"><span>Kreditkort</span><b>0 kr/år</b></div>
+                <div class="bid-r"><span>Fondavgift</span><b>−0,30 %-enh.</b></div>
+              </div>
+              <div class="bid b2">
+                <div class="bid-h"><span class="bk" style="--c:#3A5A8C">BB</span><div><b>Björkhamn Bank</b><span>Bolån och sparande</span></div></div>
+                <div class="bid-r"><span>Bolån, 3 mån</span><b>3,35 %</b></div>
+                <div class="bid-r"><span>Sparkonto</span><b>2,60 %</b></div>
+              </div>
+            </div>
           </div>
-          <div class="sc-btn ghost">Svara banken</div>
-        </div>
-
-        <!-- 6. Bankerna lägger bud -->
-        <div class="screen s6" data-screen="6">
-          <p class="sc-t">Bud på ditt pass</p>
-          <p class="sc-s">Exempel</p>
-          <div class="bid b1"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span>Hela relationen</span></div><strong>3,29 %</strong></div>
-          <div class="bid b2"><span class="bk" style="--c:#3A5A8C">BB</span><div><b>Björkhamn Bank</b><span>Bolån</span></div><strong>3,41 %</strong></div>
-          <div class="bid b3 soon"><div><b>Fler banker</b><span>Fler banker kan ansluta</span></div></div>
         </div>
       </div>
     </div>
@@ -725,7 +739,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <li data-reveal style="--d:.05s"><span>2</span><b>Fyll i ditt pass</b><p>Ungefär fyra minuter.</p></li>
       <li data-reveal style="--d:.1s"><span>3</span><b>Verifiera om du vill</b><p>Underlag kan ge ett bättre erbjudande.</p></li>
       <li data-reveal style="--d:.15s"><span>4</span><b>Välj banker och dela</b><p>Du bestämmer vem som får se passet.</p></li>
-      <li data-reveal style="--d:.2s"><span>5</span><b>Banken hör av sig</b><p>Med ett erbjudande till dig.</p></li>
+      <li data-reveal style="--d:.2s"><span>5</span><b>Banken hör av sig</b><p>Med ett erbjudande direkt till dig.</p></li>
       <li data-reveal style="--d:.25s"><span>6</span><b>Bankerna lägger bud</b><p>Plattformen byggs nu.</p></li>
     </ol>
   </div>

@@ -1,33 +1,38 @@
 /* Så fungerar det: kundresan.
-   Dator: stegen till vänster, en telefon till höger som står still och byter skärm när man scrollar.
-   Mobil: varje steg får sin egen telefon direkt under texten (resa.js flyttar skärmarna dit). */
+   Sektionen är lika hög som sex skärmar. Innehållet står still (sticky) medan man scrollar,
+   och resa.js byter steg efter hur långt man har kommit. Varje steg "låser" ungefär en skärmhöjd.
+   Utan JavaScript visas stegen under varandra. */
 
-.hiw-hero{padding-block:clamp(48px,8vw,104px) clamp(24px,4vw,56px)}
+.hiw-hero{padding-block:clamp(48px,8vw,104px) clamp(8px,2vw,24px)}
 .hiw-hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-0.04em;line-height:1}
 .hiw-hero > .wrap > p{margin-top:22px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft);max-width:46ch}
 
-/* Översikten: alla sex steg på en gång */
-.overview{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.overview a{display:flex;flex-direction:column;gap:10px;height:100%;padding:16px 16px 18px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;transition:border-color .2s,background .2s}
-.overview a:hover{border-color:var(--plum);background:var(--plum-50)}
-.overview a:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
-.overview span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--plum-100);color:var(--plum-900);font-size:13px;font-weight:700}
-@media (max-width:900px){ .overview{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:520px){ .overview{grid-template-columns:repeat(2,minmax(0,1fr))} .overview a{padding:12px 12px 14px;font-size:14px} }
-
-/* Resan */
-section.journey{padding-top:0}
-.jr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,96px)}
-.jr-step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;scroll-margin-top:80px;opacity:.35;transition:opacity .4s}
-.jr-step.is-on{opacity:1}
+section.journey{padding:0}
+.jr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,96px);align-items:center}
+.jr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.jr-list li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--ink-soft);transition:color .3s}
+.jr-list span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:background .3s,border-color .3s,color .3s}
+.jr-list li.is-done span{border-color:var(--plum);color:var(--plum)}
+.jr-list li.is-on{color:var(--ink)}
+.jr-list li.is-on span{background:var(--plum);border-color:var(--plum);color:#fff}
+.jr-copy{position:relative;margin-top:clamp(28px,4vh,48px)}
 .jr-step .k{font-size:14px;font-weight:600;color:var(--plum)}
 .jr-step h2{margin-top:10px;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-0.035em;line-height:1.05}
 .jr-step p{margin-top:16px;font-size:18px;color:var(--ink-soft);max-width:44ch}
-.jr-stage{position:sticky;top:calc(50vh - 310px);height:620px;align-self:start;display:flex;justify-content:center}
-.jr-step .shot{display:none}
+.jr-stage{display:flex;justify-content:center;height:calc(612px * var(--k,1))}
+.jr-stage .phone{transform:scale(var(--k,1));transform-origin:top center}
+
+/* Med JavaScript: sektionen blir lång och innehållet står still medan stegen byts. */
+.js .jr-track{height:calc(6 * 85vh + 100vh)}
+.js .jr-pin{position:sticky;top:var(--head,68px);height:calc(100vh - var(--head,68px));display:flex;align-items:center;overflow:hidden}
+.js .jr-pin > .wrap{width:100%}
+.js .jr-copy{min-height:250px}
+.js .jr-step{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.js .jr-step.is-on{opacity:1;transform:none;pointer-events:auto}
+html:not(.js) .jr-step + .jr-step{margin-top:32px}
 
 /* Telefonen */
-.phone{position:relative;width:300px;height:612px;border-radius:44px;background:var(--surface);border:10px solid var(--ink);box-shadow:0 40px 80px -30px rgba(20,32,26,.35),0 0 0 1px var(--line);overflow:hidden;font-size:14px;color:var(--ink)}
+.phone{position:relative;width:300px;height:612px;flex:none;border-radius:44px;background:var(--surface);border:10px solid var(--ink);box-shadow:0 40px 80px -30px rgba(20,32,26,.35),0 0 0 1px var(--line);overflow:hidden;font-size:14px;color:var(--ink)}
 .ph-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 10px;font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
 .ph-brand{font-weight:500;font-size:13px}.ph-brand b{color:var(--plum);font-weight:700}
 .ph-dots{width:18px;height:8px;border-radius:4px;background:var(--ink);opacity:.8}
@@ -94,29 +99,44 @@ section.journey{padding-top:0}
 .s4.t3 .share .lbl-a{display:none}
 .s4.t3 .share .lbl-b{display:inline}
 
-/* 5. Banken hör av sig */
+
+
+@keyframes jr-spin{to{transform:rotate(360deg)}}
+@keyframes jr-blink{50%{opacity:0}}
+
 .share-st{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px}
 .share-st div{display:flex;flex-direction:column;gap:2px}
 .share-st b{font-size:14px}
 .seen{font-size:12.5px;color:var(--ok);font-weight:600;opacity:0;transition:opacity .4s}
-.msg{margin-top:6px;padding:14px;border-radius:16px 16px 16px 4px;background:var(--plum-50);border:1px solid var(--plum-100);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.msg p{font-size:13.5px;line-height:1.45}
-.msg .msg-h{font-weight:700;font-size:12.5px;color:var(--plum);margin-bottom:4px}
 .s5.t1 .seen{opacity:1}
-.s5.t2 .msg{opacity:1;transform:none}
 
-/* 6. Bankerna lägger bud */
-.bid{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.bid div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.bid b{font-size:14px}
-.bid span{font-size:12.5px;color:var(--ink-soft)}
-.bid strong{font-size:18px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+/* 5. Banken hör av sig: erbjudandet kommer som mejl */
+.mail{margin-top:4px;padding:14px;border-radius:14px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.mail p{font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.mail .mail-from{display:flex;justify-content:space-between;color:var(--ink)}
+.mail .mail-from b{font-size:13.5px}
+.mail .mail-from span{font-size:12px;color:var(--ink-soft)}
+.mail .mail-subj{font-size:15px;font-weight:700;color:var(--ink);margin-top:-4px}
+.offer{display:flex;flex-direction:column;border-radius:10px;background:var(--bg-alt);padding:4px 12px}
+.offer div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:13px}
+.offer div + div{border-top:1px solid var(--line)}
+.offer span{color:var(--ink-soft)}
+.offer b{font-variant-numeric:tabular-nums}
+.mail .mail-sign{font-size:12.5px}
+.s5.t2 .mail{opacity:1;transform:none}
+
+/* 6. Bankerna lägger bud: ett bud per bank, med produkterna */
+.bid{display:flex;flex-direction:column;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:14px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.bid-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bid-h div{display:flex;flex-direction:column;gap:1px}
+.bid-h b{font-size:14px}
+.bid-h div span{font-size:12px;color:var(--ink-soft)}
+.bid-r{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
+.bid-r span{color:var(--ink-soft)}
+.bid-r b{font-variant-numeric:tabular-nums}
 .bid.b1{border-color:var(--plum);background:var(--plum-50)}
-.bid.soon{border-style:dashed}
-.s6.t1 .b1,.s6.t2 .b2,.s6.t3 .b3{opacity:1;transform:none}
-
-@keyframes jr-spin{to{transform:rotate(360deg)}}
-@keyframes jr-blink{50%{opacity:0}}
+.bid.b1 .bid-r{border-top-color:var(--plum-100)}
+.s6.t1 .b1,.s6.t2 .b2{opacity:1;transform:none}
 
 /* Sammanfattning */
 .recap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,40px)}
@@ -130,27 +150,25 @@ section.journey{padding-top:0}
 .safe h3{font-size:20px;font-weight:700;letter-spacing:-0.015em}
 .safe p{margin-top:8px;color:var(--ink-soft);font-size:16px}
 
-/* Låga fönster: telefonen krymper så att den får plats */
-@media (min-width:901px) and (max-height:720px){ .jr-stage{top:calc(50vh - 260px);height:520px} .jr-stage .phone{transform:scale(.84);transform-origin:top center} }
-
-/* Mobil och smala fönster: en telefon per steg */
+/* Mobil: stegen som en rad med siffror, texten och telefonen under varandra */
 @media (max-width:900px){
-  .jr{grid-template-columns:minmax(0,1fr)}
-  .jr-stage{display:none}
-  .jr-step{min-height:0;opacity:1;padding-block:clamp(36px,8vw,56px);border-top:1px solid var(--line)}
-  .jr-step .shot{display:flex;justify-content:center;margin-top:28px}
-  .jr-step .shot .phone{width:260px;height:520px;border-width:8px;border-radius:38px}
-  .jr-step .shot .screen{position:absolute}
+  .jr-grid{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .jr-list{flex-direction:row;gap:6px}
+  .jr-list li{font-size:0;gap:0}
+  .jr-list span{width:30px;height:30px;font-size:13px}
+  .jr-copy{margin-top:14px}
+  .js .jr-copy{min-height:156px}
+  .jr-step h2{font-size:26px;margin-top:6px}
+  .jr-step p{font-size:15px;margin-top:8px;line-height:1.45}
+  .js .jr-pin{align-items:flex-start;padding-top:14px}
   .recap-list{grid-template-columns:minmax(0,1fr)}
   .safe{grid-template-columns:1fr;gap:22px}
 }
-@media (max-width:900px) and (min-width:600px){
-  .recap-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media (max-width:900px) and (min-width:600px){ .recap-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
-/* Mindre rörelse: allt visas i sitt slutläge */
+/* Mindre rörelse: inga övergångar, varje steg visas i sitt slutläge */
 @media (prefers-reduced-motion:reduce){
-  .screen,.jr-step,.prog i,.bar i{transition:none}
+  .js .jr-step,.screen,.prog i,.bar i,.jr-list li,.jr-list span{transition:none}
   .screen *,.screen *::after{transition:none !important}
   .spin{animation:none}
 }
