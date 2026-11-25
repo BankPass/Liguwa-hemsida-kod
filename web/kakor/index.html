@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kakor och lagring – Liguwa</title>
+<meta name="description" content="Kakor och lagring på liguwa.com och i FinansPass.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liguwa">
+<meta property="og:title" content="Kakor och lagring – Liguwa">
+<meta property="og:url" content="https://liguwa.com/kakor/">
+<meta property="og:image" content="https://liguwa.com/og.png">
+<meta name="theme-color" content="#A0466C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="canonical" href="https://liguwa.com/kakor/">
+<style>:root{color-scheme:light}body{margin:0}
+:root{--plum:#A0466C;--ink:#14201A;--soft:#4B5550;--bg:#FFFFFF;--line:#E5E1DF;--alt:#F6F4F3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--plum:#E8A9C2;--ink:#EEF1EF;--soft:#AAB3AE;--bg:#111814;--line:#2C3631;--alt:#161E1A;color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.65;padding-inline:20px;padding-block:0 72px}
+.top{max-width:760px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.lockup{font-size:24px;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap}.wm{font-weight:800;color:var(--plum)}.wm-prod{font-weight:500;color:var(--ink)}
+.top nav{display:flex;gap:18px;font-size:15px}.top nav a{color:var(--soft);text-decoration:none}.top nav a[aria-current]{color:var(--ink);font-weight:600}
+main{max-width:760px;margin:0 auto;padding-top:44px}
+h1{font-size:clamp(32px,5vw,44px);font-weight:800;letter-spacing:-0.025em;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-size:21px;font-weight:700;margin:36px 0 8px;letter-spacing:-0.01em}
+h3{font-size:17px;margin:24px 0 6px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 12px}
+.meta{font-size:14px;color:var(--soft);margin:0 0 8px}
+p,li{color:var(--soft)} ul{padding-left:20px} li{margin:4px 0} b{color:var(--ink)}
+a{color:var(--plum)} .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;color:var(--ink)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--ink);font-weight:700;background:var(--alt)}td{color:var(--soft)}
+.box{background:var(--alt);border-radius:14px;padding:16px 18px;margin:18px 0}
+.box p{margin:0}
+footer{max-width:760px;margin:56px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--soft)}
+@media(max-width:600px){.top nav{display:none}table{font-size:14px}}
+</style>
+<script src="/analys.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="lockup" href="../index.html"><span class="wm">Liguwa</span><span class="wm-prod">&nbsp;FinansPass</span></a><nav aria-label="Juridiskt"><a href="../integritet/index.html">Integritet</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html" aria-current="page">Kakor</a></nav></header>
+<main>
+
+<h1>Kakor och lagring</h1>
+<p class="lead">Vi använder bara det som behövs för att sidorna och tjänsten ska fungera. Inga kakor för reklam, spårning eller analys, och inga tredjepartskakor.</p>
+<p class="meta">Senast uppdaterad 24 november 2026.</p>
+<h2>Webbplatsen liguwa.com</h2>
+<p>Webbplatsen sätter inga kakor. Demot sparar det du fyller i lokalt i din webbläsare (localStorage) så att det finns kvar om du laddar om sidan. Inget av det skickas till oss.</p>
+<h2>Tjänsten FinansPass</h2>
+<p>FinansPass använder bara kakor och lagring som behövs för att tjänsten ska fungera. Därför frågar vi inte om samtycke för dem (9 kap. 28 § lagen (2022:482) om elektronisk kommunikation). Vi använder inga kakor för reklam, spårning eller analys, och inga tredjepartskakor.</p>
+<div class="tbl"><table><thead><tr><th>Namn</th><th>Typ</th><th>Syfte</th><th>Hur länge</th></tr></thead><tbody><tr><td>lg_session</td><td>Kaka (httpOnly)</td><td>Håller dig inloggad</td><td>Högst 8 timmar</td></tr><tr><td>lg_bankid</td><td>Kaka (httpOnly)</td><td>Kopplar en pågående BankID-inloggning till din webbläsare, så att ingen annan kan slutföra den</td><td>5 minuter</td></tr><tr><td>lg_device</td><td>Kaka (httpOnly)</td><td>Slumpat id för din webbläsare. Skickas som en hash till BankID, som använder det för att upptäcka bedrägerier</td><td>12 månader</td></tr><tr><td>Sessionslagring</td><td>Webbläsaren</td><td>Inloggningen för just den fliken</td><td>Tills fliken stängs</td></tr><tr><td>liguwa.prefs</td><td>Webbläsaren</td><td>Ljust eller mörkt läge</td><td>Tills du rensar</td></tr></tbody></table></div>
+<p>Du kan rensa kakor och lagring i webbläsarens inställningar. Då blir du utloggad.</p>
+
+</main>
+<footer>
+<span>Liguwa AB · org.nr 559608-4482 · momsnr SE559608448201 · Stockholm</span>
+<a href="mailto:hej@liguwa.com">hej@liguwa.com</a>
+<a href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>
+<a href="../index.html">liguwa.com</a>
+</footer>
+</body>
+</html>

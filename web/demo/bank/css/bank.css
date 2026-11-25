@@ -1,0 +1,153 @@
+/* Banksidan: samma tokens, typsnitt och komponenter som kundsidan. Tätare tabeller. */
+
+/* Logotyp med "För banker" */
+.bank-logo-mark { flex-wrap:wrap; row-gap:4px; }
+.for-banks { display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; background:var(--plum-100); color:var(--plum-900); font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; align-self:center; }
+.bank-ident { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
+.bank-ident b { display:block; font-size:14px; line-height:1.2; }
+.bank-logo { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-weight:700; font-size:13px; flex:none; }
+
+/* Bredare innehåll på banksidan */
+@media (min-width:960px) {
+  .bank-app .main { max-width:1560px; }
+}
+
+/* Inloggning */
+.bank-login { min-height:100vh; display:grid; place-items:center; padding:24px 16px; background:var(--bg-alt); }
+.bank-login .login-card { width:100%; max-width:560px; }
+.bank-login-group + .bank-login-group { margin-top:14px; }
+
+/* Flikar med antal */
+.inbox-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
+.inbox-tab { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.inbox-tab .count { font-family:var(--f-mono); font-size:12.5px; padding:1px 7px; border-radius:999px; background:var(--bg-alt); color:var(--ink-soft); }
+.inbox-tab[aria-selected="true"] { background:var(--btn); color:var(--btn-ink); border-color:var(--btn); }
+.inbox-tab[aria-selected="true"] .count { background:rgba(255,255,255,.18); color:inherit; }
+.inbox-tab.is-contact { border-color:var(--plum); }
+.inbox-tab.is-contact:not([aria-selected="true"]) { background:var(--plum-50); color:var(--plum-900); }
+
+/* Filter */
+.inbox-filters { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px 14px; align-items:end; padding:14px 16px; margin-bottom:12px; }
+.field-sm { gap:4px; }
+.field-sm label { font-size:12.5px; font-weight:600; color:var(--ink-soft); }
+.field-search { grid-column:span 2; }
+@media (max-width:520px) { .field-search { grid-column:auto; } }
+.input-sm, .select-sm { height:38px; padding:6px 10px; font-size:14px; border-radius:10px; }
+.field-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.clear-filters { justify-self:start; padding-bottom:10px; }
+
+/* Massåtgärder */
+.bulk-bar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 14px; margin-bottom:10px; border-radius:12px; background:var(--plum-50); border:1px solid var(--plum); }
+.bulk-bar[hidden] { display:none; }
+
+/* Tabellen */
+.inbox-table-wrap, .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:var(--r-card); background:var(--surface); }
+.table-wrap { border-radius:12px; }
+.inbox-table, .data-table { width:100%; border-collapse:collapse; font-size:14px; }
+.inbox-table th, .data-table th { text-align:left; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; background:var(--bg-alt); }
+.inbox-table td, .data-table td { padding:0 12px; height:44px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.data-table td { height:40px; }
+.inbox-table tbody tr:last-child td, .data-table tbody tr:last-child td { border-bottom:0; }
+.inbox-table tbody tr:hover { background:var(--bg-alt); }
+.inbox-table .num, .data-table .num { text-align:right; white-space:nowrap; }
+.inbox-table .mono, .data-table .mono { font-family:var(--f-mono); font-feature-settings:"tnum" 1; font-size:13.5px; }
+.col-check { width:36px; }
+.col-check input { width:17px; height:17px; accent-color:var(--plum); }
+.col-customer { min-width:180px; }
+.cust-link { font-weight:700; color:var(--ink); text-decoration:none; }
+.cust-link:hover { text-decoration:underline; color:var(--plum-700); }
+.cust-city { display:block; font-size:12.5px; color:var(--ink-soft); line-height:1.2; }
+.hh-icon { display:inline-flex; vertical-align:-3px; margin-left:6px; color:var(--plum-700); }
+.hh-icon svg { width:16px; height:16px; }
+.col-contact { min-width:170px; }
+.contact-pill { display:inline-flex; flex-direction:column; font-size:12.5px; font-weight:600; color:var(--plum-900); background:var(--plum-50); border:1px solid var(--plum-100); padding:3px 8px; border-radius:8px; line-height:1.35; }
+.contact-topics { font-weight:500; color:var(--ink-soft); }
+.col-shared { white-space:nowrap; font-size:13px; color:var(--ink-soft); }
+.col-assignee { white-space:nowrap; font-size:13.5px; }
+tr.is-revoked td { color:var(--ink-soft); }
+:root[data-theme="dark"] .contact-pill { color:var(--plum-700); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .contact-pill { color:var(--plum-700); } }
+
+/* Status: neutrala färger, ingen röd varning */
+.bstatus { display:inline-flex; padding:2px 9px; border-radius:999px; font-size:12.5px; font-weight:600; border:1px solid var(--line); white-space:nowrap; }
+.bstatus-ny { background:var(--plum-50); border-color:var(--plum); color:var(--plum-900); }
+.bstatus-oppnad, .bstatus-kontaktad { background:var(--bg-alt); color:var(--ink); }
+.bstatus-erbjudande { color:var(--ok); border-color:currentColor; }
+.bstatus-avslutad, .bstatus-aterkallad { color:var(--ink-soft); }
+:root[data-theme="dark"] .bstatus-ny { color:var(--plum-700); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bstatus-ny { color:var(--plum-700); } }
+
+/* Passvyn */
+.link-back { display:inline-block; margin-bottom:14px; font-weight:600; text-decoration:none; }
+.cust-head { display:grid; gap:18px; margin-bottom:24px; }
+@media (min-width:900px) { .cust-head { grid-template-columns:1fr minmax(260px, 360px); align-items:start; } }
+.cust-head h1 { margin:0 0 12px; font-size:34px; }
+@media (min-width:960px) { .cust-head h1 { font-size:42px; } }
+.cust-facts { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; margin:0; font-size:15px; }
+.cust-facts dt { color:var(--ink-soft); font-size:13px; font-weight:600; padding-top:2px; }
+.cust-facts dd { margin:0; overflow-wrap:anywhere; }
+.contact-request { border:1.5px solid var(--plum); background:var(--plum-50); border-radius:14px; padding:14px 16px; }
+.contact-request h2 { margin:0 0 6px; font-size:16px; color:var(--plum-900); }
+.cr-line { margin:0 0 4px; color:var(--ink); }
+.cr-message { margin:8px 0; padding:8px 12px; border-left:3px solid var(--plum); background:var(--surface); border-radius:6px; font-style:italic; color:var(--ink); }
+:root[data-theme="dark"] .contact-request h2 { color:var(--plum-700); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .contact-request h2 { color:var(--plum-700); } }
+
+.pass-layout { display:grid; gap:24px; }
+@media (min-width:1100px) { .pass-layout { grid-template-columns:minmax(0, 1fr) 320px; align-items:start; } .pass-side { position:sticky; top:52px; } }
+.pass-side { display:flex; flex-direction:column; gap:12px; }
+.side-card { border:1px solid var(--line); border-radius:var(--r-card); background:var(--surface); padding:16px; }
+.side-title { font-size:15px; margin:0 0 10px; letter-spacing:-0.01em; }
+.flow { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:4px; }
+.flow li { position:relative; padding:4px 0 4px 22px; font-size:14px; color:var(--ink-soft); }
+.flow li::before { content:""; position:absolute; left:4px; top:11px; width:9px; height:9px; border-radius:50%; border:1.5px solid var(--line); background:var(--surface); }
+.flow li.done { color:var(--ink); }
+.flow li.done::before { background:var(--ok); border-color:var(--ok); }
+.flow li.current { color:var(--ink); font-weight:700; }
+.flow li.current::before { background:var(--plum); border-color:var(--plum); box-shadow:0 0 0 3px var(--plum-100); }
+.status-actions .btn { width:100%; justify-content:center; }
+.side-history { margin-top:12px; font-size:13.5px; }
+.side-history summary { cursor:pointer; font-weight:600; color:var(--ink-soft); }
+.side-history .log li { grid-template-columns:1fr; gap:0; }
+.notes { list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:10px; }
+.notes li { padding:10px 12px; border-radius:10px; background:var(--bg-alt); }
+.notes p { margin:0 0 4px; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+
+/* Nyckeltal */
+.metrics { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+.metric { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:14px 16px; display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
+.metric-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:0; }
+.metric-value { font-size:24px; font-weight:600; letter-spacing:-0.02em; margin:2px 0 0; color:var(--ink); }
+.metric-sub { font-size:13px; color:var(--ink); margin:0; }
+.metric-expl { font-size:12.5px; color:var(--ink-soft); margin:4px 0 6px; line-height:1.45; }
+.metric-dl { display:grid; grid-template-columns:1fr auto; gap:4px 12px; margin:6px 0 0; width:100%; font-size:14px; }
+.metric-dl dd { margin:0; font-weight:600; }
+
+.partner-tier .section-card { border-style:dashed; }
+.locked-card { display:flex; gap:16px; align-items:flex-start; border:1.5px solid var(--line); background:var(--bg-alt); }
+
+/* Mobil: bottenmenyn har bara de länkar som finns */
+.bank-bottomnav { grid-template-columns:repeat(2, 1fr); }
+
+/* Gridkolumner får krympa, så att breda tabeller skrollar inuti sin ram – aldrig hela sidan. */
+.bank-app .shell > div, .bank-app .main, .pass-layout > * { min-width:0; }
+
+/* Toppmenyn på mobil: logotyp och knappar på en rad */
+.topbar .bank-logo-mark { flex-wrap:nowrap; font-size:18px; gap:5px; }
+.topbar .for-banks { font-size:9.5px; padding:2px 6px; }
+.topbar .row { flex-wrap:nowrap; }
+@media (max-width:360px) { .topbar .bank-logo-mark span:not(.for-banks) { display:none; } }
+
+/* Filter: intervallen tar två kolumner så att etiketterna får plats */
+@media (min-width:700px) { .inbox-filters .field-pair { grid-column:span 2; } }
+.field-pair .field-sm label { white-space:nowrap; }
+
+/* Sidor */
+.pager { display:flex; align-items:center; justify-content:center; gap:14px; margin:14px 0 0; flex-wrap:wrap; }
+
+.export-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+/* Kort med tabeller (lånedelar, tillgångar) får hela bredden, så att kolumnerna inte trycks ihop. */
+.sections > article:has(.data-table) { grid-column:1 / -1; }
+.data-table td { white-space:nowrap; }
+.data-table td.small { white-space:normal; min-width:220px; }

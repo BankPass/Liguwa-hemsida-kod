@@ -7,16 +7,59 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Frame-Options = "SAMEORIGIN"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Bara egna filer. Inline-skript och -stilar finns på startsidan; PostHog (EU) bara om analys.js får en nyckel.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://eu.i.posthog.com; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+# Demot: strikt (inga inline-skript), och ska inte indexeras.
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'"
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Gamla prototypen ersattes av demot (november 2026).
+[[redirects]]
+  from = "/app/*"
+  to = "https://app.liguwa.com/"
+  status = 301
+
+# Integritetspolicyn för FinansPass och webbplatsen är numera en och samma sida.
+[[redirects]]
+  from = "/integritet/finanspass/*"
+  to = "/integritet/"
+  status = 301
+
+# Testet med egna siffror är borttaget.
+[[redirects]]
+  from = "/testa/*"
+  to = "/sa-fungerar-det/"
+  status = 301
+
 # www.liguwa.com -> liguwa.com
 [[redirects]]
   from = "https://www.liguwa.com/*"
   to = "https://liguwa.com/:splat"
   status = 301
+  force = true
+
+# "Logga in" går till appen. Alla knappar på sajten pekar på /logga-in/, så adressen byts bara här.
+[[redirects]]
+  from = "/logga-in/bank/*"
+  to = "https://app.liguwa.com/bank/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/logga-in/*"
+  to = "https://app.liguwa.com/"
+  status = 302
   force = true

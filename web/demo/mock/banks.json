@@ -1,0 +1,38 @@
+[
+ {
+  "id": "stenasa-sparbank",
+  "name": "Stenåsa Sparbank",
+  "pilot": true,
+  "example": true,
+  "color": "#2F6B8F",
+  "initials": "ST",
+  "about": "Påhittad bank i demon."
+ },
+ {
+  "id": "bjorkhamn-bank",
+  "name": "Björkhamn Bank",
+  "pilot": true,
+  "example": true,
+  "color": "#7A5C2E",
+  "initials": "BH",
+  "about": "Påhittad bank i demon."
+ },
+ {
+  "id": "exempelbanken",
+  "name": "Exempelbanken",
+  "pilot": false,
+  "example": true,
+  "color": "#5B5F97",
+  "initials": "EX",
+  "about": "Påhittad bank som bara finns i testläget."
+ },
+ {
+  "id": "testbanken-norr",
+  "name": "Testbanken Norr",
+  "pilot": false,
+  "example": true,
+  "color": "#8A6D3B",
+  "initials": "TN",
+  "about": "Påhittad bank som bara finns i testläget."
+ }
+]
