@@ -29,7 +29,7 @@
 # Gamla prototypen ersattes av demot (november 2026).
 [[redirects]]
   from = "/app/*"
-  to = "/demo/kund.html"
+  to = "https://app.liguwa.com/"
   status = 301
 
 # Integritetspolicyn för FinansPass och webbplatsen är numera en och samma sida.
@@ -51,17 +51,15 @@
   status = 301
   force = true
 
-# "Logga in": alla knappar på sajten pekar på /logga-in/, så målet byts bara här.
-# Tills app.liguwa.com är live går de till demot. När appen öppnar: byt till
-# https://app.liguwa.com/bank/ och https://app.liguwa.com/
+# "Logga in" går till appen. Alla knappar på sajten pekar på /logga-in/, så adressen byts bara här.
 [[redirects]]
   from = "/logga-in/bank/*"
-  to = "/demo/bank/"
+  to = "https://app.liguwa.com/bank/"
   status = 302
   force = true
 
 [[redirects]]
   from = "/logga-in/*"
-  to = "/demo/kund.html"
+  to = "https://app.liguwa.com/"
   status = 302
   force = true
