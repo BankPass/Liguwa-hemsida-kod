@@ -50,3 +50,17 @@
   to = "https://liguwa.com/:splat"
   status = 301
   force = true
+
+# "Logga in" går till demot tills app.liguwa.com är live. Byt bara målen här (till
+# https://app.liguwa.com och https://app.liguwa.com/bank/) när appen öppnar.
+[[redirects]]
+  from = "/logga-in/bank/*"
+  to = "/demo/bank/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/logga-in/*"
+  to = "/demo/kund.html"
+  status = 302
+  force = true
