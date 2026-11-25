@@ -291,6 +291,25 @@ export default {
           ]
         },
         {
+          "key": "employment.since",
+          "label": "Anställd sedan",
+          "type": "date",
+          "required": false,
+          "showIf": {
+            "anyOf": [
+              {
+                "field": "employment.type",
+                "equals": "tillsvidare"
+              },
+              {
+                "field": "employment.type",
+                "equals": "visstid"
+              }
+            ]
+          },
+          "help": "Valfritt. Ungefär räcker. Banker tittar på hur länge du har haft jobbet."
+        },
+        {
           "key": "income.other",
           "label": "Andra inkomster",
           "type": "list",
@@ -408,6 +427,10 @@ export default {
                   "l": "Billån"
                 },
                 {
+                  "v": "leasing",
+                  "l": "Leasing"
+                },
+                {
                   "v": "csn",
                   "l": "CSN-lån"
                 },
@@ -430,7 +453,31 @@ export default {
               "type": "money",
               "required": true,
               "min": 0,
-              "max": 20000000
+              "max": 20000000,
+              "showIf": {
+                "anyOf": [
+                  {
+                    "field": "type",
+                    "equals": "blanco"
+                  },
+                  {
+                    "field": "type",
+                    "equals": "kort"
+                  },
+                  {
+                    "field": "type",
+                    "equals": "billan"
+                  },
+                  {
+                    "field": "type",
+                    "equals": "csn"
+                  },
+                  {
+                    "field": "type",
+                    "equals": "annat"
+                  }
+                ]
+              }
             },
             {
               "key": "monthly",
@@ -939,15 +986,6 @@ export default {
               ]
             }
           }
-        },
-        {
-          "key": "pension.private",
-          "label": "Övrigt privat pensionssparande",
-          "type": "money",
-          "required": false,
-          "min": 0,
-          "max": 1000000000,
-          "help": "Valfritt. Har du IPS lägger du hellre in det under Investeringar."
         }
       ]
     },
@@ -1334,63 +1372,6 @@ export default {
               "required": false,
               "min": 0,
               "max": 100000
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "billan",
-      "tier": "tier3",
-      "title": "Billån och leasing",
-      "fields": [
-        {
-          "key": "carLoan",
-          "label": "Billån och leasing",
-          "type": "list",
-          "required": false,
-          "minItems": 0,
-          "itemLabel": "Avtal",
-          "addLabel": "+ Lägg till billån eller leasing",
-          "columns": [
-            {
-              "key": "type",
-              "label": "Typ",
-              "type": "select",
-              "required": true,
-              "options": [
-                {
-                  "v": "billan",
-                  "l": "Billån"
-                },
-                {
-                  "v": "leasing",
-                  "l": "Leasing"
-                }
-              ]
-            },
-            {
-              "key": "lender",
-              "label": "Bolag",
-              "type": "text",
-              "required": true,
-              "maxLength": 60
-            },
-            {
-              "key": "balance",
-              "label": "Skuld kvar",
-              "type": "money",
-              "required": false,
-              "min": 0,
-              "max": 10000000
-            },
-            {
-              "key": "monthly",
-              "label": "Kostnad per månad",
-              "type": "money",
-              "required": true,
-              "min": 0,
-              "max": 200000
             }
           ]
         }

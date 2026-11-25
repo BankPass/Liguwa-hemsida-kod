@@ -368,7 +368,6 @@
               "documentId": null
             }
           ],
-          "pension.private": 310000,
           "home.energyClass": "C",
           "mainBank": "SEB",
           "currentPackage": "Premium hos SEB",
@@ -403,7 +402,6 @@
               "monthly": 210
             }
           ],
-          "carLoan": [],
           "ownCompany": false,
           "travel.foreignCardShare": 18,
           "employer.industry": "offentlig",
