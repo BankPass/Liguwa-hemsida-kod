@@ -51,16 +51,15 @@
   status = 301
   force = true
 
-# "Logga in" går till demot tills app.liguwa.com är live. Byt bara målen här (till
-# https://app.liguwa.com och https://app.liguwa.com/bank/) när appen öppnar.
+# "Logga in" går till appen. Alla knappar på sajten pekar på /logga-in/, så adressen byts bara här.
 [[redirects]]
   from = "/logga-in/bank/*"
-  to = "/demo/bank/"
+  to = "https://app.liguwa.com/bank/"
   status = 302
   force = true
 
 [[redirects]]
   from = "/logga-in/*"
-  to = "/demo/kund.html"
+  to = "https://app.liguwa.com/"
   status = 302
   force = true
