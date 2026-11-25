@@ -456,14 +456,21 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
             <p>Både kunden och banken får mer ut av relationen.</p>
           </div>
           <div class="bk-vis">
-            <table class="mx">
-              <caption class="sr">Kunden och banken, utan och med FinansPass</caption>
-              <thead><tr><td></td><th scope="col">Utan FinansPass</th><th scope="col" class="with">Med FinansPass</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Kunden</th><td>Samma paket som alla, och en relation spridd på flera banker</td><td class="with">Hela relationen samlad, och ett erbjudande byggt för just dem</td></tr>
-                <tr><th scope="row">Banken</th><td>Dyra kampanjer, och bara det kunden har hos er</td><td class="with">Kunden kommer till er, med hela bilden från dag ett</td></tr>
-              </tbody>
-            </table>
+            <div class="tg-card">
+              <div class="tg-switch" role="group" aria-label="Visa utan eller med FinansPass">
+                <i class="knob" aria-hidden="true"></i>
+                <button type="button" data-v="utan" aria-pressed="true">Utan FinansPass</button>
+                <button type="button" data-v="med" aria-pressed="false">Med FinansPass</button>
+              </div>
+              <div class="tg-row">
+                <span class="tg-k">Kunden</span>
+                <p class="tg-v"><span class="a"><span class="sr">Utan FinansPass: </span>Samma paket som alla, och en relation spridd på flera banker</span><span class="b"><span class="sr">Med FinansPass: </span>Hela relationen samlad, och ett erbjudande byggt för just dem</span></p>
+              </div>
+              <div class="tg-row">
+                <span class="tg-k">Banken</span>
+                <p class="tg-v"><span class="a"><span class="sr">Utan FinansPass: </span>Dyra kampanjer, och bara det kunden har hos er</span><span class="b"><span class="sr">Med FinansPass: </span>Kunden kommer till er, med hela bilden från dag ett</span></p>
+              </div>
+            </div>
           </div>
         </article>
 

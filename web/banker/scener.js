@@ -29,12 +29,34 @@
     howCopy.forEach(function (a) { a.classList.toggle('is-on', Number(a.getAttribute('data-i')) === step); });
   }
 
+  // Skillnaden: kortet visar först utan FinansPass och växlar sedan till med. Går också att klicka.
+  var card = document.querySelector('.tg-card');
+  var touched = false;
+  function setMed(on) {
+    if (!card) return;
+    card.classList.toggle('is-med', on);
+    Array.prototype.forEach.call(card.querySelectorAll('.tg-switch button'), function (b) {
+      b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === 'med') === on));
+    });
+  }
+  if (card) {
+    Array.prototype.forEach.call(card.querySelectorAll('.tg-switch button'), function (b) {
+      b.addEventListener('click', function () { touched = true; setMed(b.getAttribute('data-v') === 'med'); });
+    });
+  }
+
   function show(n) {
     if (n === current) return;
     current = n;
-    showHow(n);
     timers.forEach(clearTimeout);
     timers = [];
+    showHow(n);
+    if (card && !touched) {
+      setMed(false);
+      if (Number(card.closest('.bk-scene').getAttribute('data-scene')) === n) {
+        timers.push(setTimeout(function () { if (!touched) setMed(true); }, reduce.matches ? 0 : 1400));
+      }
+    }
     scenes.forEach(function (sc) {
       var on = Number(sc.getAttribute('data-scene')) === n;
       sc.classList.remove('t1', 't2', 't3');
