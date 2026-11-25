@@ -370,6 +370,20 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <div class="bk-pin">
       <div class="wrap bk-stage">
 
+        <div class="bk-how" aria-label="Så fungerar det för banker">
+          <h2 class="bk-how-h">Så fungerar det <em>för banker</em></h2>
+          <ol class="bk-how-list" aria-hidden="true">
+            <li data-i="1"><span>1</span>Kunden delar sitt pass med er</li>
+            <li data-i="2"><span>2</span>Ni ser signalerna och gör er bedömning</li>
+            <li data-i="3"><span>3</span>Ni lämnar ett erbjudande</li>
+          </ol>
+          <div class="bk-how-copy">
+            <article data-i="1"><h3>Kunden delar sitt pass med er</h3><p>Passet kommer till er inkorg med kontaktuppgifter, verifierat med BankID och ofta med underlag. Samma format oavsett var kunden har sina pengar i dag.</p></article>
+            <article data-i="2"><h3>Ni ser signalerna och gör er bedömning</h3><p>Passet visar mer än saldon: beteendet i datan, hushållet och ett eventuellt eget bolag. Bedömningen gör ni, med era egna modeller.</p></article>
+            <article data-i="3"><h3>Ni lämnar ett erbjudande på hela relationen</h3><p>Tackar kunden ja flyttar ni över engagemanget, med er egen kundkännedom och kreditprövning. Snart lägger ni bud direkt i FinansPass.</p></article>
+          </div>
+        </div>
+
         <article class="bk-scene" data-scene="1">
           <div class="bk-txt">
             <h2 class="bk-q">Tänk er en pool av kunder där <em>kundförvärvet redan är gjort.</em></h2>
@@ -395,11 +409,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         </article>
 
         <article class="bk-scene" data-scene="2">
-          <div class="bk-txt">
-            <span class="k">Så fungerar det för banker · steg 1 av 3</span>
-            <h2>Kunden bygger sitt pass och delar det med er</h2>
-            <p>Med BankID och sina egna uppgifter, gärna med underlag som styrker dem. Passet kommer till er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag.</p>
-          </div>
+          <div class="bk-txt bk-txt-empty"></div>
           <div class="bk-vis">
             <div class="inbox" aria-hidden="true">
               <p class="ib-h">Inkorg <span>3 nya</span></p>
@@ -412,11 +422,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         </article>
 
         <article class="bk-scene" data-scene="3">
-          <div class="bk-txt">
-            <span class="k">Så fungerar det för banker · steg 2 av 3</span>
-            <h2>Ni ser signalerna och gör er egen bedömning</h2>
-            <p>Passet visar mer än saldon: beteendet i datan, hushållet och ett eventuellt eget bolag. Nyckeltalen räknas på kundens egna uppgifter. Bedömningen gör ni, med era egna modeller.</p>
-          </div>
+          <div class="bk-txt bk-txt-empty"></div>
           <div class="bk-vis">
             <ul class="sig-list" aria-label="Exempel på signaler">
               <li><span>27 % av kortköpen i utländsk valuta</span><b>Resekort utan valutapåslag</b></li>
@@ -430,11 +436,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
         </article>
 
         <article class="bk-scene" data-scene="4">
-          <div class="bk-txt">
-            <span class="k">Så fungerar det för banker · steg 3 av 3</span>
-            <h2>Ni lämnar ett erbjudande på hela relationen</h2>
-            <p>Tackar kunden ja flyttar ni över engagemanget, med er egen kundkännedom och kreditprövning. Snart lägger ni bud direkt i FinansPass.</p>
-          </div>
+          <div class="bk-txt bk-txt-empty"></div>
           <div class="bk-vis">
             <div class="bo" aria-hidden="true">
               <div class="bo-top"><b>Erbjudande till #48291</b><span>Hela relationen</span></div>
@@ -450,14 +452,18 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 
         <article class="bk-scene" data-scene="5">
           <div class="bk-txt">
-            <h2 class="bk-q">Skillnaden <em>för er.</em></h2>
-            <p>Och kunden får hela sin relation samlad, och ett erbjudande byggt för just dem.</p>
+            <h2 class="bk-q">Skillnaden <em>med FinansPass.</em></h2>
+            <p>Både kunden och banken får mer ut av relationen.</p>
           </div>
           <div class="bk-vis">
-            <div class="vs">
-              <div class="old"><h4>Utan FinansPass</h4><ul><li>Dyra kampanjer för att nå kunden</li><li>Data som tar år att samla</li><li>Bara det kunden har hos er</li><li>Samma paket för alla</li></ul></div>
-              <div class="new"><h4>Med FinansPass</h4><ul><li>Kunden kommer till er</li><li>Hela bilden från dag ett</li><li>Även det som ligger hos andra</li><li>Erbjudande byggt för just kunden</li></ul></div>
-            </div>
+            <table class="mx">
+              <caption class="sr">Kunden och banken, utan och med FinansPass</caption>
+              <thead><tr><td></td><th scope="col">Utan FinansPass</th><th scope="col" class="with">Med FinansPass</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Kunden</th><td>Samma paket som alla, och en relation spridd på flera banker</td><td class="with">Hela relationen samlad, och ett erbjudande byggt för just dem</td></tr>
+                <tr><th scope="row">Banken</th><td>Dyra kampanjer, och bara det kunden har hos er</td><td class="with">Kunden kommer till er, med hela bilden från dag ett</td></tr>
+              </tbody>
+            </table>
           </div>
         </article>
 

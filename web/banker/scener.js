@@ -12,9 +12,27 @@
   var timers = [];
   var current = 0;
 
+  var how = document.querySelector('.bk-how');
+  var howItems = how ? Array.prototype.slice.call(how.querySelectorAll('.bk-how-list li')) : [];
+  var howCopy = how ? Array.prototype.slice.call(how.querySelectorAll('.bk-how-copy article')) : [];
+
+  // Scen 2–4 är de tre stegen för banker: den fasta vänsterspalten visar vilket steg man är på.
+  function showHow(n) {
+    if (!how) return;
+    var step = n - 1;
+    how.classList.toggle('is-on', step >= 1 && step <= 3);
+    howItems.forEach(function (li) {
+      var i = Number(li.getAttribute('data-i'));
+      li.classList.toggle('is-on', i === step);
+      li.classList.toggle('is-done', i < step);
+    });
+    howCopy.forEach(function (a) { a.classList.toggle('is-on', Number(a.getAttribute('data-i')) === step); });
+  }
+
   function show(n) {
     if (n === current) return;
     current = n;
+    showHow(n);
     timers.forEach(clearTimeout);
     timers = [];
     scenes.forEach(function (sc) {

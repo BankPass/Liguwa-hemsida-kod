@@ -65,6 +65,35 @@ section.bk-story{padding:0}
 .ok-dot{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ok);position:relative}
 .ok-dot::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
+/* Stegen för banker: rubrik och de tre stegen till vänster står kvar, bilden till höger byts */
+.bk-how{display:none}
+.js .bk-how{display:block;position:absolute;top:0;bottom:0;left:0;padding-inline:inherit;width:calc(100% - 500px - clamp(32px,6vw,88px));display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+.js .bk-how.is-on{opacity:1}
+.bk-how-h{font-size:clamp(34px,4vw,54px);font-weight:800;letter-spacing:-0.035em;line-height:1.02}
+.bk-how-h em{font-style:normal;color:var(--plum)}
+.bk-how-list{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bk-how-list li{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600;color:var(--ink-soft);transition:color .3s}
+.bk-how-list span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:background .3s,border-color .3s,color .3s}
+.bk-how-list li.is-done span{border-color:var(--plum);color:var(--plum)}
+.bk-how-list li.is-on{color:var(--ink)}
+.bk-how-list li.is-on span{background:var(--plum);border-color:var(--plum);color:#fff}
+.bk-how-copy{position:relative;margin-top:28px;min-height:150px}
+.bk-how-copy article{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.bk-how-copy article.is-on{opacity:1;transform:none}
+.bk-how-copy h3{font-size:22px;font-weight:700;letter-spacing:-0.02em}
+.bk-how-copy p{margin-top:10px;font-size:17px;color:var(--ink-soft);max-width:44ch}
+
+/* Skillnaden som matris: med FinansPass i plommon */
+.mx{width:100%;border-collapse:separate;border-spacing:8px;table-layout:fixed}
+.mx th,.mx td{text-align:left;vertical-align:top}
+.mx thead th{font-size:14px;font-weight:700;padding:4px 16px 0;color:var(--ink-soft)}
+.mx thead th.with{color:var(--plum)}
+.mx thead td{width:84px}
+.mx tbody th{font-size:15px;font-weight:700;padding:18px 0;color:var(--ink)}
+.mx tbody td{padding:18px 16px;border-radius:16px;background:var(--bg-alt);font-size:15.5px;line-height:1.45;color:var(--ink-soft)}
+.mx tbody td.with{background:linear-gradient(135deg,var(--plum),var(--plum-700));color:#fff;font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* Kontakten: demot som ett mindre val */
 .demo-alt{margin-top:22px}
 .api-note{margin-top:6px;font-size:14px;color:var(--ink-soft);max-width:40ch}
@@ -81,6 +110,19 @@ section.bk-story{padding:0}
   .sig-list span,.sig-list b{font-size:13.5px}
   .inbox,.bo{padding:16px}
   .bv{padding:18px}
+  .js .bk-how{position:absolute;top:0;bottom:auto;width:100%;justify-content:flex-start;padding-top:18px}
+  .bk-how-h{font-size:28px}
+  .bk-how-list{margin-top:14px;flex-direction:row;gap:6px}
+  .bk-how-list li{font-size:0;gap:0}
+  .bk-how-copy{margin-top:12px;min-height:118px}
+  .bk-how-copy h3{font-size:19px}
+  .bk-how-copy p{font-size:14.5px;margin-top:6px;line-height:1.45}
+  .bk-txt-empty{height:228px}
+  .mx{border-spacing:6px}
+  .mx thead td{width:58px}
+  .mx thead th{padding:2px 10px 0;font-size:12.5px}
+  .mx tbody th{font-size:13px;padding:12px 0}
+  .mx tbody td{padding:12px 10px;font-size:13px;border-radius:12px}
   .vs{grid-template-columns:1fr}
   .vs > div{padding:16px}
   .vs li{padding:6px 0;font-size:14px}
@@ -88,5 +130,5 @@ section.bk-story{padding:0}
 
 @media (prefers-reduced-motion:reduce){
   .bk-down svg{animation:none}
-  .js .bk-scene,.ib-row,.sig-list li,.bo-st{transition:none !important}
+  .js .bk-scene,.ib-row,.sig-list li,.bo-st,.js .bk-how,.bk-how-copy article,.bk-how-list li,.bk-how-list span{transition:none !important}
 }
