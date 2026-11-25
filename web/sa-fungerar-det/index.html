@@ -26,19 +26,18 @@
 .hiw-hero p{margin-top:22px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft);max-width:44ch}
 section.hiw{padding-top:24px}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;padding-block:clamp(32px,4.5vw,56px);border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(16px,3vw,32px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
-.steps .n{font-size:clamp(56px,7vw,96px);font-weight:800;color:var(--plum);line-height:.85;letter-spacing:-0.05em;font-variant-numeric:tabular-nums}
+.steps .n{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--plum);color:var(--plum);display:grid;place-items:center;font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .steps h2{font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-0.03em}
 .steps p{margin-top:12px;font-size:18px;color:var(--ink-soft);max-width:54ch}
-.steps .tag{display:inline-block;margin-left:10px;vertical-align:middle;font-size:13px;font-weight:600;letter-spacing:0;color:var(--plum-900);background:var(--plum-100);padding:4px 10px;border-radius:999px}
 .safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .safe div{padding-top:18px;border-top:2px solid var(--plum)}
 .safe h3{font-size:20px;font-weight:700;letter-spacing:-0.015em}
 .safe p{margin-top:8px;color:var(--ink-soft);font-size:16px}
 @media (max-width:760px){
-  .steps li{grid-template-columns:52px minmax(0,1fr);gap:14px}
-  .steps .n{font-size:44px}
+  .steps li{grid-template-columns:36px minmax(0,1fr);gap:14px}
+  .steps .n{width:32px;height:32px;font-size:14px}
   .steps p{font-size:16.5px}
   .safe{grid-template-columns:1fr;gap:22px}
 }
@@ -629,9 +628,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <li data-reveal><span class="n" aria-hidden="true">1</span><div><h2>Logga in med BankID</h2><p>Passet är kopplat till dig. Du behöver aldrig skriva in ditt personnummer.</p></div></li>
       <li data-reveal><span class="n" aria-hidden="true">2</span><div><h2>Fyll i ditt pass</h2><p>Bolån, bostad, inkomst, hushåll och skulder. Det tar ungefär fyra minuter. Sparande, pension och annat lägger du till när du vill.</p></div></li>
       <li data-reveal><span class="n" aria-hidden="true">3</span><div><h2>Verifiera om du vill</h2><p>Ladda upp till exempel årsbeskedet för bolånet. Då vet banken att siffrorna stämmer från början. Det minskar bankens risk och arbete, vilket kan ge dig ett bättre erbjudande.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">4</span><div><h2>Välj banker och dela</h2><p>Du ser exakt vad varje bank får innan du delar. Inget delas utan ditt samtycke, och du kan återkalla när som helst.</p></div></li>
+      <li data-reveal><span class="n" aria-hidden="true">4</span><div><h2>Välj banker och dela</h2><p>Banken du väljer får ditt pass och dina kontaktuppgifter, så att den kan höra av sig. Du ser exakt vad den får innan du delar, och du kan återkalla när som helst.</p></div></li>
       <li data-reveal><span class="n" aria-hidden="true">5</span><div><h2>Banken hör av sig</h2><p>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande. Du bestämmer om du vill gå vidare.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">6</span><div><h2>Bankerna lägger bud <span class="tag">Snart</span></h2><p>Nästa steg är att bankerna kan lägga bud direkt i FinansPass, på hela relationen eller på en del av den. Bygg ditt pass nu, så hör vi av oss när det går.</p></div></li>
+      <li data-reveal><span class="n" aria-hidden="true">6</span><div><h2>Bankerna lägger bud</h2><p>Vi bygger nu plattformen där bankerna kan lägga bud på ditt pass, på hela relationen eller på en del av den. Du kan bygga ditt pass redan nu.</p></div></li>
     </ol>
   </div>
 </section>
