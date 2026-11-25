@@ -19,29 +19,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script src="/analys.js" defer></script>
 </head>
-<style>
-/* Så fungerar det: en lugn sida som går igenom stegen ett i taget när man scrollar. */
-.hiw-hero{padding-block:clamp(48px,8vw,112px) clamp(16px,3vw,40px)}
-.hiw-hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-0.04em;line-height:1}
-.hiw-hero p{margin-top:22px;font-size:clamp(17px,1.7vw,20px);color:var(--ink-soft);max-width:44ch}
-section.hiw{padding-top:24px}
-.steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:clamp(16px,3vw,32px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps .n{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--plum);color:var(--plum);display:grid;place-items:center;font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.steps h2{font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-0.03em}
-.steps p{margin-top:12px;font-size:18px;color:var(--ink-soft);max-width:54ch}
-.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.safe div{padding-top:18px;border-top:2px solid var(--plum)}
-.safe h3{font-size:20px;font-weight:700;letter-spacing:-0.015em}
-.safe p{margin-top:8px;color:var(--ink-soft);font-size:16px}
-@media (max-width:760px){
-  .steps li{grid-template-columns:36px minmax(0,1fr);gap:14px}
-  .steps .n{width:32px;height:32px;font-size:14px}
-  .steps p{font-size:16.5px}
-  .safe{grid-template-columns:1fr;gap:22px}
-}
-</style>
+<link rel="stylesheet" href="resa.css">
 <body>
 <style>
 /* Layout: ett passomslag är sidans huvudperson. Det öppnas medan man scrollar, bankernas bud landar, sedan visas budtabellen. Därefter två problem som visas ett i taget. */
@@ -600,14 +578,14 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <a href="index.html" aria-current="page">Så fungerar det</a>
       <a href="../banker/index.html">För banker</a>
       <a href="../demo/kund.html">Testa demot</a>
-      <a class="btn" href="https://app.liguwa.com"><span>Logga in<span class="cta-long"> med BankID</span></span></a>
+      <a class="btn" href="https://app.liguwa.com"><span>Logga in</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
     <a href="index.html" aria-current="page">Så fungerar det <span>→</span></a>
     <a href="../banker/index.html">För banker <span>→</span></a>
     <a href="../demo/kund.html">Testa demot <span>→</span></a>
-    <a href="https://app.liguwa.com">Logga in med BankID <span>→</span></a>
+    <a href="https://app.liguwa.com">Logga in <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
     <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
   </nav>
@@ -618,19 +596,137 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 <section class="hiw-hero" aria-labelledby="hiw-h">
   <div class="wrap">
     <h1 id="hiw-h" data-reveal>Så fungerar <em>FinansPass.</em></h1>
-    <p data-reveal style="--d:.08s">Från BankID till ett erbjudande från banken. Du bestämmer i varje steg.</p>
+    <p data-reveal style="--d:.08s">Sex steg från BankID till ett erbjudande från banken. Scrolla, så visar vi hur det ser ut.</p>
+    <ol class="overview" data-reveal style="--d:.16s">
+      <li><a href="#steg-1"><span>1</span>Logga in</a></li>
+      <li><a href="#steg-2"><span>2</span>Fyll i ditt pass</a></li>
+      <li><a href="#steg-3"><span>3</span>Verifiera om du vill</a></li>
+      <li><a href="#steg-4"><span>4</span>Välj banker och dela</a></li>
+      <li><a href="#steg-5"><span>5</span>Banken hör av sig</a></li>
+      <li><a href="#steg-6"><span>6</span>Bankerna lägger bud</a></li>
+    </ol>
   </div>
 </section>
 
-<section class="hiw" aria-label="Stegen">
+<section class="journey" aria-label="Kundresan steg för steg">
+  <div class="wrap jr">
+    <div class="jr-steps">
+      <article class="jr-step" id="steg-1" data-step="1">
+        <span class="k">Steg 1</span>
+        <h2>Logga in med BankID</h2>
+        <p>Skanna koden med BankID-appen. Passet är kopplat till dig, och du behöver aldrig skriva in ditt personnummer.</p>
+      </article>
+      <article class="jr-step" id="steg-2" data-step="2">
+        <span class="k">Steg 2</span>
+        <h2>Fyll i ditt pass</h2>
+        <p>Bolån, bostad, inkomst, hushåll och skulder. Det tar ungefär fyra minuter. Sparande, pension och annat lägger du till när du vill.</p>
+      </article>
+      <article class="jr-step" id="steg-3" data-step="3">
+        <span class="k">Steg 3</span>
+        <h2>Verifiera om du vill</h2>
+        <p>Ladda upp till exempel årsbeskedet för bolånet. Då vet banken att siffrorna stämmer från början. Det minskar bankens risk och arbete, vilket kan ge dig ett bättre erbjudande.</p>
+      </article>
+      <article class="jr-step" id="steg-4" data-step="4">
+        <span class="k">Steg 4</span>
+        <h2>Välj banker och dela</h2>
+        <p>Banken du väljer får ditt pass och dina kontaktuppgifter, så att den kan höra av sig. Du ser exakt vad den får innan du delar, och du kan återkalla när som helst.</p>
+      </article>
+      <article class="jr-step" id="steg-5" data-step="5">
+        <span class="k">Steg 5</span>
+        <h2>Banken hör av sig</h2>
+        <p>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande. Du ser när den har öppnat passet, och du bestämmer om du vill gå vidare.</p>
+      </article>
+      <article class="jr-step" id="steg-6" data-step="6">
+        <span class="k">Steg 6</span>
+        <h2>Bankerna lägger bud</h2>
+        <p>Vi bygger nu plattformen där bankerna kan lägga bud på ditt pass, på hela relationen eller på en del av den. Du kan bygga ditt pass redan nu.</p>
+      </article>
+    </div>
+
+    <div class="jr-stage" aria-hidden="true">
+      <div class="phone">
+        <div class="ph-bar"><span>9:41</span><span class="ph-brand"><b>Liguwa</b> FinansPass</span><span class="ph-dots"></span></div>
+
+        <!-- 1. Logga in -->
+        <div class="screen s1 is-on" data-screen="1">
+          <p class="sc-t">Logga in</p>
+          <p class="sc-s">Öppna BankID-appen och skanna koden.</p>
+          <div class="qr"><svg viewBox="0 0 21 21" class="qr-code"></svg><div class="qr-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+          <p class="sc-wait"><span class="spin"></span>Väntar på BankID</p>
+          <p class="sc-done">Inloggad som Alex</p>
+          <div class="sc-btn ghost">BankID på den här enheten</div>
+        </div>
+
+        <!-- 2. Fyll i ditt pass -->
+        <div class="screen s2" data-screen="2">
+          <div class="prog"><i></i></div>
+          <p class="sc-k">Steg 1 av 7</p>
+          <p class="sc-t">Bolån</p>
+          <div class="fld"><span>Lånebelopp</span><b data-type="3 450 000 kr"></b></div>
+          <div class="fld"><span>Ränta</span><b data-type="3,84 %"></b></div>
+          <div class="fld"><span>Bindningstid</span><b data-type="3 månader"></b></div>
+          <div class="fld"><span>Amortering per månad</span><b data-type="5 750 kr"></b></div>
+          <div class="sc-btn">Nästa</div>
+        </div>
+
+        <!-- 3. Verifiera -->
+        <div class="screen s3" data-screen="3">
+          <p class="sc-k">Valfritt</p>
+          <p class="sc-t">Verifiera uppgifterna</p>
+          <p class="sc-s">Med underlag vet banken att siffrorna stämmer.</p>
+          <div class="doc">
+            <div class="doc-ic">PDF</div>
+            <div class="doc-b"><b>Årsbesked bolån 2025.pdf</b><span class="bar"><i></i></span></div>
+          </div>
+          <div class="ver"><span class="ok-dot"></span>Bolån verifierat med underlag</div>
+          <div class="fld small"><span>Lånebelopp</span><b>3 450 000 kr <em>Underlag</em></b></div>
+          <div class="fld small"><span>Ränta</span><b>3,84 % <em>Underlag</em></b></div>
+        </div>
+
+        <!-- 4. Välj banker och dela -->
+        <div class="screen s4" data-screen="4">
+          <p class="sc-t">Dela ditt pass</p>
+          <p class="sc-s">Välj vilka banker som får se det.</p>
+          <div class="bank-row r1"><span class="bk" style="--c:#2F6B4F">SS</span><b>Stenåsa Sparbank</b><span class="tg"></span></div>
+          <div class="bank-row r2"><span class="bk" style="--c:#3A5A8C">BB</span><b>Björkhamn Bank</b><span class="tg"></span></div>
+          <div class="consent">Banken får ditt pass och dina kontaktuppgifter. Du kan återkalla när som helst.</div>
+          <div class="sc-btn share"><span class="lbl-a">Dela med 2 banker</span><span class="lbl-b">Delat ✓</span></div>
+        </div>
+
+        <!-- 5. Banken hör av sig -->
+        <div class="screen s5" data-screen="5">
+          <p class="sc-t">Mina delningar</p>
+          <div class="share-st"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span class="seen">Öppnade ditt pass 10:42</span></div></div>
+          <div class="msg">
+            <p class="msg-h">Stenåsa Sparbank</p>
+            <p>Hej Alex! Vi har räknat på ditt pass och vill ge dig ett erbjudande på bolånet. Passar det att vi ringer i morgon förmiddag?</p>
+          </div>
+          <div class="sc-btn ghost">Svara banken</div>
+        </div>
+
+        <!-- 6. Bankerna lägger bud -->
+        <div class="screen s6" data-screen="6">
+          <p class="sc-t">Bud på ditt pass</p>
+          <p class="sc-s">Exempel</p>
+          <div class="bid b1"><span class="bk" style="--c:#2F6B4F">SS</span><div><b>Stenåsa Sparbank</b><span>Hela relationen</span></div><strong>3,29 %</strong></div>
+          <div class="bid b2"><span class="bk" style="--c:#3A5A8C">BB</span><div><b>Björkhamn Bank</b><span>Bolån</span></div><strong>3,41 %</strong></div>
+          <div class="bid b3 soon"><div><b>Fler banker</b><span>Fler banker kan ansluta</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recap" aria-labelledby="recap-h">
   <div class="wrap">
-    <ol class="steps">
-      <li data-reveal><span class="n" aria-hidden="true">1</span><div><h2>Logga in med BankID</h2><p>Passet är kopplat till dig. Du behöver aldrig skriva in ditt personnummer.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">2</span><div><h2>Fyll i ditt pass</h2><p>Bolån, bostad, inkomst, hushåll och skulder. Det tar ungefär fyra minuter. Sparande, pension och annat lägger du till när du vill.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">3</span><div><h2>Verifiera om du vill</h2><p>Ladda upp till exempel årsbeskedet för bolånet. Då vet banken att siffrorna stämmer från början. Det minskar bankens risk och arbete, vilket kan ge dig ett bättre erbjudande.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">4</span><div><h2>Välj banker och dela</h2><p>Banken du väljer får ditt pass och dina kontaktuppgifter, så att den kan höra av sig. Du ser exakt vad den får innan du delar, och du kan återkalla när som helst.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">5</span><div><h2>Banken hör av sig</h2><p>Banken räknar själv på dina uppgifter och kontaktar dig med ett erbjudande. Du bestämmer om du vill gå vidare.</p></div></li>
-      <li data-reveal><span class="n" aria-hidden="true">6</span><div><h2>Bankerna lägger bud</h2><p>Vi bygger nu plattformen där bankerna kan lägga bud på ditt pass, på hela relationen eller på en del av den. Du kan bygga ditt pass redan nu.</p></div></li>
+    <div class="sec-head" data-reveal><h2 id="recap-h">Så går det <em>till.</em></h2></div>
+    <ol class="recap-list">
+      <li data-reveal><span>1</span><b>Logga in</b><p>Med BankID, utan att skriva personnummer.</p></li>
+      <li data-reveal style="--d:.05s"><span>2</span><b>Fyll i ditt pass</b><p>Ungefär fyra minuter.</p></li>
+      <li data-reveal style="--d:.1s"><span>3</span><b>Verifiera om du vill</b><p>Underlag kan ge ett bättre erbjudande.</p></li>
+      <li data-reveal style="--d:.15s"><span>4</span><b>Välj banker och dela</b><p>Du bestämmer vem som får se passet.</p></li>
+      <li data-reveal style="--d:.2s"><span>5</span><b>Banken hör av sig</b><p>Med ett erbjudande till dig.</p></li>
+      <li data-reveal style="--d:.25s"><span>6</span><b>Bankerna lägger bud</b><p>Plattformen byggs nu.</p></li>
     </ol>
   </div>
 </section>
@@ -641,7 +737,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <div class="safe">
       <div data-reveal><h3>Krypterat i Sverige</h3><p>Personnummer och uppgifter krypteras och lagras i Sverige.</p></div>
       <div data-reveal style="--d:.08s"><h3>Du väljer banker</h3><p>Samtycke för varje bank. Du ser vem som har öppnat passet och kan återkalla.</p></div>
-      <div data-reveal style="--d:.16s"><h3>Ta med eller radera</h3><p>Ladda ner allt som PDF eller Excel, eller radera kontot när du vill.</p></div>
+      <div data-reveal style="--d:.16s"><h3>Ta med eller radera</h3><p>Ladda ner dina uppgifter eller radera kontot när du vill.</p></div>
     </div>
   </div>
 </section>
@@ -649,12 +745,12 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 <section aria-labelledby="go-h">
   <div class="wrap join">
     <div data-reveal>
-      <h2 id="go-h">Se det <em>själv.</em></h2>
-      <p class="lead">Klicka runt i demot med påhittade uppgifter, både som kund och som bank. Eller logga in och skapa ditt pass.</p>
+      <h2 id="go-h">Testa <em>själv.</em></h2>
+      <p class="lead">Skapa ditt pass med BankID, eller klicka runt i demot först med påhittade uppgifter.</p>
     </div>
     <div class="go-cta" data-reveal style="--d:.1s">
-      <a class="btn" href="../demo/kund.html">Testa demot <span class="arr" aria-hidden="true">→</span></a>
-      <a class="link" href="https://app.liguwa.com">Logga in med BankID</a>
+      <a class="btn" href="https://app.liguwa.com">Logga in <span class="arr" aria-hidden="true">→</span></a>
+      <a class="link" href="../demo/kund.html">Klicka runt i demot</a>
     </div>
   </div>
 </section>
@@ -784,5 +880,6 @@ var LG = (function(){
 })();
 </script>
 
+<script src="resa.js" defer></script>
 </body>
 </html>
