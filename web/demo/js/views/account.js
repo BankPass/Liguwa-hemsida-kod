@@ -99,7 +99,7 @@ export default async function accountView(container, ctx) {
     return h('label', { class: 'switch', for: id }, h('span', { class: 'switch-label' }, h('b', null, label), h('small', null, hint)), input, h('span', { class: 'track', 'aria-hidden': 'true' }));
   };
 
-  // ---------- Export: läsbar PDF/Excel/CSV och maskinläsbar JSON ----------
+  // ---------- Export: Excel, CSV och JSON (ingen PDF för kunden) ----------
   const save = (blob, name) => {
     const url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: name });
@@ -123,7 +123,7 @@ export default async function accountView(container, ctx) {
   };
   // Läsbara filer skapas i backend; i webbläsarläget (demo) finns bara JSON.
   const exportBtn = h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap' } },
-    api.account.exportFile ? [fileBtn('pdf', 'PDF'), fileBtn('xlsx', 'Excel'), fileBtn('csv', 'CSV')] : null,
+    api.account.exportFile ? [fileBtn('xlsx', 'Excel'), fileBtn('csv', 'CSV')] : null,
     fileBtn('json', 'JSON'));
 
   const logoutBtn = h('button', { type: 'button', class: 'btn btn-ghost', onclick: async () => {
@@ -157,7 +157,7 @@ export default async function accountView(container, ctx) {
         notifSwitch('notifySms', 'Sms', 'Till ditt mobilnummer')),
       h('section', { class: 'card', 'aria-labelledby': 'k-data' },
         h('h2', { id: 'k-data', class: 'h4', style: { fontSize: '18px' } }, 'Dina uppgifter'),
-        h('p', { class: 'small' }, 'Ladda ned allt: passet, dokumentuppgifter, samtycken, delningar och aktivitetslogg. PDF för att läsa, Excel eller CSV för att räkna, JSON för att flytta till en annan tjänst.'),
+        h('p', { class: 'small' }, 'Ladda ned allt: passet, dokumentuppgifter, samtycken, delningar och aktivitetslogg. Excel eller CSV för att räkna, JSON för att flytta till en annan tjänst.'),
         exportBtn,
         h('hr', { class: 'sep' }),
         h('h3', { class: 'h4', style: { color: 'var(--danger)' } }, 'Radera konto'),
