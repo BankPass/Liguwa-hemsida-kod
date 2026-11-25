@@ -1,6 +1,7 @@
 /* Kundresan på Så fungerar det.
-   Sektionen är sex skärmhöjder lång och innehållet står still medan man scrollar. Hur långt man har
-   scrollat avgör vilket steg som visas, så varje steg ligger kvar ungefär en skärmhöjd innan nästa kommer.
+   Sektionen är lång och innehållet står still medan man scrollar. Hur långt man har scrollat avgör
+   vilket av de fem stegen som visas, så varje steg ligger kvar ungefär en skärmhöjd innan nästa kommer.
+   Efter sista steget tonar resan bort och Testa själv tar över.
    Varje skärm i telefonen har tre tidssteg (t1, t2, t3) som CSS:en använder. Med minskad rörelse
    visas slutläget direkt. */
 (function () {
@@ -99,7 +100,9 @@
     stage.style.setProperty('--k', k.toFixed(3));
   }
 
-  // Vilket steg: andelen av sektionen man har scrollat förbi, uppdelad i sex lika delar.
+  // Vilket steg: varje steg får 85 % av fönstrets höjd i scroll. Det som är kvar av sektionen
+  // används till att tona bort resan.
+  var STEPS = steps.length;
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -110,8 +113,11 @@
       var h = head ? head.offsetHeight : 0;
       var total = track.offsetHeight - (window.innerHeight - h);
       var done = Math.min(Math.max(h - r.top, 0), total);
-      var n = Math.min(6, Math.floor((done / total) * 6) + 1);
-      show(n);
+      var per = window.innerHeight * 0.85;
+      var stepSpan = per * STEPS;
+      show(Math.min(STEPS, Math.floor(done / per) + 1));
+      var fade = done > stepSpan ? Math.max(0, 1 - (done - stepSpan) / Math.max(1, total - stepSpan)) : 1;
+      pin.style.setProperty('--fade', fade.toFixed(3));
     });
   }
 
