@@ -330,21 +330,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   .form2 .btn{min-height:52px}
 }
 
-/* Förenklad banksida */
-.sig-h{margin:56px 0 16px;font-size:15px;font-weight:600;color:var(--plum)}
-.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.gets > div{padding:28px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
-.gets > div.us{border-color:var(--plum)}
-.gets h3{font-size:20px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px}
-.gets .us h3{color:var(--plum)}
-.gets ul{list-style:none;margin:0;padding:0}
-.gets li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink-soft)}
-.gets li:first-child{border-top:0}
-.demo-band{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.demo-band h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-0.035em}
-.demo-band p{margin-top:12px;font-size:17px;color:var(--ink-soft);max-width:56ch}
-@media (max-width:760px){ .gets{grid-template-columns:1fr} .sig-h{margin-top:40px} }
 </style>
+<link rel="stylesheet" href="scener.css">
 
 <header class="site-head" id="head">
   <div class="wrap">
@@ -354,7 +341,8 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <a href="../sa-fungerar-det/index.html">Så fungerar det</a>
       <a href="index.html" aria-current="page">För banker</a>
       <a href="../demo/bank/index.html">Testa demot</a>
-      <a class="btn" href="https://app.liguwa.com/bank/"><span>Logga in</span></a>
+      <a href="https://app.liguwa.com/bank/">Logga in</a>
+      <a class="btn" href="#samtal"><span>Boka<span class="cta-long"> ett</span> samtal</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
@@ -362,6 +350,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <a href="index.html" aria-current="page">För banker <span>→</span></a>
     <a href="../demo/bank/index.html">Testa demot <span>→</span></a>
     <a href="https://app.liguwa.com/bank/">Logga in <span>→</span></a>
+    <a href="#samtal">Boka ett samtal <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
     <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
   </nav>
@@ -369,79 +358,111 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 
 <main>
 
-<section class="b-hero" aria-labelledby="b-h">
+<section class="bk-hero" aria-labelledby="b-h">
   <div class="wrap">
-    <div data-reveal>
-      <h1 id="b-h"><span>Vinn hela kundrelationen.</span> Inte bara räntan.</h1>
-      <p class="lede">En pool av hushåll som själva vill ha ett erbjudande, med verifierad data om hela deras ekonomi. Kundförvärvet är redan gjort.</p>
-      <div class="cta">
-        <a class="btn" href="#samtal">Boka ett samtal <span class="arr" aria-hidden="true">→</span></a>
-        <a class="link" href="../demo/bank/index.html">Testa bankens demo</a>
+    <h1 id="b-h"><span>Vinn hela kundrelationen.</span> Inte bara räntan.</h1>
+  </div>
+  <a class="bk-down" href="#scener" aria-label="Vidare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6"/></svg></a>
+</section>
+
+<section class="bk-story" id="scener" aria-label="FinansPass för banker">
+  <div class="bk-track">
+    <div class="bk-pin">
+      <div class="wrap bk-stage">
+
+        <article class="bk-scene" data-scene="1">
+          <div class="bk-txt">
+            <h2 class="bk-q">Tänk er en pool av kunder där <em>kundförvärvet redan är gjort.</em></h2>
+            <p>Hushåll som själva vill ha ett erbjudande, med verifierad data om hela sin ekonomi. Även det som ligger hos andra banker.</p>
+          </div>
+          <div class="bk-vis">
+            <div class="bv" role="img" aria-label="Exempel på ett pass som en kund har delat med banken">
+              <div class="bv-top"><b>Delat pass</b><span>#48291 · vill bli kontaktad</span></div>
+              <div class="bv-grid">
+                <div><span>Bolån</span><b>3,12 mkr</b></div>
+                <div><span>Belåningsgrad</span><b>62 %</b></div>
+                <div><span>Sparande</span><b>184 tkr</b></div>
+                <div><span>Hushåll</span><b>2 + 2 barn · eget AB</b></div>
+              </div>
+              <h4>Signaler i passet</h4>
+              <div class="bv-sig">
+                <div>Lånedel får ny ränta om 47 dagar <i>timing</i></div>
+                <div>27 % av kortköpen i utländsk valuta <i>resor</i></div>
+                <div>Fonder med 0,85 % snittavgift <i>förvaltning</i></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bk-scene" data-scene="2">
+          <div class="bk-txt">
+            <span class="k">Så fungerar det för banker · steg 1 av 3</span>
+            <h2>Kunden bygger sitt pass och delar det med er</h2>
+            <p>Med BankID och sina egna uppgifter, gärna med underlag som styrker dem. Passet kommer till er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag.</p>
+          </div>
+          <div class="bk-vis">
+            <div class="inbox" aria-hidden="true">
+              <p class="ib-h">Inkorg <span>3 nya</span></p>
+              <div class="ib-row r1"><span class="dot"></span><div><b>Delat pass #48291</b><span>Bolån 3,12 mkr · 2 + 2 barn · eget AB</span></div><em>Ny</em></div>
+              <div class="ib-row r2"><span class="dot"></span><div><b>Delat pass #48304</b><span>Bolån 4,80 mkr · sparande 1,8 mkr</span></div><em>Ny</em></div>
+              <div class="ib-row r3"><span class="dot"></span><div><b>Delat pass #48317</b><span>Bolån 2,15 mkr · villkorsdag om 21 dagar</span></div><em>Ny</em></div>
+              <p class="ib-f">Verifierat med BankID · underlag bifogade</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bk-scene" data-scene="3">
+          <div class="bk-txt">
+            <span class="k">Så fungerar det för banker · steg 2 av 3</span>
+            <h2>Ni ser signalerna och gör er egen bedömning</h2>
+            <p>Passet visar mer än saldon: beteendet i datan, hushållet och ett eventuellt eget bolag. Nyckeltalen räknas på kundens egna uppgifter. Bedömningen gör ni, med era egna modeller.</p>
+          </div>
+          <div class="bk-vis">
+            <ul class="sig-list" aria-label="Exempel på signaler">
+              <li><span>27 % av kortköpen i utländsk valuta</span><b>Resekort utan valutapåslag</b></li>
+              <li><span>Lånedel får ny ränta om 47 dagar</span><b>Bolån på villkorsdagen</b></li>
+              <li><span>1,8 mkr i likvida och investerade medel</span><b>Förvaltning och rådgivning</b></li>
+              <li><span>Två barn hemma</span><b>Barnsparande och försäkring</b></li>
+              <li><span>Hushållspass med två inkomster</span><b>Paket för hela hushållet</b></li>
+              <li><span>Inkomst från eget aktiebolag</span><b>Företagspaket, samma rådgivare</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bk-scene" data-scene="4">
+          <div class="bk-txt">
+            <span class="k">Så fungerar det för banker · steg 3 av 3</span>
+            <h2>Ni lämnar ett erbjudande på hela relationen</h2>
+            <p>Tackar kunden ja flyttar ni över engagemanget, med er egen kundkännedom och kreditprövning. Snart lägger ni bud direkt i FinansPass.</p>
+          </div>
+          <div class="bk-vis">
+            <div class="bo" aria-hidden="true">
+              <div class="bo-top"><b>Erbjudande till #48291</b><span>Hela relationen</span></div>
+              <div class="bo-row"><span>Bolån, 3 mån</span><b>3,59 %</b></div>
+              <div class="bo-row"><span>Sparkonto</span><b>2,00 %</b></div>
+              <div class="bo-row"><span>Fonder, snittavgift</span><b>0,40 %</b></div>
+              <div class="bo-row"><span>Resekort</span><b>0 % valutapåslag</b></div>
+              <div class="bo-row"><span>Företagspaket</span><b>Samma rådgivare</b></div>
+              <div class="bo-st"><span class="ok-dot"></span>Kunden vill gå vidare</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bk-scene" data-scene="5">
+          <div class="bk-txt">
+            <h2 class="bk-q">Skillnaden <em>för er.</em></h2>
+            <p>Och kunden får hela sin relation samlad, och ett erbjudande byggt för just dem.</p>
+          </div>
+          <div class="bk-vis">
+            <div class="vs">
+              <div class="old"><h4>Utan FinansPass</h4><ul><li>Dyra kampanjer för att nå kunden</li><li>Data som tar år att samla</li><li>Bara det kunden har hos er</li><li>Samma paket för alla</li></ul></div>
+              <div class="new"><h4>Med FinansPass</h4><ul><li>Kunden kommer till er</li><li>Hela bilden från dag ett</li><li>Även det som ligger hos andra</li><li>Erbjudande byggt för just kunden</li></ul></div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
-    <div class="bv" data-reveal style="--d:.12s" role="img" aria-label="Exempel på ett pass som en kund har delat med banken">
-      <div class="bv-top"><b>Delat pass</b><span>#48291 · vill bli kontaktad</span></div>
-      <div class="bv-grid">
-        <div><span>Bolån</span><b>3,12 mkr</b></div>
-        <div><span>Belåningsgrad</span><b>62 %</b></div>
-        <div><span>Sparande</span><b>184 tkr</b></div>
-        <div><span>Hushåll</span><b>2 + 2 barn · eget AB</b></div>
-      </div>
-      <h4>Signaler i passet</h4>
-      <div class="bv-sig">
-        <div>Lånedel får ny ränta om 47 dagar <i>timing</i></div>
-        <div>27 % av kortköpen i utländsk valuta <i>resor</i></div>
-        <div class="m-hide">Fonder med 0,85 % snittavgift <i>förvaltning</i></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" aria-labelledby="vs-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="vs-h">Skillnaden <em>för er</em></h2></div>
-    <div class="vs" data-reveal>
-      <div class="old"><h4>Utan FinansPass</h4><ul><li>Dyra kampanjer för att nå kunden</li><li>Data som tar år att samla</li><li>Bara det kunden har hos er</li><li>Samma paket för alla</li></ul></div>
-      <div class="new"><h4>Med FinansPass</h4><ul><li>Kunden kommer till er</li><li>Hela bilden från dag ett</li><li>Även det som ligger hos andra</li><li>Erbjudande byggt för just kunden</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="how-h">Så fungerar det <em>för banker</em></h2></div>
-    <div class="how">
-      <div data-reveal><span class="n">1</span><h3>Kunden bygger sitt pass</h3><p>Med BankID och sina egna uppgifter, gärna tillsammans med hushållet och med underlag som styrker dem.</p></div>
-      <div data-reveal style="--d:.1s"><span class="n">2</span><h3>Kunden delar med er</h3><p>Passet kommer till er inkorg med kontaktuppgifter, i samma format oavsett var kunden har sina pengar i dag. Ni ser signalerna direkt.</p></div>
-      <div data-reveal style="--d:.2s"><span class="n">3</span><h3>Ni gör ett erbjudande</h3><p>Ni räknar med era egna modeller och hör av er till kunden. Snart lägger ni bud direkt i FinansPass.</p></div>
-    </div>
-    <p class="sig-h" data-reveal>Signaler ni ser i steg 2, till exempel</p>
-    <div class="sigs">
-      <div class="sg" data-reveal><div><span>I passet</span><b>27 % av kortköpen i utländsk valuta</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Resekort utan valutapåslag</b></div></div>
-      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Lånedel får ny ränta om 47 dagar</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Bolån på villkorsdagen</b></div></div>
-      <div class="sg" data-reveal><div><span>I passet</span><b>Två inkomster och två barn</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Paket för hela hushållet</b></div></div>
-      <div class="sg" data-reveal style="--d:.08s"><div><span>I passet</span><b>Inkomst från eget aktiebolag</b></div><div class="ar" aria-hidden="true">→</div><div class="to"><span>Möjligt erbjudande</span><b>Företagspaket med samma rådgivare</b></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" aria-labelledby="gets-h">
-  <div class="wrap">
-    <div class="sec-head" data-reveal><h2 id="gets-h">Vad kunden får, <em>vad ni får</em></h2></div>
-    <div class="gets">
-      <div data-reveal><h3>Kunden</h3><ul><li>Hela relationen samlad på ett ställe</li><li>Ett erbjudande byggt för just dem, inte ett standardpaket</li><li>Kontroll över vem som ser vad, och möjlighet att återkalla</li></ul></div>
-      <div class="us" data-reveal style="--d:.08s"><h3>Banken</h3><ul><li>Verifierade kunder som själva vill ha ett erbjudande</li><li>Hela bilden från dag ett, även det som ligger hos andra banker</li><li>Ni gör er egen bedömning med era egna modeller</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="demo-h">
-  <div class="wrap demo-band" data-reveal>
-    <div>
-      <h2 id="demo-h">Se <em>bankens vy</em></h2>
-      <p>Inkorg, kundens pass med nyckeltal, status och anteckningar, med påhittade kunder. Det här är ett exempel på gränssnittet. Vill ni hellre ha datan direkt i era egna system levererar vi den via API.</p>
-    </div>
-    <a class="btn" href="../demo/bank/index.html">Testa bankens demo <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -449,7 +470,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
   <div class="wrap join">
     <div data-reveal>
       <h2 id="samtal-h">Vi vill prata <em>med er.</em></h2>
-      <p class="lead">Boka 30 minuter så visar vi tjänsten och bankens vy<span class="m-hide">, och hör vad ni behöver för att kunna lämna ett bud</span>. Eller mejla <a href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
+      <p class="lead">Boka 30 minuter så visar vi tjänsten och bankens vy<span class="m-hide">, och hör vad ni behöver för att kunna lämna ett erbjudande</span>. Eller mejla <a href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
+      <p class="demo-alt"><a class="link" href="../demo/bank/index.html">Eller testa bankens demo först</a></p>
+      <p class="api-note">Demot är ett exempel på gränssnittet. Vill ni hellre ha datan direkt i era egna system levererar vi den via API.</p>
     </div>
     <form class="form2" name="banksamtal" method="POST" action="../tack/index.html" data-netlify="true" netlify-honeypot="bot-field" novalidate data-reveal style="--d:.1s">
       <input type="hidden" name="form-name" value="banksamtal">
@@ -601,5 +624,6 @@ var LG = (function(){
 })();
 </script>
 
+<script src="scener.js" defer></script>
 </body>
 </html>
