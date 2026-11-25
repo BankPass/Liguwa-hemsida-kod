@@ -1,12 +1,12 @@
-# Integritetspolicy för Liguwa FinansPass
+# Integritetspolicy
 
 *Utkast 2026-11-24 – granskas av jurist före lansering.*
 
-Här beskriver vi vilka personuppgifter vi behandlar när du använder FinansPass, varför, hur länge och vilka rättigheter du har. Kortfattat: vi sparar det du själv fyller i plus namn och personnummer från BankID. Vi delar ingenting med en bank utan att du samtycker, och du kan exportera eller radera allt när du vill.
+Här beskriver vi vilka personuppgifter Liguwa AB behandlar i FinansPass och på liguwa.com, varför, hur länge och vilka rättigheter du har. Kortfattat: vi sparar det du själv fyller i plus namn och personnummer från BankID. Vi delar ingenting med en bank utan att du samtycker, och du kan exportera eller radera allt när du vill.
 
 ## Personuppgiftsansvarig
 
-Liguwa AB, organisationsnummer 559608-4482, är personuppgiftsansvarig för behandlingen i FinansPass. Postadress: Liguwa AB, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka. Frågor om dataskydd: dataskydd@liguwa.com. Övriga frågor: hej@liguwa.com.
+Liguwa AB, organisationsnummer 559608-4482, är personuppgiftsansvarig för behandlingen i FinansPass och på liguwa.com. Postadress: Liguwa AB, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka. Frågor om dataskydd: dataskydd@liguwa.com. Övriga frågor: hej@liguwa.com.
 
 ## Vilka uppgifter vi behandlar
 
@@ -72,9 +72,18 @@ Du kan också klaga hos Integritetsskyddsmyndigheten (IMY), imy.se.
 
 Vi krypterar personnummer och passets uppgifter med nycklar som förvaltas i AWS Key Management Service. All trafik är krypterad. Bara du och de banker du väljer kan se ditt pass. Varje gång en bank öppnar, exporterar eller visar ditt personnummer loggas det, och du kan se det under Logg.
 
+## Webbplatsen liguwa.com
+
+- **Formuläret för banker.** När du bokar ett samtal sparar vi namn, bank, e-post, telefon och, om du anger den, din roll. Vi använder uppgifterna för att kontakta dig och boka samtalet. Den rättsliga grunden är ditt samtycke, som du kan återkalla när som helst. Uppgifterna sparas tills du ber oss radera dem, eller högst 24 månader efter senaste kontakten.
+- **E-post.** Mejlar du oss sparar vi mejlet så länge det behövs för att svara dig och följa upp.
+- **Demot** körs helt i din webbläsare. Det du fyller i skickas ingenstans, och alla personer och banker i demot är påhittade.
+- **Leverantörer.** Netlify, Inc. driver webbplatsen och tar emot formuläret, i USA och EU enligt Netlifys dataskyddsavtal. Vår e-post hanteras av Google Workspace enligt Googles dataskyddsavtal.
+
+Vi delar inte uppgifter från webbplatsen med banker eller andra företag.
+
 ## Kakor och lagring i webbläsaren
 
-Vi använder bara det som behövs för att tjänsten ska fungera, och inga kakor för reklam eller analys. Se sidan om kakor.
+Varken tjänsten eller webbplatsen använder kakor för reklam eller analys. Se sidan om kakor.
 
 ## Ändringar
 

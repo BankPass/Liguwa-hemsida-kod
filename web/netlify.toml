@@ -29,7 +29,19 @@
 # Gamla prototypen ersattes av demot (november 2026).
 [[redirects]]
   from = "/app/*"
-  to = "/demo/index.html"
+  to = "/demo/kund.html"
+  status = 301
+
+# Integritetspolicyn för FinansPass och webbplatsen är numera en och samma sida.
+[[redirects]]
+  from = "/integritet/finanspass/*"
+  to = "/integritet/"
+  status = 301
+
+# Testet med egna siffror är borttaget.
+[[redirects]]
+  from = "/testa/*"
+  to = "/sa-fungerar-det/"
   status = 301
 
 # www.liguwa.com -> liguwa.com

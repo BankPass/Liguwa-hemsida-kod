@@ -131,61 +131,30 @@ def write(slug: str, content: str):
     print("skrev", p.relative_to(ROOT.parent))
 
 
-WEBBPLATSEN = f"""
-<h1>Integritetspolicy</h1>
-<p class="lead">Så hanterar Liguwa AB personuppgifter på liguwa.com och i tjänsten FinansPass.</p>
-<p class="meta">Senast uppdaterad {UPDATED}.</p>
-
-<div class="box"><p><b>Kortfattat:</b> vi sparar bara det du själv lämnar, vi delar ingenting med en bank utan ditt samtycke, vi säljer aldrig uppgifter och du kan när som helst få dem raderade.</p></div>
-
-<h2>Personuppgiftsansvarig</h2>
-<p>Liguwa AB, organisationsnummer 559608-4482, c/o Vide Lisiderius Gustavii, Tre Kronors Väg 33, 131 31 Nacka, momsregistreringsnummer SE559608448201. Frågor om dataskydd: <a class="mono" href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>. Övriga frågor: <a class="mono" href="mailto:hej@liguwa.com">hej@liguwa.com</a>.</p>
-
-<h2>Tjänsten FinansPass</h2>
-<p>När du loggar in i FinansPass med BankID gäller <a href="finanspass/index.html">integritetspolicyn för FinansPass</a>. Där står vilka uppgifter tjänsten behandlar, hur delning med banker fungerar och hur länge uppgifterna sparas.</p>
-
-<h2>Webbplatsen liguwa.com</h2>
-<h3>Anmälan och kontaktformulär</h3>
-<ul>
-<li><b>Vad:</b> e-postadress, om du är privatperson, från en bank, investerare eller annat, vad du är intresserad av och det du skriver i fritext. I formuläret för banker även namn, bank och roll.</li>
-<li><b>Varför:</b> för att kontakta dig om FinansPass, till exempel när det finns något att testa, för att boka ett samtal eller för att svara dig.</li>
-<li><b>Rättslig grund:</b> ditt samtycke, som du ger när du kryssar i rutan. Du kan återkalla det när som helst.</li>
-<li><b>Hur länge:</b> tills du ber oss radera uppgifterna, eller högst 24 månader efter senaste kontakten.</li>
-</ul>
-<p>Vi ber aldrig om personnummer, kontonummer eller andra ekonomiska uppgifter i formulären.</p>
-
-<h3>Testet med dina siffror</h3>
-<p>När du gör testet på liguwa.com/testa räknas resultatet ut i din webbläsare. Vi sparar dina svar anonymt och i grova intervall (till exempel "bolån 2–3 mkr"), tillsammans med dina svar på frågorna efteråt. Vi sparar inget namn, ingen e-post och inget personnummer med svaren. Svaren används för att utveckla FinansPass och för att visa intresset på gruppnivå. Lämnar du din e-post sparas den separat och kopplas aldrig ihop med svaren.</p>
-
-<h3>Demot</h3>
-<p>Demot på liguwa.com/demo körs helt i din webbläsare. Det du fyller i sparas bara lokalt i webbläsaren och skickas ingenstans. Alla personer och banker i demot är påhittade.</p>
-
-<h3>Besöksstatistik och kakor</h3>
-<p>Webbplatsen använder inga kakor och inga analys- eller spårningsverktyg. Typsnitten ligger på vår egen server. Se även sidan om <a href="../kakor/index.html">kakor</a>.</p>
-
-<h2>Mottagare och personuppgiftsbiträden</h2>
-<div class="tbl"><table><thead><tr><th>Leverantör</th><th>Vad</th><th>Var</th></tr></thead><tbody>
-<tr><td>Netlify, Inc.</td><td>Drift av webbplatsen och formulären</td><td>USA och EU. Överföring enligt Netlifys dataskyddsavtal</td></tr>
-<tr><td>Google (Workspace)</td><td>E-post</td><td>EU och USA, enligt Googles dataskyddsavtal</td></tr>
-<tr><td>Amazon Web Services</td><td>Drift av FinansPass</td><td>Stockholm (eu-north-1)</td></tr>
-</tbody></table></div>
-<p>Vi delar inte uppgifter från webbplatsen med banker eller andra företag, och vi säljer dem aldrig.</p>
-
-<h2>Dina rättigheter</h2>
-<p>Du har rätt att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade, begränsa eller invända mot behandlingen, få ut dem i ett maskinläsbart format och återkalla ett samtycke. Mejla <a class="mono" href="mailto:dataskydd@liguwa.com">dataskydd@liguwa.com</a>, så svarar vi inom en månad. Du kan också klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.</p>
-
-<h2>Ändringar</h2>
-<p>Ändrar vi policyn uppdaterar vi datumet överst. Väsentliga ändringar för användare av FinansPass meddelar vi i tjänsten.</p>
-"""
 
 KAKOR_WEB = """
 <h1>Kakor och lagring</h1>
 <p class="lead">Vi använder bara det som behövs för att sidorna och tjänsten ska fungera. Inga kakor för reklam, spårning eller analys, och inga tredjepartskakor.</p>
 <p class="meta">Senast uppdaterad {updated}.</p>
 <h2>Webbplatsen liguwa.com</h2>
-<p>Webbplatsen sätter inga kakor. Demot och testet sparar det du fyller i lokalt i din webbläsare (localStorage) så att det finns kvar om du laddar om sidan. Inget av det skickas till oss.</p>
+<p>Webbplatsen sätter inga kakor. Demot sparar det du fyller i lokalt i din webbläsare (localStorage) så att det finns kvar om du laddar om sidan. Inget av det skickas till oss.</p>
 <h2>Tjänsten FinansPass</h2>
 {app}
+"""
+
+
+REDIRECT = """<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integritetspolicy · Liguwa</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={to}">
+<link rel="canonical" href="https://liguwa.com/integritet/">
+</head>
+<body><p><a href="{to}">Till integritetspolicyn</a></p></body>
+</html>
 """
 
 
@@ -194,11 +163,12 @@ def main():
         sys.exit(f"Hittar inte {SRC}. Ange sökvägen till finanspass/frontend/app/legal.")
     read = lambda n: (SRC / n).read_text(encoding="utf-8")
 
-    write("integritet", page("integritet", "Integritetspolicy", "Så hanterar Liguwa AB personuppgifter på liguwa.com och i FinansPass.", WEBBPLATSEN, "integritet"))
-
-    pol = md_to_html(read("integritetspolicy.md"), skip_title=False).replace("<h1>Integritetspolicy för Liguwa FinansPass</h1>", "<h1>Integritetspolicy för FinansPass</h1>")
-    pol = pol.replace("Se sidan om kakor.", 'Se sidan om <a href="../../kakor/index.html">kakor</a>.')
-    write("integritet/finanspass", page("integritet/finanspass", "Integritetspolicy för FinansPass", "Så behandlar FinansPass dina personuppgifter.", pol, "integritet"))
+    # En enda integritetspolicy för både tjänsten och webbplatsen, från appens Markdown.
+    pol = md_to_html(read("integritetspolicy.md"), skip_title=False)
+    pol = pol.replace("Se sidan om kakor.", 'Se sidan om <a href="../kakor/index.html">kakor</a>.')
+    write("integritet", page("integritet", "Integritetspolicy", "Så behandlar Liguwa AB personuppgifter i FinansPass och på liguwa.com.", pol, "integritet"))
+    # Den gamla adressen för FinansPass-policyn leder hit.
+    write("integritet/finanspass", REDIRECT.format(to="../index.html"))
 
     vill = md_to_html(read("anvandarvillkor.md"), skip_title=False)
     write("villkor", page("villkor", "Användarvillkor", "Användarvillkor för Liguwa FinansPass.", vill, "villkor"))

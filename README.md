@@ -5,13 +5,12 @@ Koden till Liguwas publika webbplats. Ren HTML, CSS och JavaScript utan byggsteg
 ```
 web/
   index.html            startsidan
-  testa/                värderingsverktyget "Testa med dina siffror"
+  sa-fungerar-det/      stegen från BankID till erbjudande
   demo/                 demot: den riktiga tjänsten (repo finanspass) med påhittad data, körs helt i webbläsaren
   banker/               sidan för banker, med formuläret "banksamtal" och länkar till demot
-  integritet/           integritetspolicy för webbplatsen (+ integritet/finanspass/ för tjänsten)
+  integritet/           integritetspolicyn för både tjänsten och webbplatsen (genereras, se nedan)
   villkor/, kakor/      användarvillkor och kakor (genereras, se nedan)
   tack/                 tacksida när formulär skickas utan JavaScript
-  modell/               värderingsmodellen som testa/ använder (bankpassModell.js)
   analys.js             besöksstatistik
   fonts/                självhostade typsnitt (Plus Jakarta Sans, JetBrains Mono)
   og.png, favicon.svg   delningsbild och ikon
@@ -55,4 +54,4 @@ Slås besöksstatistiken i `analys.js` på (PostHog-nyckel) ska integritetspolic
 
 Redigera filerna i `web/` direkt, gör en gren och en pull request. Filerna i `web/` är källan.
 
-Den äldre källkoden med `src/` och `build.py` (från 30 sep) ligger kvar lokalt i `liguwa-source.zip` men är inte uppdaterad med senare ändringar, till exempel namnbytet till FinansPass och sidan `testa/`. Den används inte längre.
+Den äldre källkoden med `src/` och `build.py` (från 30 sep) ligger kvar lokalt i `liguwa-source.zip` men är inte uppdaterad med senare ändringar, till exempel namnbytet till FinansPass. Den används inte längre.
