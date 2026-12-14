@@ -340,17 +340,13 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
     <nav class="nav" aria-label="Huvudmeny">
       <a href="../sa-fungerar-det/index.html">Så fungerar det</a>
       <a href="index.html" aria-current="page">För banker</a>
-      <a href="../demo/bank/index.html">Testa demot</a>
-      <a href="/logga-in/bank/">Logga in</a>
-      <a class="btn" href="#samtal"><span>Boka<span class="cta-long"> ett</span> samtal</span></a>
+      <a class="btn" href="/logga-in/"><span>Logga in</span></a>
     </nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Meny" hidden>
     <a href="../sa-fungerar-det/index.html">Så fungerar det <span>→</span></a>
     <a href="index.html" aria-current="page">För banker <span>→</span></a>
-    <a href="../demo/bank/index.html">Testa demot <span>→</span></a>
-    <a href="/logga-in/bank/">Logga in <span>→</span></a>
-    <a href="#samtal">Boka ett samtal <span>→</span></a>
+    <a href="/logga-in/">Logga in <span>→</span></a>
     <a class="mnav-mail" href="mailto:hej@liguwa.com">hej@liguwa.com</a>
     <p class="mnav-legal"><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></p>
   </nav>
@@ -361,9 +357,17 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
 <section class="bk-hero" aria-labelledby="b-h">
   <div class="wrap">
     <h1 id="b-h"><span>Vinn hela kundrelationen.</span> Inte bara räntan.</h1>
+    <div class="bk-cta">
+      <a class="btn" href="#samtal">Boka ett samtal <span class="arr" aria-hidden="true">→</span></a>
+      <a class="link" href="../demo/bank/index.html">Testa bankdemot</a>
+    </div>
   </div>
   <a class="bk-down" href="#scener" aria-label="Vidare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6"/></svg></a>
 </section>
+
+<div class="bk-bar" id="bkBar" hidden>
+  <div class="wrap"><span>För banker</span><a href="../demo/bank/index.html">Testa demot</a><a class="bk-bar-cta" href="#samtal">Boka ett samtal</a></div>
+</div>
 
 <section class="bk-story" id="scener" aria-label="FinansPass för banker">
   <div class="bk-track">
@@ -522,7 +526,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--plum)}
       <p style="margin-top:10px">Stockholm</p>
     </div>
     <div class="cols">
-      <div><b>Produkten</b><a href="../sa-fungerar-det/index.html">Så fungerar det</a><a href="../demo/kund.html">Testa demot</a><a href="../banker/index.html">För banker</a><a href="/logga-in/">Logga in</a></div>
+      <div><b>Produkten</b><a href="../sa-fungerar-det/index.html">Så fungerar det</a><a href="../demo/bank/index.html">Testa bankdemot</a><a href="../banker/index.html">För banker</a><a href="/logga-in/">Logga in</a><a href="/logga-in/bank/">Logga in som bank</a></div>
       <div><b>Juridiskt</b><a href="../integritet/index.html">Integritetspolicy</a><a href="../villkor/index.html">Villkor</a><a href="../kakor/index.html">Kakor</a></div>
       <div><b>Kontakt</b><a href="mailto:hej@liguwa.com" class="mono" style="font-size:13.5px">hej@liguwa.com</a><a href="mailto:dataskydd@liguwa.com" class="mono" style="font-size:13.5px">dataskydd@liguwa.com</a></div>
     </div>
