@@ -111,3 +111,25 @@
   window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+/* Listen "För banker: Testa demot · Boka ett samtal" visas efter början och döljs vid formuläret. */
+(function(){
+  var bar = document.getElementById('bkBar');
+  var hero = document.querySelector('.bk-hero');
+  var form = document.getElementById('samtal');
+  if (!bar || !hero) return;
+  bar.hidden = false;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var past = hero.getBoundingClientRect().bottom < 80;
+    var atForm = form && form.getBoundingClientRect().top < window.innerHeight * 0.8;
+    var on = past && !atForm;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelectorAll('a').forEach(function(a){ a.tabIndex = on ? 0 : -1; });
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+})();

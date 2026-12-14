@@ -44,6 +44,19 @@
   to = "/sa-fungerar-det/"
   status = 301
 
+# Kunddemot är borttaget (december 2026). Bankdemot ligger kvar på /demo/bank/.
+[[redirects]]
+  from = "/demo/kund.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/"
+  to = "/banker/"
+  status = 301
+  force = true
+
 # www.liguwa.com -> liguwa.com
 [[redirects]]
   from = "https://www.liguwa.com/*"

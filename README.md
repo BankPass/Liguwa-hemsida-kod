@@ -31,7 +31,7 @@ Därefter publiceras sajten automatiskt vid varje push till `main`. Formulären 
 ## Inloggning och demo
 
 - **Logga in** (meny och sidfot) går till https://app.liguwa.com, den skarpa tjänsten på AWS. Publicera inte den här versionen av webbplatsen förrän app.liguwa.com är uppe.
-- **Testa demot** (`/demo/`) är kundsidan och banksidan från repot `finanspass` i webbläsarläge. Inget skickas någonstans. Banksidan visar inspelade svar från backend med påhittade kunder. Bankerna har påhittade namn, och inga riktiga banker förekommer.
+- **Bankdemot** (`/demo/bank/`, länkad från För banker) är banksidan från repot `finanspass` i webbläsarläge. Inget skickas någonstans. Banksidan visar inspelade svar från backend med påhittade kunder. Bankerna har påhittade namn, och inga riktiga banker förekommer.
 - **För banker** länkar dessutom till demomiljön på https://demo.liguwa.com/bank/, där partnerbankers handläggare loggar in med eget BankID.
 
 Uppdatera demot när tjänsten ändras: kopiera `finanspass/frontend/app` till `web/demo` på samma sätt (se git-historiken för `web/demo`), eller be Claude göra det.

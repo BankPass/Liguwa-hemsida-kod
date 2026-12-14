@@ -140,3 +140,15 @@ section.bk-story{padding:0}
   .bk-down svg{animation:none}
   .js .bk-scene,.ib-row,.sig-list li,.bo-st,.js .bk-how,.bk-how-copy article,.bk-how-list li,.bk-how-list span,.tg-switch .knob,.tg-v > span,.tg-switch button{transition:none !important}
 }
+
+/* CTA direkt i början, och en smal list när man scrollat förbi */
+.bk-cta{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.bk-bar{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:0;right:0;z-index:29;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;transition:opacity .3s,transform .3s}
+.bk-bar.on{opacity:1;transform:none}
+.bk-bar .wrap{display:flex;align-items:center;justify-content:flex-end;gap:24px;height:46px;font-size:14.5px}
+.bk-bar span{margin-right:auto;color:var(--ink-soft);font-weight:500}
+.bk-bar a{color:var(--ink);font-weight:600;text-decoration:none}
+.bk-bar a:hover{color:var(--plum)}
+.bk-bar a.bk-bar-cta{color:var(--plum)}
+@media (max-width:520px){ .bk-bar span{display:none} .bk-bar .wrap{justify-content:space-between} }
+@media (prefers-reduced-motion:reduce){ .bk-bar{transition:none} }
